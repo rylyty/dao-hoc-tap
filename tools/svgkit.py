@@ -232,3 +232,54 @@ def term_labels(slug: str, a: int, op: str, b: int) -> tuple[str, int, int]:
     sign = "+" if plus else "−"
     desc = f"Phép tính {a} {sign} {b} = {result}: " + ", ".join(f"{v} là {n.lower()}" for v, n in zip((a, b, result), names)) + "."
     return svg(slug, 470, 150, "Tên các thành phần của phép tính", desc, "".join(body))
+
+
+WEIGHTS = (1, 2, 5)
+
+
+def scale(slug: str, item: str, weights: list[int], solved: bool = True) -> tuple[str, int, int]:
+    """A balanced pan scale: the item on the left, kilogram weights on the right."""
+    if not weights or any(w not in WEIGHTS for w in weights):
+        raise ValueError(f"scale needs weights from {WEIGHTS}, got {weights}")
+    total = sum(weights)
+    body = [f'  <path d="M240 200 L220 236 H260 Z" fill="{SUB}"/>\n',
+            f'  <line x1="240" y1="200" x2="240" y2="70" stroke="{SUB}" stroke-width="6"/>\n',
+            f'  <line x1="90" y1="70" x2="390" y2="70" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>\n']
+    for cx in (110, 370):
+        body.append(f'  <line x1="{cx}" y1="70" x2="{cx}" y2="150" stroke="{SUB}" stroke-width="2"/>\n')
+        body.append(f'  <path d="M{cx - 70} 150 H{cx + 70} Q{cx} 186 {cx - 70} 150 Z" fill="{PANEL}" stroke="{FRAME}" stroke-width="2"/>\n')
+    body.append(f'  <ellipse cx="110" cy="122" rx="48" ry="30" fill="{GREEN}" stroke="{GREEN_D}" stroke-width="3"/>\n')
+    body.append(text(110, 128, item, 15, 700, "#fff"))
+    x = 370 - (len(weights) * 44 - 6) / 2
+    for w in weights:
+        h = 22 + 6 * w
+        body.append(f'  <rect x="{x}" y="{150 - h}" width="38" height="{h}" rx="6" fill="{BLUE}" stroke="{BLUE_D}" stroke-width="2"/>\n')
+        body.append(text(x + 19, 146 - h / 2 + 4, f"{w} kg", 12, 700, "#fff"))
+        x += 44
+    body.append(pill(240, 262, f"{' + '.join(f'{w} kg' for w in weights)} = {total if solved else '?'} kg", 300))
+    if not solved:
+        desc = f"Cân thăng bằng: bên trái là {item}, bên phải là các quả cân " + ", ".join(f"{w} kg" for w in weights) + "."
+        return svg(slug, 480, 290, f"{item} nặng bao nhiêu ki-lô-gam?", desc, "".join(body))
+    desc = f"Cân thăng bằng: bên trái là {item}, bên phải là các quả cân " + ", ".join(f"{w} kg" for w in weights) + f"; {item} nặng {total} kg."
+    return svg(slug, 480, 290, f"{item} nặng bao nhiêu ki-lô-gam?", desc, "".join(body))
+
+
+def bottles(slug: str, container: str, litres: int, solved: bool = True) -> tuple[str, int, int]:
+    """A container poured into 1-litre bottles, one bottle per litre."""
+    if not 1 <= litres <= 10:
+        raise ValueError(f"bottles needs 1–10 litres, got {litres}")
+    body = [f'  <rect x="30" y="60" width="90" height="120" rx="14" fill="{BLUE}" stroke="{BLUE_D}" stroke-width="3"/>\n',
+            text(75, 126, container, 14, 700, "#fff"),
+            f'  <path d="M130 120 H170" stroke="{SUB}" stroke-width="3" marker-end="none"/>\n',
+            f'  <path d="M166 112 L178 120 L166 128 Z" fill="{SUB}"/>\n']
+    for i in range(litres):
+        col, row = i % 5, i // 5
+        x, y = 196 + col * 50, 48 + row * 86
+        body.append(f'  <g class="bottle"><rect x="{x + 12}" y="{y}" width="12" height="12" fill="{FRAME}"/>'
+                    f'<rect x="{x}" y="{y + 12}" width="36" height="60" rx="8" fill="#BFE3F7" stroke="{BLUE_D}" stroke-width="2"/>'
+                    f'</g>\n')
+        body.append(text(x + 18, y + 48, "1 l", 13, 700, BLUE_D))
+    body.append(pill(270, 232, f"{litres} chai 1 l: {litres if solved else '?'} l", 240))
+    desc = (f"{container} rót đầy được {litres} chai, mỗi chai 1 lít, nên {container} chứa {litres} l." if solved
+            else f"{container} rót đầy được {litres} chai, mỗi chai 1 lít.")
+    return svg(slug, 470, 260, f"{container} chứa bao nhiêu lít?", desc, "".join(body))
