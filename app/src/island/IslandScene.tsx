@@ -10,8 +10,8 @@ const POLAR = 0.96;
 const NO_GESTURE = -1 as unknown as TOUCH;
 /** Pale meadow checker so each cell (and a grass block on it) reads clearly. */
 const GROUND = ["#c2e58a", "#b2dc74"];
-/** Blocks are drawn a touch smaller than a cell so neighbours show a seam. */
-const BLOCK_SIZE = 0.94;
+/** Blocks fill their cell exactly: a seam would let taps on a block's edge fall through to the ground. */
+const BLOCK_SIZE = 1;
 const ROCK = "#8c7a68";
 
 interface SceneProps {
