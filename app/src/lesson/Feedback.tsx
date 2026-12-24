@@ -1,4 +1,6 @@
 import { imageUrl, type Question } from "../content/manifest";
+import { Mascot } from "../home/Mascot";
+import { useGame } from "../store/GameContext";
 import type { AnswerOutcome } from "../store/game";
 
 interface FeedbackProps {
@@ -27,9 +29,13 @@ function extra(outcome: AnswerOutcome): string | null {
 /** After an answer: praise and blocks won, or the worked steps and picture. Always a new question next. */
 export function Feedback({ question, correct, outcome, imageRoot, onNext }: FeedbackProps) {
   const won = blocksWon(outcome);
+  const stage = useGame((s) => s.save?.profile.mascotStage ?? 0);
   return (
     <div className={`feedback ${correct ? "right" : "look"}`} aria-live="polite">
-      <p className="feedback-title">{headline(correct)}</p>
+      <div className="feedback-head">
+        <Mascot stage={stage} size={64} mood={correct ? "happy" : "kind"} />
+        <p className="feedback-title">{headline(correct)}</p>
+      </div>
       {extra(outcome) && <p className="feedback-extra">{extra(outcome)}</p>}
       {won > 0 && <p className="feedback-blocks">+{won} khối</p>}
       {!correct && (

@@ -241,6 +241,14 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   rotates, two fingers spin/zoom. `IslandScene` (react-three-fiber): orthographic isometric camera with a fixed
   tilt, meadow checker ground on a rock cone, one instanced mesh per block type; `IslandView`: hotbar with counts
   of unlocked (and held) block types, "Hoàn tác", refusal messages; every change is saved at once.
+- `app/src/home/`: home = the island with Mây (original round cloud mascot; sprout at stage 1, scarf at 2,
+  flower crown at 3) and a speech bubble from `mascotLine` (unreadable save → "ask a parent to restore", no
+  blocks left → suggests a lesson and the Học button bobs, a missed warm-up → review that lesson, else a greeting;
+  tapping Mây reads it aloud); nav to `TopicMap` (stepping stones per lesson: locked 🔒 / new / learning ●●○ /
+  mastered ★; tapping an open one plays it), `CollectionBook` (one friend per skill, silhouettes until found) and
+  `TrophyHall` (topic big badge + lesson badges, outlines until earned); stars count. `Toasts` announce new badges
+  and creatures on any screen. Found creatures hop on the island on a cell picked from their id (on top of his
+  blocks there). Mây also appears in answer feedback (happy / kind).
 - `app/src/content/manifest.ts`: package types (JSON keys kept snake_case), `parseManifest`/`parsePool` shape checks,
   `loadManifest`/`loadPool` from `CONTENT_BASE`.
 

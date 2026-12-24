@@ -1,7 +1,7 @@
 import { OrbitControls } from "@react-three/drei";
-import { Canvas, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
-import { Color, InstancedMesh, Object3D, TOUCH } from "three";
+import { Color, Group, InstancedMesh, Object3D, TOUCH } from "three";
 import { classifyGesture, cellFromHit, LONG_PRESS_MS } from "./controls";
 import { parseKey, type Pos } from "./voxel";
 
@@ -16,6 +16,7 @@ const ROCK = "#8c7a68";
 
 interface SceneProps {
   blocks: Record<string, string>;
+  creatures: { id: string; color: string }[];
   land: Set<string>;
   colors: Record<string, string>;
   onPlace(pos: Pos): void;
@@ -52,7 +53,32 @@ function Cubes({ cells, color, size = BLOCK_SIZE, checker, onPointerDown }: Cube
 }
 
 /** The floating island: grass-topped land, a rock underneath, and his blocks, one instanced mesh per type. */
-export function IslandScene({ blocks, land, colors, onPlace, onRemove }: SceneProps) {
+function hash(s: string): number {
+  let h = 7;
+  for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h;
+}
+
+/** A friend that hops slowly around its home cell, standing on top of whatever he built there. */
+function Creature({ color, home, seed }: { color: string; home: Pos; seed: number }) {
+  const ref = useRef<Group>(null);
+  useFrame(({ clock }) => {
+    const g = ref.current;
+    if (!g) return;
+    const t = clock.elapsedTime * 0.5 + seed;
+    g.position.set(home.x + 0.5 + Math.cos(t) * 0.25, home.y + 0.3 + Math.abs(Math.sin(t * 4)) * 0.12, home.z + 0.5 + Math.sin(t) * 0.25);
+    g.rotation.y = -t;
+  });
+  return (
+    <group ref={ref}>
+      <mesh scale={[1, 0.85, 1]}><sphereGeometry args={[0.3, 16, 12]} /><meshLambertMaterial color={color} /></mesh>
+      <mesh position={[0.1, 0.06, 0.26]}><sphereGeometry args={[0.05, 8, 6]} /><meshBasicMaterial color="#1e3a5f" /></mesh>
+      <mesh position={[-0.1, 0.06, 0.26]}><sphereGeometry args={[0.05, 8, 6]} /><meshBasicMaterial color="#1e3a5f" /></mesh>
+    </group>
+  );
+}
+
+export function IslandScene({ blocks, creatures, land, colors, onPlace, onRemove }: SceneProps) {
   const half = Math.sqrt(land.size) / 2;
   const ground = useMemo(() => [...land].map((k) => { const [x, z] = k.split(",").map(Number); return { x, y: -1, z }; }), [land]);
   const byType = useMemo(() => {
@@ -111,6 +137,13 @@ export function IslandScene({ blocks, land, colors, onPlace, onRemove }: ScenePr
         {Object.entries(byType).map(([type, cells]) => (
           <Cubes key={type} cells={cells} color={colors[type] ?? "#ffffff"} onPointerDown={(e) => down(e, false)} />
         ))}
+        {creatures.map((c) => {
+          const cells = [...land];
+          const [x, z] = cells[hash(c.id) % cells.length].split(",").map(Number);
+          let y = 0;
+          while (blocks[`${x},${y},${z}`]) y += 1;
+          return <Creature key={c.id} color={c.color} home={{ x, y, z }} seed={hash(c.id) % 10} />;
+        })}
         <OrbitControls makeDefault enablePan={false} minPolarAngle={POLAR} maxPolarAngle={POLAR}
                        minZoom={18} maxZoom={110} touches={{ ONE: NO_GESTURE, TWO: TOUCH.DOLLY_ROTATE }} />
       </Canvas>

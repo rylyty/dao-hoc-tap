@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { unlockedBlockTypes } from "../engine/rewards";
 import { useGame, useGameStore } from "../store/GameContext";
 import { IslandScene } from "./IslandScene";
@@ -6,8 +6,8 @@ import { landCells, place, remove, undo, type IslandState, type Pos, type Refusa
 import "./island.css";
 
 interface IslandViewProps {
-  onLearn(): void;
-  onHome(): void;
+  /** The home screen's bar (mascot, lesson button, pages) above the island. */
+  topBar: ReactNode;
 }
 
 function refusalText(reason: Refusal, blockName: string): string | null {
@@ -19,7 +19,7 @@ function refusalText(reason: Refusal, blockName: string): string | null {
 }
 
 /** His island: tap to place the chosen block, hold to take one back, two fingers to spin and zoom. */
-export function IslandView({ onLearn, onHome }: IslandViewProps) {
+export function IslandView({ topBar }: IslandViewProps) {
   const store = useGameStore();
   const manifest = useGame((s) => s.manifest)!;
   const save = useGame((s) => s.save)!;
@@ -48,16 +48,16 @@ export function IslandView({ onLearn, onHome }: IslandViewProps) {
   };
 
   const count = Object.keys(save.island).length;
+  const friends = manifest.skills.map((s) => s.creature).filter((c) => save.creatures.includes(c.id));
   return (
     <main className="island-screen">
-      <header className="island-bar">
-        <button type="button" className="block home" aria-label="Về nhà" onClick={onHome}>⌂</button>
-        <h1>Đảo của con</h1>
-        <p className="island-count" aria-live="polite">{count} khối trên đảo</p>
-        <button type="button" className="block go" onClick={onLearn}>Học ▶</button>
-      </header>
+      {topBar}
+      <p className="island-count" aria-live="polite">{count} khối trên đảo</p>
+      <ul className="sr-only" aria-label="Bạn trên đảo">
+        {friends.map((c) => <li key={c.id}>{c.name}</li>)}
+      </ul>
 
-      <IslandScene blocks={save.island} land={land} colors={colors}
+      <IslandScene blocks={save.island} land={land} colors={colors} creatures={friends}
                    onPlace={(pos: Pos) => apply((s) => place(s, pos, selected, land))}
                    onRemove={(pos: Pos) => apply((s) => remove(s, pos))} />
 

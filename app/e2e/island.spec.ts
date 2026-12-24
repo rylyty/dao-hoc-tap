@@ -2,7 +2,6 @@ import { expect, test, type Page } from "@playwright/test";
 import { openFresh, patchSave } from "./helpers";
 
 async function openIsland(page: Page) {
-  await page.getByRole("button", { name: "Xây đảo" }).click();
   await expect(page.locator("canvas")).toBeVisible();
 }
 

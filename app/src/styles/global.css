@@ -75,6 +75,11 @@ img { max-width: 100%; height: auto; }
 .block.warm { --face: var(--honey); --edge: var(--honey-dark); }
 .block.wood { --face: var(--wood); --edge: var(--wood-dark); color: var(--cloud); }
 
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
 .screen-message {
   max-width: 32rem;
   margin: 20vh auto 0;

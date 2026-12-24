@@ -1,0 +1,78 @@
+/* Home bar over the island */
+.home-bar { padding: 0.9rem 1.25rem 0; display: grid; gap: 0.75rem; }
+.home-row { display: flex; align-items: center; gap: 0.75rem; }
+.mascot-button { flex: none; padding: 0; border: 0; background: none; cursor: pointer; }
+.mascot-button:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
+.bubble {
+  position: relative; flex: 1; margin: 0; padding: 0.7rem 1.1rem;
+  background: var(--cloud); border-radius: 22px; font-size: var(--text-s); font-weight: 700; line-height: 1.35;
+  box-shadow: 0 5px 0 rgba(30, 58, 95, 0.12);
+}
+.bubble::before {
+  content: ""; position: absolute; left: -10px; top: 50%; translate: 0 -50%;
+  border: 10px solid transparent; border-right-color: var(--cloud); border-left: 0;
+}
+.learn { flex: none; min-width: 150px; min-height: 76px; font-size: var(--text-l); }
+.learn.nudge { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.home-nav { display: flex; align-items: center; gap: 0.75rem; }
+.home-nav .block { min-height: 56px; font-size: var(--text-s); }
+.stars { margin-left: auto; font-size: var(--text-m); font-weight: 800; color: var(--honey-dark); }
+
+/* Pages over the sky */
+.page { max-width: 820px; min-height: 100%; margin: 0 auto; padding: 1rem 1.25rem 2rem; }
+.page-bar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.page-bar .home { padding: 0; font-size: var(--text-l); }
+.page-bar h1 { margin: 0; font-size: var(--text-xl); font-weight: 800; }
+.page-panel { background: var(--cloud); border-radius: var(--radius-cloud); padding: 1.5rem; box-shadow: 0 10px 0 rgba(30, 58, 95, 0.12); }
+.page-lead { margin: 0 0 1rem; font-size: var(--text-m); font-weight: 700; }
+
+/* Topic map: stepping stones that zigzag down the page */
+.map-topic + .map-topic { margin-top: 1.75rem; }
+.map-topic h2 { margin: 0 0 0.75rem; font-size: var(--text-m); font-weight: 800; }
+.map-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.map-path li { display: flex; align-items: center; gap: 1rem; }
+.map-path li:nth-child(4n + 2) { margin-left: 3rem; }
+.map-path li:nth-child(4n + 3) { margin-left: 6rem; }
+.map-path li:nth-child(4n) { margin-left: 3rem; }
+.stone { width: 84px; height: 76px; padding: 0; display: grid; place-items: center; line-height: 1; }
+.stone-number { font-size: var(--text-l); font-weight: 800; }
+.stone-mark { font-size: 1rem; color: var(--wood-dark); }
+.stone.new { --face: #e4f2fc; --edge: #a9c8e0; }
+.stone.learning { --face: var(--honey); --edge: var(--honey-dark); }
+.stone.mastered { --face: var(--grass); --edge: var(--grass-dark); color: var(--cloud); }
+.stone.mastered .stone-mark { color: var(--cloud); }
+.stone.locked { --face: var(--stone); --edge: #6f7c89; opacity: 0.7; }
+.stone-title { font-size: var(--text-s); font-weight: 700; }
+
+/* Trophy hall */
+.trophies { list-style: none; margin: 0; padding: 0; display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem 1rem; }
+.trophy { display: grid; justify-items: center; text-align: center; gap: 0.25rem; }
+.trophy.big { grid-column: 1 / -1; padding-top: 0.5rem; border-top: 3px dashed #d7e3ee; }
+.trophy:first-child { border-top: 0; }
+.medal {
+  width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%;
+  font-size: var(--text-l); font-weight: 800; color: var(--ink-soft);
+  border: 4px dashed #c9d6e2; background: #f4f8fb;
+}
+.trophy.big .medal { width: 96px; height: 96px; font-size: var(--text-xl); }
+.trophy.earned .medal { border: 0; background: var(--honey); color: var(--ink); box-shadow: 0 6px 0 var(--honey-dark); }
+.trophy.big.earned .medal { background: var(--grass); color: var(--cloud); box-shadow: 0 6px 0 var(--grass-dark); }
+.trophy-name { font-weight: 800; font-size: var(--text-s); }
+.trophy-detail { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.25; }
+
+/* Collection book */
+.collection { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.25rem 1rem; }
+.collection li { display: grid; justify-items: center; text-align: center; gap: 0.2rem; padding: 0.75rem; border-radius: 20px; background: #f4f8fb; }
+.collection li.found { background: #e3f6dd; }
+.creature-name { font-weight: 800; font-size: var(--text-s); }
+.creature-skill { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.25; }
+
+/* Reward toasts */
+.toasts { position: fixed; top: 1rem; left: 50%; translate: -50% 0; display: grid; gap: 0.5rem; z-index: 10; pointer-events: none; }
+.toast {
+  margin: 0; padding: 0.75rem 1.5rem; border-radius: 999px; white-space: nowrap;
+  background: var(--honey); box-shadow: 0 6px 0 var(--honey-dark);
+  font-size: var(--text-m); font-weight: 800; animation: drop 300ms ease-out;
+}
+@keyframes drop { from { translate: 0 -20px; opacity: 0; } to { translate: 0 0; opacity: 1; } }

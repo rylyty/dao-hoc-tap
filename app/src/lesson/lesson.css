@@ -73,3 +73,4 @@
 .round-actions { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; }
 .round-actions .block { min-width: 220px; min-height: 84px; font-size: var(--text-l); }
 .feedback-extra { margin: 0; font-size: var(--text-m); font-weight: 700; }
+.feedback-head { display: flex; align-items: center; gap: 0.75rem; }
