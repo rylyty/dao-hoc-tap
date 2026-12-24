@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "kind": "exam",
+  "id": "g2-math-mid1-de01",
+  "subject": "math",
+  "grade": 2,
+  "title": "Đề kiểm tra giữa học kì 1 – Toán 2 – Đề 1",
+  "duration_min": 40,
+  "total_points": 10.0,
+  "seed": "g2-math-mid1-1",
+  "template": "exams/mid1/template.json",
+  "image_root": "data/grade2/math/",
+  "scope": {
+    "lessons": [
+      "g2-math-b01",
+      "g2-math-b02",
+      "g2-math-b03",
+      "g2-math-b04",
+      "g2-math-b05",
+      "g2-math-b06",
+      "g2-math-b07",
+      "g2-math-b08",
+      "g2-math-b09",
+      "g2-math-b10",
+      "g2-math-b11",
+      "g2-math-b12",
+      "g2-math-b13",
+      "g2-math-b14",
+      "g2-math-b15",
+      "g2-math-b16",
+      "g2-math-b17",
+      "g2-math-b18"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "mcq",
+      "title": "I. Trắc nghiệm",
+      "questions": [
+        {
+          "id": "g2-math-mid1-de01-q01",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b01",
+          "skills": [
+            "numbers-to-100"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Số gồm 4 chục và 2 đơn vị được viết là:",
+            "images": []
+          },
+          "choices": [
+            "52",
+            "24",
+            "40",
+            "42"
+          ],
+          "answer": 3,
+          "solution": {
+            "text": "Viết chữ số hàng chục (4) trước, hàng đơn vị (2) sau: 42.",
+            "steps": [
+              "4 chục là 40.",
+              "40 và 2 đơn vị là 42.",
+              "Viết chữ số hàng chục (4) trước, hàng đơn vị (2) sau: 42."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-mid1-de01-q01-solution.svg",
+                "alt": "4 thanh mười ô vuông và 2 ô vuông lẻ tạo thành số 42.",
+                "width": 420,
+                "height": 280
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "compose-number",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid1-de01-q02",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b02",
+          "skills": [
+            "predecessor-successor",
+            "number-line"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Số liền trước của số 79 là:",
+            "images": []
+          },
+          "choices": [
+            "79",
+            "78",
+            "69",
+            "80"
+          ],
+          "answer": 1,
+          "solution": {
+            "text": "Số liền trước của 79 là 78.",
+            "steps": [
+              "Số liền trước bé hơn số đã cho 1 đơn vị.",
+              "79 − 1 = 78.",
+              "Số liền trước của 79 là 78."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-mid1-de01-q02-solution.svg",
+                "alt": "Tia số từ 76 đến 82; từ 79 nhảy một bước được 78, là số liền trước.",
+                "width": 640,
+                "height": 160
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "neighbour-number",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid1-de01-q03",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b03",
+          "skills": [
+            "addition-subtraction-terms"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Hai số hạng là 35 và 51. Tổng của hai số đó là:",
+            "images": []
+          },
+          "choices": [
+            "86",
+            "96",
+            "16",
+            "85"
+          ],
+          "answer": 0,
+          "solution": {
+            "text": "35 + 51 = 86.",
+            "steps": [
+              "Tổng = số hạng + số hạng.",
+              "35 + 51 = 86."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "operation-terms",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid1-de01-q04",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b04",
+          "skills": [
+            "more-less-by"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "An có 38 viên bi, Ngân có 10 viên bi. An có nhiều hơn Ngân bao nhiêu viên bi?",
+            "images": []
+          },
+          "choices": [
+            "29",
+            "27",
+            "28",
+            "48"
+          ],
+          "answer": 2,
+          "solution": {
+            "text": "An có nhiều hơn Ngân 28 viên bi.",
+            "steps": [
+              "Muốn biết nhiều hơn bao nhiêu, lấy số lớn trừ số bé.",
+              "38 − 10 = 28.",
+              "An có nhiều hơn Ngân 28 viên bi."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "more-by",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid1-de01-q05",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b15",
+          "skills": [
+            "mass-kilogram"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Bao gạo cân nặng 44 kg, bao ngô cân nặng 51 kg. Cả hai bao cân nặng bao nhiêu ki-lô-gam?",
+            "images": []
+          },
+          "choices": [
+            "7 kg",
+            "96 kg",
+            "95 kg",
+            "94 kg"
+          ],
+          "answer": 2,
+          "solution": {
+            "text": "Đáp số: 95 kg.",
+            "steps": [
+              "Tìm cả hai thì làm phép cộng.",
+              "44 + 51 = 95 (kg).",
+              "Đáp số: 95 kg."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "mass-or-capacity",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid1-de01-q06",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b08",
+          "skills": [
+            "addition-facts-to-20"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Phép tính nào có kết quả lớn nhất?",
+            "images": []
+          },
+          "choices": [
+            "7 + 9",
+            "8 + 5",
+            "9 + 2",
+            "8 + 9"
+          ],
+          "answer": 3,
+          "solution": {
+            "text": "Kết quả lớn nhất là 17, của phép tính 8 + 9.",
+            "steps": [
+              "7 + 9 = 16",
+              "8 + 5 = 13",
+              "9 + 2 = 11",
+              "8 + 9 = 17",
+              "Kết quả lớn nhất là 17, của phép tính 8 + 9."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "largest-or-smallest",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "written",
+      "title": "II. Tự luận",
+      "questions": [
+        {
+          "id": "g2-math-mid1-de01-q07",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b05",
+          "skills": [
+            "add-sub-within-100-no-carry"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Đặt tính rồi tính. Ghi kết quả: a) 59 + 30 = [ ]   b) 68 + 20 = [ ]   c) 61 − 21 = [ ]   d) 95 − 83 = [ ]",
+            "images": []
+          },
+          "answer": [
+            "89",
+            "88",
+            "40",
+            "12"
+          ],
+          "solution": {
+            "text": "d) 95 − 83 = 12",
+            "steps": [
+              "Đặt tính sao cho các chữ số cùng hàng thẳng cột với nhau.",
+              "Cộng hoặc trừ từ phải sang trái: hàng đơn vị trước, hàng chục sau.",
+              "a) 59 + 30 = 89",
+              "b) 68 + 20 = 88",
+              "c) 61 − 21 = 40",
+              "d) 95 − 83 = 12"
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-mid1-de01-q07-solution.svg",
+                "alt": "Đặt tính theo cột: 59 + 30 = 89; 68 + 20 = 88; 61 - 21 = 40; 95 - 83 = 12.",
+                "width": 650,
+                "height": 196
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "column-arithmetic",
+          "points": 2.0
+        },
+        {
+          "id": "g2-math-mid1-de01-q08",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b14",
+          "skills": [
+            "addition-within-20-bridging-10",
+            "subtraction-within-20-bridging-10"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Tính theo chiều mũi tên. Số ở hình thoi: [ ]. Số ở hình tam giác: [ ].",
+            "images": [
+              {
+                "src": "img/g2-math-mid1-de01-q08-prompt.svg",
+                "alt": "Bắt đầu từ 5, cộng 8, trừ 4; hai ô trống cần điền.",
+                "width": 600,
+                "height": 160
+              }
+            ]
+          },
+          "answer": [
+            "13",
+            "9"
+          ],
+          "solution": {
+            "text": "13 − 4 = 9, điền 9 vào hình tam giác.",
+            "steps": [
+              "5 + 8 = 13, điền 13 vào hình thoi.",
+              "13 − 4 = 9, điền 9 vào hình tam giác."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-mid1-de01-q08-solution.svg",
+                "alt": "Bắt đầu từ 5, cộng 8, trừ 4; kết quả lần lượt là 13, 9.",
+                "width": 600,
+                "height": 160
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "operation-chain",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-mid1-de01-q09",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b14",
+          "skills": [
+            "addition-facts-to-20",
+            "subtraction-facts-to-20"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Điền dấu >, <, = vào chỗ trống: a) 7 + 6 [ ] 13   b) 14 − 6 [ ] 11 − 4",
+            "images": []
+          },
+          "answer": [
+            "=",
+            ">"
+          ],
+          "solution": {
+            "text": "b) 14 − 6 = 8; 11 − 4 = 7; 8 > 7.",
+            "steps": [
+              "Tính kết quả từng vế rồi so sánh.",
+              "a) 7 + 6 = 13; 13 = 13.",
+              "b) 14 − 6 = 8; 11 − 4 = 7; 8 > 7."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "compare-signs",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-mid1-de01-q10",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b13",
+          "skills": [
+            "word-problem-more-less"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Cây cam có 16 quả chín. Cây bưởi có ít hơn cây cam 8 quả. Hỏi cây bưởi có bao nhiêu quả? Trả lời: [ ] quả.",
+            "images": [
+              {
+                "src": "img/g2-math-mid1-de01-q10-prompt.svg",
+                "alt": "Sơ đồ đoạn thẳng: Cây cam 16 quả; Cây bưởi ít hơn 8 quả.",
+                "width": 640,
+                "height": 220
+              }
+            ]
+          },
+          "answer": [
+            "8"
+          ],
+          "solution": {
+            "text": "Cây bưởi có 8 quả.",
+            "steps": [
+              "Ít hơn thì làm phép trừ.",
+              "16 − 8 = 8 (quả).",
+              "Cây bưởi có 8 quả."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-mid1-de01-q10-solution.svg",
+                "alt": "Sơ đồ đoạn thẳng: Cây cam 16 quả; Cây bưởi ít hơn 8 quả.",
+                "width": 640,
+                "height": 290
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "more-less-word-problem",
+          "points": 1.5
+        },
+        {
+          "id": "g2-math-mid1-de01-q11",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b18",
+          "skills": [
+            "capacity-litre"
+          ],
+          "difficulty": 3,
+          "prompt": {
+            "text": "Can to có 18 l nước. Mẹ rót ra 9 l để tưới cây, sau đó đổ thêm 5 l nước vào can. Hỏi lúc này can to có bao nhiêu lít nước? Trả lời: [ ] l.",
+            "images": []
+          },
+          "answer": [
+            "14"
+          ],
+          "solution": {
+            "text": "Có thể tính gộp: 18 − 9 + 5 = 14. Đáp số: 14 l.",
+            "steps": [
+              "Bước 1 – bớt đi: 18 − 9 = 9 (l).",
+              "Bước 2 – thêm vào: 9 + 5 = 14 (l).",
+              "Có thể tính gộp: 18 − 9 + 5 = 14. Đáp số: 14 l."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "two-step-word-problem",
+          "points": 1.5
+        }
+      ]
+    }
+  ],
+  "status": "draft"
+}

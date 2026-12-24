@@ -1,0 +1,99 @@
+[
+  {
+    "id": "g2-s1-c4-q0041",
+    "type": "multiple_choice",
+    "grade": 2,
+    "lesson": "g2-math-b20",
+    "skills": [
+      "addition-within-100-with-carry"
+    ],
+    "difficulty": 2,
+    "prompt": {
+      "text": "Lan có 35 viên bi, Nam cho Lan thêm 18 viên bi. Hỏi Lan có tất cả bao nhiêu viên bi?",
+      "images": [
+        {
+          "src": "img/g2-s1-c4-q0041-prompt.svg",
+          "alt": "35 viên bi của Lan và 18 viên bi Nam cho, xếp trong khung mười ô",
+          "width": 640,
+          "height": 400
+        }
+      ]
+    },
+    "choices": [
+      "43",
+      "53",
+      "52",
+      "63"
+    ],
+    "answer": 1,
+    "solution": {
+      "text": "35 + 18 = 53. Vậy Lan có tất cả 53 viên bi.",
+      "steps": [
+        "Gộp hàng đơn vị: 5 + 8 = 13, đủ 10 viên đổi thành 1 chục, còn 3.",
+        "Đặt tính cột dọc: viết 3, nhớ 1 sang hàng chục.",
+        "Hàng chục: 3 + 1 + 1 = 5. Đáp số: 53 viên bi."
+      ],
+      "images": [
+        {
+          "src": "img/g2-s1-c4-q0041-solution.svg",
+          "alt": "Ba bước giải 35 + 18 bằng khung mười ô và đặt tính có nhớ",
+          "width": 640,
+          "height": 428
+        }
+      ]
+    },
+    "source": {
+      "kind": "original",
+      "ref": "Aligned to Toán 2 — Phép cộng có nhớ trong phạm vi 100"
+    },
+    "status": "draft"
+  },
+  {
+    "id": "g2-s1-c5-q0007",
+    "type": "multiple_choice",
+    "grade": 2,
+    "lesson": "g2-math-b26",
+    "skills": [
+      "counting-figures"
+    ],
+    "difficulty": 3,
+    "prompt": {
+      "text": "Trong hình dưới đây có bao nhiêu hình tam giác?",
+      "images": [
+        {
+          "src": "img/g2-s1-c5-q0007-prompt.svg",
+          "alt": "Tam giác ABC với hai đoạn thẳng AD và AE",
+          "width": 640,
+          "height": 340
+        }
+      ]
+    },
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 3,
+    "solution": {
+      "text": "Đếm theo số phần ghép lại: 3 tam giác một phần, 2 tam giác hai phần, 1 tam giác ba phần. Tổng: 3 + 2 + 1 = 6.",
+      "steps": [
+        "Tam giác một phần: ABD, ADE, AEC (3 hình).",
+        "Tam giác hai phần: ABE, ADC (2 hình).",
+        "Tam giác ba phần: ABC (1 hình)."
+      ],
+      "images": [
+        {
+          "src": "img/g2-s1-c5-q0007-solution.svg",
+          "alt": "Sáu tam giác được tô màu riêng, xếp theo nhóm 1, 2 và 3 phần",
+          "width": 720,
+          "height": 476
+        }
+      ]
+    },
+    "source": {
+      "kind": "original"
+    },
+    "status": "draft"
+  }
+]

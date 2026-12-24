@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" width="600" height="160" role="img" aria-labelledby="g2-math-mid1-de02-q08-solution-title g2-math-mid1-de02-q08-solution-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-mid1-de02-q08-solution-title">Bắt đầu từ 6, cộng 8, trừ 9</title>
+  <desc id="g2-math-mid1-de02-q08-solution-desc">Bắt đầu từ 6, cộng 8, trừ 9; kết quả lần lượt là 14, 5.</desc>
+  <rect width="600" height="160" rx="16" fill="#FFF8EC"/>
+  <circle cx="70" cy="80" r="30" fill="#fff" stroke="#1F2A44" stroke-width="2"/>
+  <text x="70" y="88" font-size="22" font-weight="700" fill="#1F2A44" text-anchor="middle">6</text>
+  <line x1="114" y1="80" x2="236" y2="80" stroke="#5B6478" stroke-width="2"/>
+  <path d="M234 74 L244 80 L234 86 Z" fill="#5B6478"/>
+  <text x="179.0" y="66" font-size="20" font-weight="700" fill="#5B6478" text-anchor="middle">+ 8</text>
+  <path d="M290 48 L330 80 L290 112 L250 80 Z" fill="#fff" stroke="#1F2A44" stroke-width="2"/>
+  <text x="290" y="88" font-size="22" font-weight="700" fill="#E5484D" text-anchor="middle">14</text>
+  <line x1="334" y1="80" x2="456" y2="80" stroke="#5B6478" stroke-width="2"/>
+  <path d="M454 74 L464 80 L454 86 Z" fill="#5B6478"/>
+  <text x="399.0" y="66" font-size="20" font-weight="700" fill="#5B6478" text-anchor="middle">− 9</text>
+  <path d="M510 46 L550 108 L470 108 Z" fill="#fff" stroke="#1F2A44" stroke-width="2"/>
+  <text x="510" y="92" font-size="22" font-weight="700" fill="#E5484D" text-anchor="middle">5</text>
+</svg>

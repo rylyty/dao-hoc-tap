@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" role="img" aria-labelledby="g2-s1-c2-q0011-solution-title g2-s1-c2-q0011-solution-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-s1-c2-q0011-solution-title">Tổ Hai: 9 + 3</title>
+  <desc id="g2-s1-c2-q0011-solution-desc">Sơ đồ đoạn thẳng: Tổ Một 9 bạn; Tổ Hai nhiều hơn 3 bạn.</desc>
+  <rect width="640" height="290" rx="16" fill="#FFF8EC"/>
+  <text x="124" y="77" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="end">Tổ Một</text>
+  <text x="124" y="157" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="end">Tổ Hai</text>
+  <rect x="140" y="50" width="285" height="40" rx="6" fill="#3B82F6"/>
+  <text x="282.5" y="77" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">9 bạn</text>
+  <rect x="140" y="130" width="285" height="40" rx="6" fill="#22A06B"/>
+  <rect x="425" y="130" width="95" height="40" rx="6" fill="none" stroke="#15803D" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="472.5" y="157" font-size="18" font-weight="700" fill="#15803D" text-anchor="middle">3</text>
+  <text x="472.5" y="196" font-size="16" font-weight="600" fill="#15803D" text-anchor="middle">nhiều hơn 3</text>
+  <text x="536.0" y="157" font-size="20" font-weight="700" fill="#15803D" text-anchor="start">12 bạn</text>
+  <rect x="160.0" y="228" width="320" height="44" rx="22" fill="#1F2A44"/>
+  <text x="320" y="257" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">9 + 3 = 12 (bạn)</text>
+</svg>

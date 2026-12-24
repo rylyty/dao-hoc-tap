@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "subject": "math",
+  "grade": 2,
+  "topic": "g2-math-cd02",
+  "image_root": "data/grade2/math/",
+  "questions": [
+    {
+      "id": "g2-s1-c2-q0001",
+      "type": "multiple_choice",
+      "grade": 2,
+      "lesson": "g2-math-b07",
+      "skills": [
+        "addition-within-20-bridging-10"
+      ],
+      "difficulty": 1,
+      "prompt": {
+        "text": "Đếm các chấm tròn. 9 + 4 bằng bao nhiêu?",
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0001-prompt.svg",
+            "alt": "9 chấm xanh dương trong khung mười ô và 4 chấm xanh lá bên cạnh.",
+            "width": 600,
+            "height": 230
+          }
+        ]
+      },
+      "choices": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "answer": 1,
+      "solution": {
+        "text": "9 + 4 = 10 + 3 = 13.",
+        "steps": [
+          "9 cần thêm 1 để được 10.",
+          "Tách 4 = 1 + 3.",
+          "9 + 4 = 10 + 3 = 13."
+        ],
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0001-solution.svg",
+            "alt": "Lấy 1 chấm xanh lá điền cho đủ khung mười ô, còn 3 chấm; 10 + 3 = 13.",
+            "width": 600,
+            "height": 230
+          }
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0002",
+      "type": "gapfill",
+      "grade": 2,
+      "lesson": "g2-math-b07",
+      "skills": [
+        "addition-within-20-bridging-10"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "Điền số: 8 + 5 = 8 + 2 + [ ] = [ ]",
+        "images": []
+      },
+      "answer": [
+        "3",
+        "13"
+      ],
+      "solution": {
+        "text": "8 + 2 + 3 = 10 + 3 = 13.",
+        "steps": [
+          "8 cần thêm 2 để được 10.",
+          "5 = 2 + 3, nên ô thứ nhất là 3.",
+          "8 + 2 + 3 = 10 + 3 = 13."
+        ],
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0002-solution.svg",
+            "alt": "Lấy 2 chấm xanh lá điền cho đủ khung mười ô, còn 3 chấm; 10 + 3 = 13.",
+            "width": 600,
+            "height": 230
+          }
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0003",
+      "type": "multiple_choice",
+      "grade": 2,
+      "lesson": "g2-math-b08",
+      "skills": [
+        "addition-facts-to-20"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "Phép tính nào có kết quả khác các phép tính còn lại?",
+        "images": []
+      },
+      "choices": [
+        "7 + 6",
+        "9 + 4",
+        "8 + 5",
+        "6 + 8"
+      ],
+      "answer": 3,
+      "solution": {
+        "text": "Chỉ có 6 + 8 = 14, các phép tính khác đều bằng 13.",
+        "steps": [
+          "7 + 6 = 13",
+          "9 + 4 = 13",
+          "8 + 5 = 13",
+          "6 + 8 = 14",
+          "Chỉ có 6 + 8 = 14, các phép tính khác đều bằng 13."
+        ],
+        "images": []
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0004",
+      "type": "multiple_response",
+      "grade": 2,
+      "lesson": "g2-math-b08",
+      "skills": [
+        "addition-facts-to-20"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "Chọn tất cả các phép tính có kết quả bằng 15.",
+        "images": []
+      },
+      "choices": [
+        "9 + 6",
+        "8 + 7",
+        "7 + 7",
+        "6 + 9"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "solution": {
+        "text": "Các phép tính bằng 15: 9 + 6, 8 + 7, 6 + 9.",
+        "steps": [
+          "9 + 6 = 15",
+          "8 + 7 = 15",
+          "7 + 7 = 14",
+          "6 + 9 = 15",
+          "Các phép tính bằng 15: 9 + 6, 8 + 7, 6 + 9."
+        ],
+        "images": []
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0005",
+      "type": "gapfill",
+      "grade": 2,
+      "lesson": "g2-math-b09",
+      "skills": [
+        "word-problem-add-take-away"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "Trong vườn có 7 con gà đang ăn thóc. Có thêm 6 con gà chạy tới. Hỏi trong vườn có tất cả bao nhiêu con gà? Trả lời: [ ] con gà.",
+        "images": []
+      },
+      "answer": [
+        "13"
+      ],
+      "solution": {
+        "text": "Trong vườn có tất cả 13 con gà.",
+        "steps": [
+          "Có thêm gà chạy tới nên số gà nhiều lên: làm phép cộng.",
+          "7 + 6 = 13 (con gà).",
+          "Trong vườn có tất cả 13 con gà."
+        ],
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0005-solution.svg",
+            "alt": "Lấy 3 chấm xanh lá điền cho đủ khung mười ô, còn 3 chấm; 10 + 3 = 13.",
+            "width": 600,
+            "height": 230
+          }
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0006",
+      "type": "gapfill",
+      "grade": 2,
+      "lesson": "g2-math-b09",
+      "skills": [
+        "word-problem-add-take-away"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "Hà có 14 quả bóng bay. Gió thổi bay mất 6 quả. Hỏi Hà còn lại bao nhiêu quả bóng bay? Trả lời: [ ] quả.",
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0006-prompt.svg",
+            "alt": "14 chấm: một khung mười ô đầy và 4 chấm ở khung thứ hai.",
+            "width": 600,
+            "height": 230
+          }
+        ]
+      },
+      "answer": [
+        "8"
+      ],
+      "solution": {
+        "text": "Hà còn lại 8 quả bóng bay.",
+        "steps": [
+          "Bóng bay mất đi nên số bóng ít đi: làm phép trừ.",
+          "14 − 4 − 2 = 8.",
+          "Hà còn lại 8 quả bóng bay."
+        ],
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0006-solution.svg",
+            "alt": "Gạch 4 chấm lẻ trước, rồi gạch tiếp 2 chấm trong khung mười; còn 8 chấm.",
+            "width": 600,
+            "height": 230
+          }
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0007",
+      "type": "multiple_choice",
+      "grade": 2,
+      "lesson": "g2-math-b11",
+      "skills": [
+        "subtraction-within-20-bridging-10"
+      ],
+      "difficulty": 1,
+      "prompt": {
+        "text": "Đếm các chấm tròn. 13 − 5 bằng bao nhiêu?",
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0007-prompt.svg",
+            "alt": "13 chấm: một khung mười ô đầy và 3 chấm ở khung thứ hai.",
+            "width": 600,
+            "height": 230
+          }
+        ]
+      },
+      "choices": [
+        "7",
+        "8",
+        "9",
+        "18"
+      ],
+      "answer": 1,
+      "solution": {
+        "text": "13 − 5 = 8.",
+        "steps": [
+          "Bớt 3 chấm lẻ trước: 13 − 3 = 10.",
+          "5 = 3 + 2, còn phải bớt 2 nữa: 10 − 2 = 8.",
+          "13 − 5 = 8."
+        ],
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0007-solution.svg",
+            "alt": "Gạch 3 chấm lẻ trước, rồi gạch tiếp 2 chấm trong khung mười; còn 8 chấm.",
+            "width": 600,
+            "height": 230
+          }
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0008",
+      "type": "gapfill",
+      "grade": 2,
+      "lesson": "g2-math-b11",
+      "skills": [
+        "subtraction-within-20-bridging-10"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "Điền số: 15 − 7 = 15 − 5 − [ ] = [ ]",
+        "images": []
+      },
+      "answer": [
+        "2",
+        "8"
+      ],
+      "solution": {
+        "text": "10 − 2 = 8, vậy 15 − 7 = 8.",
+        "steps": [
+          "Bớt 5 trước để được 10: 15 − 5 = 10.",
+          "7 = 5 + 2, nên ô thứ nhất là 2.",
+          "10 − 2 = 8, vậy 15 − 7 = 8."
+        ],
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0008-solution.svg",
+            "alt": "Gạch 5 chấm lẻ trước, rồi gạch tiếp 2 chấm trong khung mười; còn 8 chấm.",
+            "width": 600,
+            "height": 230
+          }
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0009",
+      "type": "multiple_choice",
+      "grade": 2,
+      "lesson": "g2-math-b12",
+      "skills": [
+        "subtraction-facts-to-20"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "16 − 9 bằng bao nhiêu?",
+        "images": []
+      },
+      "choices": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 1,
+      "solution": {
+        "text": "Vậy 16 − 9 = 7.",
+        "steps": [
+          "Nghĩ phép cộng: 9 + 7 = 16.",
+          "Vậy 16 − 9 = 7."
+        ],
+        "images": []
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0010",
+      "type": "multiple_response",
+      "grade": 2,
+      "lesson": "g2-math-b12",
+      "skills": [
+        "subtraction-facts-to-20"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "Chọn tất cả các phép trừ có hiệu bằng 6.",
+        "images": []
+      },
+      "choices": [
+        "12 − 6",
+        "14 − 8",
+        "13 − 6",
+        "15 − 9"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "solution": {
+        "text": "Các phép trừ có hiệu bằng 6: 12 − 6, 14 − 8, 15 − 9.",
+        "steps": [
+          "12 − 6 = 6",
+          "14 − 8 = 6",
+          "13 − 6 = 7",
+          "15 − 9 = 6",
+          "Các phép trừ có hiệu bằng 6: 12 − 6, 14 − 8, 15 − 9."
+        ],
+        "images": []
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0011",
+      "type": "gapfill",
+      "grade": 2,
+      "lesson": "g2-math-b13",
+      "skills": [
+        "word-problem-more-less"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "Tổ Một có 9 bạn. Tổ Hai nhiều hơn tổ Một 3 bạn. Hỏi tổ Hai có bao nhiêu bạn? Trả lời: [ ] bạn.",
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0011-prompt.svg",
+            "alt": "Sơ đồ đoạn thẳng: Tổ Một 9 bạn; Tổ Hai nhiều hơn 3 bạn.",
+            "width": 640,
+            "height": 220
+          }
+        ]
+      },
+      "answer": [
+        "12"
+      ],
+      "solution": {
+        "text": "Tổ Hai có 12 bạn.",
+        "steps": [
+          "Tổ Hai nhiều hơn nên lấy số bạn tổ Một cộng thêm 3.",
+          "9 + 3 = 12 (bạn).",
+          "Tổ Hai có 12 bạn."
+        ],
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0011-solution.svg",
+            "alt": "Sơ đồ đoạn thẳng: Tổ Một 9 bạn; Tổ Hai nhiều hơn 3 bạn.",
+            "width": 640,
+            "height": 290
+          }
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0012",
+      "type": "multiple_choice",
+      "grade": 2,
+      "lesson": "g2-math-b13",
+      "skills": [
+        "word-problem-more-less"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "text": "Hộp bút xanh có 15 chiếc. Hộp bút đỏ ít hơn hộp bút xanh 7 chiếc. Hộp bút đỏ có bao nhiêu chiếc bút?",
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0012-prompt.svg",
+            "alt": "Sơ đồ đoạn thẳng: Hộp xanh 15 chiếc; Hộp đỏ ít hơn 7 chiếc.",
+            "width": 640,
+            "height": 220
+          }
+        ]
+      },
+      "choices": [
+        "7 chiếc",
+        "8 chiếc",
+        "9 chiếc",
+        "22 chiếc"
+      ],
+      "answer": 1,
+      "solution": {
+        "text": "15 − 7 = 8 (chiếc).",
+        "steps": [
+          "Hộp đỏ ít hơn nên lấy số bút hộp xanh trừ đi 7.",
+          "Chú ý: 22 là kết quả của 15 + 7, sai vì đề bài nói ít hơn.",
+          "15 − 7 = 8 (chiếc)."
+        ],
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0012-solution.svg",
+            "alt": "Sơ đồ đoạn thẳng: Hộp xanh 15 chiếc; Hộp đỏ ít hơn 7 chiếc.",
+            "width": 640,
+            "height": 290
+          }
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0013",
+      "type": "gapfill",
+      "grade": 2,
+      "lesson": "g2-math-b14",
+      "skills": [
+        "addition-within-20-bridging-10",
+        "subtraction-within-20-bridging-10"
+      ],
+      "difficulty": 2,
+      "prompt": {
+        "text": "Tính theo chiều mũi tên. Số ở hình thoi: [ ]. Số ở hình tam giác: [ ].",
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0013-prompt.svg",
+            "alt": "Bắt đầu từ 6, cộng 7, trừ 5; hai ô trống cần điền.",
+            "width": 600,
+            "height": 160
+          }
+        ]
+      },
+      "answer": [
+        "13",
+        "8"
+      ],
+      "solution": {
+        "text": "13 − 5 = 8, điền 8 vào hình tam giác.",
+        "steps": [
+          "6 + 7 = 13, điền 13 vào hình thoi.",
+          "13 − 5 = 8, điền 8 vào hình tam giác."
+        ],
+        "images": [
+          {
+            "src": "img/g2-s1-c2-q0013-solution.svg",
+            "alt": "Bắt đầu từ 6, cộng 7, trừ 5; kết quả lần lượt là 13, 8.",
+            "width": 600,
+            "height": 160
+          }
+        ]
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "g2-s1-c2-q0014",
+      "type": "multiple_choice",
+      "grade": 2,
+      "lesson": "g2-math-b14",
+      "skills": [
+        "addition-facts-to-20",
+        "subtraction-facts-to-20"
+      ],
+      "difficulty": 3,
+      "prompt": {
+        "text": "Chọn dấu thích hợp: 7 + 8 [ ] 16 − 9",
+        "images": []
+      },
+      "choices": [
+        ">",
+        "<",
+        "="
+      ],
+      "answer": 0,
+      "solution": {
+        "text": "15 > 7, nên chọn dấu >.",
+        "steps": [
+          "7 + 8 = 15.",
+          "16 − 9 = 7.",
+          "15 > 7, nên chọn dấu >."
+        ],
+        "images": []
+      },
+      "source": {
+        "kind": "original",
+        "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+      },
+      "status": "draft"
+    }
+  ]
+}

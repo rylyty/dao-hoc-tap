@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img" aria-labelledby="g2-s1-c2-q0001-solution-title g2-s1-c2-q0001-solution-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-s1-c2-q0001-solution-title">9 + 4 = 13</title>
+  <desc id="g2-s1-c2-q0001-solution-desc">Lấy 1 chấm xanh lá điền cho đủ khung mười ô, còn 3 chấm; 10 + 3 = 13.</desc>
+  <rect width="600" height="230" rx="16" fill="#FFF8EC"/>
+  <rect x="40" y="40" width="150" height="60" rx="4" fill="#fff" stroke="#C9B99A" stroke-width="1.5"/>
+  <line x1="70" y1="40" x2="70" y2="100" stroke="#C9B99A"/>
+  <line x1="100" y1="40" x2="100" y2="100" stroke="#C9B99A"/>
+  <line x1="130" y1="40" x2="130" y2="100" stroke="#C9B99A"/>
+  <line x1="160" y1="40" x2="160" y2="100" stroke="#C9B99A"/>
+  <line x1="40" y1="70" x2="190" y2="70" stroke="#C9B99A"/>
+  <circle cx="55.0" cy="55.0" r="10.799999999999999" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+  <circle cx="51.2" cy="51.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="85.0" cy="55.0" r="10.799999999999999" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+  <circle cx="81.2" cy="51.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="115.0" cy="55.0" r="10.799999999999999" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+  <circle cx="111.2" cy="51.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="145.0" cy="55.0" r="10.799999999999999" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+  <circle cx="141.2" cy="51.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="175.0" cy="55.0" r="10.799999999999999" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+  <circle cx="171.2" cy="51.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="55.0" cy="85.0" r="10.799999999999999" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+  <circle cx="51.2" cy="81.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="85.0" cy="85.0" r="10.799999999999999" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+  <circle cx="81.2" cy="81.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="115.0" cy="85.0" r="10.799999999999999" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+  <circle cx="111.2" cy="81.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="145.0" cy="85.0" r="10.799999999999999" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.5"/>
+  <circle cx="141.2" cy="81.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="175.0" cy="85.0" r="10.799999999999999" fill="#22A06B" stroke="#15803D" stroke-width="1.5"/>
+  <circle cx="171.2" cy="81.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <rect x="250" y="40" width="150" height="60" rx="4" fill="#fff" stroke="#C9B99A" stroke-width="1.5"/>
+  <line x1="280" y1="40" x2="280" y2="100" stroke="#C9B99A"/>
+  <line x1="310" y1="40" x2="310" y2="100" stroke="#C9B99A"/>
+  <line x1="340" y1="40" x2="340" y2="100" stroke="#C9B99A"/>
+  <line x1="370" y1="40" x2="370" y2="100" stroke="#C9B99A"/>
+  <line x1="250" y1="70" x2="400" y2="70" stroke="#C9B99A"/>
+  <circle cx="265.0" cy="55.0" r="10.799999999999999" fill="#22A06B" stroke="#15803D" stroke-width="1.5"/>
+  <circle cx="261.2" cy="51.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="295.0" cy="55.0" r="10.799999999999999" fill="#22A06B" stroke="#15803D" stroke-width="1.5"/>
+  <circle cx="291.2" cy="51.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <circle cx="325.0" cy="55.0" r="10.799999999999999" fill="#22A06B" stroke="#15803D" stroke-width="1.5"/>
+  <circle cx="321.2" cy="51.2" r="3.2" fill="#fff" opacity="0.7"/>
+  <text x="115" y="128" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="middle">10</text>
+  <text x="325" y="128" font-size="22" font-weight="700" fill="#15803D" text-anchor="middle">3</text>
+  <text x="470" y="72" font-size="17" font-weight="600" fill="#E5484D" text-anchor="middle">Lấy 1 chấm</text>
+  <text x="470" y="96" font-size="17" font-weight="600" fill="#E5484D" text-anchor="middle">cho đủ 10</text>
+  <rect x="130.0" y="168" width="340" height="44" rx="22" fill="#1F2A44"/>
+  <text x="300" y="197" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">9 + 4 = 10 + 3 = 13</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-labelledby="g2-math-mid1-de01-q02-solution-title g2-math-mid1-de01-q02-solution-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-mid1-de01-q02-solution-title">Số liền trước của 79</title>
+  <desc id="g2-math-mid1-de01-q02-solution-desc">Tia số từ 76 đến 82; từ 79 nhảy một bước được 78, là số liền trước.</desc>
+  <rect width="640" height="160" rx="16" fill="#FFF8EC"/>
+  <line x1="30" y1="90" x2="610" y2="90" stroke="#1F2A44" stroke-width="2"/>
+  <path d="M600 83 L614 90 L600 97 Z" fill="#1F2A44"/>
+  <line x1="60" y1="82" x2="60" y2="98" stroke="#1F2A44" stroke-width="2"/>
+  <text x="60" y="129" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="middle">76</text>
+  <line x1="146" y1="82" x2="146" y2="98" stroke="#1F2A44" stroke-width="2"/>
+  <text x="146" y="129" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="middle">77</text>
+  <line x1="232" y1="82" x2="232" y2="98" stroke="#1F2A44" stroke-width="2"/>
+  <circle cx="232" cy="122" r="18" fill="#E5484D"/>
+  <text x="232" y="129" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">78</text>
+  <line x1="318" y1="82" x2="318" y2="98" stroke="#1F2A44" stroke-width="2"/>
+  <circle cx="318" cy="122" r="18" fill="#3B82F6"/>
+  <text x="318" y="129" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">79</text>
+  <line x1="404" y1="82" x2="404" y2="98" stroke="#1F2A44" stroke-width="2"/>
+  <text x="404" y="129" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="middle">80</text>
+  <line x1="490" y1="82" x2="490" y2="98" stroke="#1F2A44" stroke-width="2"/>
+  <text x="490" y="129" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="middle">81</text>
+  <line x1="576" y1="82" x2="576" y2="98" stroke="#1F2A44" stroke-width="2"/>
+  <text x="576" y="129" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="middle">82</text>
+  <path d="M318 76 Q275.0 36 232 76" fill="none" stroke="#E5484D" stroke-width="2.5"/>
+  <text x="275.0" y="44" font-size="18" font-weight="700" fill="#E5484D" text-anchor="middle">−1</text>
+</svg>

@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "subject": "math",
+  "grade": 2,
+  "curriculum": "CTGDPT 2018",
+  "book": {
+    "title": "Toán 2",
+    "series": "Kết nối tri thức với cuộc sống",
+    "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+    "volumes": [
+      {
+        "volume": 1,
+        "semester": 1,
+        "file": "assets/grade2/math/text-book/1-sgk-toan-2-ket-noi-tri-thuc-tap-1-1763523535048210837133.pdf",
+        "pdf_page_offset": 1
+      },
+      {
+        "volume": 2,
+        "semester": 2,
+        "file": "assets/grade2/math/text-book/SGK - Toán 2 - Tập 2 - Chương trình mới.pdf",
+        "pdf_page_offset": 1
+      }
+    ]
+  },
+  "strands": [
+    {
+      "id": "number",
+      "name": "Số"
+    },
+    {
+      "id": "operations",
+      "name": "Phép tính"
+    },
+    {
+      "id": "measurement",
+      "name": "Đo lường"
+    },
+    {
+      "id": "geometry",
+      "name": "Hình học"
+    },
+    {
+      "id": "statistics_probability",
+      "name": "Thống kê và xác suất"
+    }
+  ],
+  "skills": [
+    {
+      "id": "numbers-to-100",
+      "strand": "number",
+      "name": "Đọc, viết, cấu tạo số đến 100"
+    },
+    {
+      "id": "compare-numbers-to-100",
+      "strand": "number",
+      "name": "So sánh, sắp xếp các số đến 100"
+    },
+    {
+      "id": "number-line",
+      "strand": "number",
+      "name": "Tia số"
+    },
+    {
+      "id": "predecessor-successor",
+      "strand": "number",
+      "name": "Số liền trước, số liền sau"
+    },
+    {
+      "id": "place-value-hundreds",
+      "strand": "number",
+      "name": "Đơn vị, chục, trăm, nghìn"
+    },
+    {
+      "id": "round-hundreds-tens",
+      "strand": "number",
+      "name": "Số tròn trăm, tròn chục"
+    },
+    {
+      "id": "numbers-to-1000",
+      "strand": "number",
+      "name": "Đọc, viết, cấu tạo số có ba chữ số"
+    },
+    {
+      "id": "expanded-form",
+      "strand": "number",
+      "name": "Viết số thành tổng các trăm, chục, đơn vị"
+    },
+    {
+      "id": "compare-numbers-to-1000",
+      "strand": "number",
+      "name": "So sánh, sắp xếp các số đến 1 000"
+    },
+    {
+      "id": "addition-subtraction-terms",
+      "strand": "operations",
+      "name": "Số hạng, tổng; số bị trừ, số trừ, hiệu"
+    },
+    {
+      "id": "more-less-by",
+      "strand": "operations",
+      "name": "Hơn, kém nhau bao nhiêu"
+    },
+    {
+      "id": "add-sub-within-100-no-carry",
+      "strand": "operations",
+      "name": "Cộng, trừ (không nhớ) trong phạm vi 100"
+    },
+    {
+      "id": "addition-within-20-bridging-10",
+      "strand": "operations",
+      "name": "Phép cộng qua 10 trong phạm vi 20"
+    },
+    {
+      "id": "addition-facts-to-20",
+      "strand": "operations",
+      "name": "Bảng cộng qua 10"
+    },
+    {
+      "id": "subtraction-within-20-bridging-10",
+      "strand": "operations",
+      "name": "Phép trừ qua 10 trong phạm vi 20"
+    },
+    {
+      "id": "subtraction-facts-to-20",
+      "strand": "operations",
+      "name": "Bảng trừ qua 10"
+    },
+    {
+      "id": "word-problem-add-take-away",
+      "strand": "operations",
+      "name": "Bài toán về thêm, bớt một số đơn vị"
+    },
+    {
+      "id": "word-problem-more-less",
+      "strand": "operations",
+      "name": "Bài toán về nhiều hơn, ít hơn một số đơn vị"
+    },
+    {
+      "id": "addition-within-100-with-carry",
+      "strand": "operations",
+      "name": "Phép cộng có nhớ trong phạm vi 100"
+    },
+    {
+      "id": "subtraction-within-100-with-borrow",
+      "strand": "operations",
+      "name": "Phép trừ có nhớ trong phạm vi 100"
+    },
+    {
+      "id": "multiplication-concept",
+      "strand": "operations",
+      "name": "Phép nhân"
+    },
+    {
+      "id": "multiplication-terms",
+      "strand": "operations",
+      "name": "Thừa số, tích"
+    },
+    {
+      "id": "times-table-2",
+      "strand": "operations",
+      "name": "Bảng nhân 2"
+    },
+    {
+      "id": "times-table-5",
+      "strand": "operations",
+      "name": "Bảng nhân 5"
+    },
+    {
+      "id": "division-concept",
+      "strand": "operations",
+      "name": "Phép chia"
+    },
+    {
+      "id": "division-terms",
+      "strand": "operations",
+      "name": "Số bị chia, số chia, thương"
+    },
+    {
+      "id": "division-table-2",
+      "strand": "operations",
+      "name": "Bảng chia 2"
+    },
+    {
+      "id": "division-table-5",
+      "strand": "operations",
+      "name": "Bảng chia 5"
+    },
+    {
+      "id": "add-sub-within-1000-no-carry",
+      "strand": "operations",
+      "name": "Cộng, trừ (không nhớ) trong phạm vi 1 000"
+    },
+    {
+      "id": "add-sub-within-1000-with-carry",
+      "strand": "operations",
+      "name": "Cộng, trừ (có nhớ) trong phạm vi 1 000"
+    },
+    {
+      "id": "mass-kilogram",
+      "strand": "measurement",
+      "name": "Ki-lô-gam"
+    },
+    {
+      "id": "capacity-litre",
+      "strand": "measurement",
+      "name": "Lít"
+    },
+    {
+      "id": "time-hour-minute",
+      "strand": "measurement",
+      "name": "Ngày – giờ, giờ – phút; xem đồng hồ"
+    },
+    {
+      "id": "calendar-day-month",
+      "strand": "measurement",
+      "name": "Ngày – tháng; xem lịch"
+    },
+    {
+      "id": "length-dm-m-km",
+      "strand": "measurement",
+      "name": "Đề-xi-mét, mét, ki-lô-mét"
+    },
+    {
+      "id": "vietnamese-money",
+      "strand": "measurement",
+      "name": "Tiền Việt Nam"
+    },
+    {
+      "id": "point-segment-line-curve",
+      "strand": "geometry",
+      "name": "Điểm, đoạn thẳng, đường thẳng, đường cong"
+    },
+    {
+      "id": "collinear-points",
+      "strand": "geometry",
+      "name": "Ba điểm thẳng hàng"
+    },
+    {
+      "id": "polyline-length",
+      "strand": "geometry",
+      "name": "Đường gấp khúc, độ dài đường gấp khúc"
+    },
+    {
+      "id": "quadrilateral",
+      "strand": "geometry",
+      "name": "Hình tứ giác"
+    },
+    {
+      "id": "counting-figures",
+      "strand": "geometry",
+      "name": "Đếm hình (đoạn thẳng, tam giác, tứ giác)"
+    },
+    {
+      "id": "fold-cut-assemble-shapes",
+      "strand": "geometry",
+      "name": "Gấp, cắt, ghép, xếp hình"
+    },
+    {
+      "id": "draw-segment",
+      "strand": "geometry",
+      "name": "Vẽ đoạn thẳng"
+    },
+    {
+      "id": "solids-cylinder-sphere",
+      "strand": "geometry",
+      "name": "Khối trụ, khối cầu"
+    },
+    {
+      "id": "collect-classify-count-data",
+      "strand": "statistics_probability",
+      "name": "Thu thập, phân loại, kiểm đếm số liệu"
+    },
+    {
+      "id": "pictograph",
+      "strand": "statistics_probability",
+      "name": "Biểu đồ tranh"
+    },
+    {
+      "id": "certain-possible-impossible",
+      "strand": "statistics_probability",
+      "name": "Chắc chắn, có thể, không thể"
+    }
+  ],
+  "topics": [
+    {
+      "id": "g2-math-cd01",
+      "number": 1,
+      "title": "Ôn tập và bổ sung",
+      "volume": 1,
+      "semester": 1,
+      "page": 6,
+      "strands": [
+        "number",
+        "operations"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b01",
+          "number": 1,
+          "title": "Ôn tập các số đến 100",
+          "kind": "review",
+          "page": 6,
+          "pdf_page": 7,
+          "skills": [
+            "numbers-to-100",
+            "compare-numbers-to-100"
+          ]
+        },
+        {
+          "id": "g2-math-b02",
+          "number": 2,
+          "title": "Tia số. Số liền trước, số liền sau",
+          "kind": "new",
+          "page": 10,
+          "pdf_page": 11,
+          "skills": [
+            "number-line",
+            "predecessor-successor"
+          ]
+        },
+        {
+          "id": "g2-math-b03",
+          "number": 3,
+          "title": "Các thành phần của phép cộng, phép trừ",
+          "kind": "new",
+          "page": 13,
+          "pdf_page": 14,
+          "skills": [
+            "addition-subtraction-terms"
+          ]
+        },
+        {
+          "id": "g2-math-b04",
+          "number": 4,
+          "title": "Hơn, kém nhau bao nhiêu",
+          "kind": "new",
+          "page": 16,
+          "pdf_page": 17,
+          "skills": [
+            "more-less-by"
+          ]
+        },
+        {
+          "id": "g2-math-b05",
+          "number": 5,
+          "title": "Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100",
+          "kind": "review",
+          "page": 19,
+          "pdf_page": 20,
+          "skills": [
+            "add-sub-within-100-no-carry"
+          ]
+        },
+        {
+          "id": "g2-math-b06",
+          "number": 6,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 23,
+          "pdf_page": 24,
+          "skills": [
+            "numbers-to-100",
+            "compare-numbers-to-100",
+            "number-line",
+            "predecessor-successor",
+            "addition-subtraction-terms",
+            "more-less-by",
+            "add-sub-within-100-no-carry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd02",
+      "number": 2,
+      "title": "Phép cộng, phép trừ trong phạm vi 20",
+      "volume": 1,
+      "semester": 1,
+      "page": 26,
+      "strands": [
+        "operations"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b07",
+          "number": 7,
+          "title": "Phép cộng (qua 10) trong phạm vi 20",
+          "kind": "new",
+          "page": 26,
+          "pdf_page": 27,
+          "skills": [
+            "addition-within-20-bridging-10"
+          ]
+        },
+        {
+          "id": "g2-math-b08",
+          "number": 8,
+          "title": "Bảng cộng (qua 10)",
+          "kind": "new",
+          "page": 33,
+          "pdf_page": 34,
+          "skills": [
+            "addition-facts-to-20"
+          ]
+        },
+        {
+          "id": "g2-math-b09",
+          "number": 9,
+          "title": "Bài toán về thêm, bớt một số đơn vị",
+          "kind": "new",
+          "page": 36,
+          "pdf_page": 37,
+          "skills": [
+            "word-problem-add-take-away"
+          ]
+        },
+        {
+          "id": "g2-math-b10",
+          "number": 10,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 38,
+          "pdf_page": 39,
+          "skills": [
+            "addition-within-20-bridging-10",
+            "addition-facts-to-20",
+            "word-problem-add-take-away"
+          ]
+        },
+        {
+          "id": "g2-math-b11",
+          "number": 11,
+          "title": "Phép trừ (qua 10) trong phạm vi 20",
+          "kind": "new",
+          "page": 41,
+          "pdf_page": 42,
+          "skills": [
+            "subtraction-within-20-bridging-10"
+          ]
+        },
+        {
+          "id": "g2-math-b12",
+          "number": 12,
+          "title": "Bảng trừ (qua 10)",
+          "kind": "new",
+          "page": 47,
+          "pdf_page": 48,
+          "skills": [
+            "subtraction-facts-to-20"
+          ]
+        },
+        {
+          "id": "g2-math-b13",
+          "number": 13,
+          "title": "Bài toán về nhiều hơn, ít hơn một số đơn vị",
+          "kind": "new",
+          "page": 50,
+          "pdf_page": 51,
+          "skills": [
+            "word-problem-more-less"
+          ]
+        },
+        {
+          "id": "g2-math-b14",
+          "number": 14,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 53,
+          "pdf_page": 54,
+          "skills": [
+            "addition-within-20-bridging-10",
+            "addition-facts-to-20",
+            "word-problem-add-take-away",
+            "subtraction-within-20-bridging-10",
+            "subtraction-facts-to-20",
+            "word-problem-more-less"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd03",
+      "number": 3,
+      "title": "Làm quen với khối lượng, dung tích",
+      "volume": 1,
+      "semester": 1,
+      "page": 57,
+      "strands": [
+        "measurement"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b15",
+          "number": 15,
+          "title": "Ki-lô-gam",
+          "kind": "new",
+          "page": 57,
+          "pdf_page": 58,
+          "skills": [
+            "mass-kilogram"
+          ]
+        },
+        {
+          "id": "g2-math-b16",
+          "number": 16,
+          "title": "Lít",
+          "kind": "new",
+          "page": 62,
+          "pdf_page": 63,
+          "skills": [
+            "capacity-litre"
+          ]
+        },
+        {
+          "id": "g2-math-b17",
+          "number": 17,
+          "title": "Thực hành và trải nghiệm với các đơn vị ki-lô-gam, lít",
+          "kind": "hands-on",
+          "page": 66,
+          "pdf_page": 67,
+          "skills": [
+            "mass-kilogram",
+            "capacity-litre"
+          ]
+        },
+        {
+          "id": "g2-math-b18",
+          "number": 18,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 70,
+          "pdf_page": 71,
+          "skills": [
+            "mass-kilogram",
+            "capacity-litre"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd04",
+      "number": 4,
+      "title": "Phép cộng, phép trừ (có nhớ) trong phạm vi 100",
+      "volume": 1,
+      "semester": 1,
+      "page": 72,
+      "strands": [
+        "operations"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b19",
+          "number": 19,
+          "title": "Phép cộng (có nhớ) số có hai chữ số với số có một chữ số",
+          "kind": "new",
+          "page": 72,
+          "pdf_page": 73,
+          "skills": [
+            "addition-within-100-with-carry"
+          ]
+        },
+        {
+          "id": "g2-math-b20",
+          "number": 20,
+          "title": "Phép cộng (có nhớ) số có hai chữ số với số có hai chữ số",
+          "kind": "new",
+          "page": 76,
+          "pdf_page": 77,
+          "skills": [
+            "addition-within-100-with-carry"
+          ]
+        },
+        {
+          "id": "g2-math-b21",
+          "number": 21,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 80,
+          "pdf_page": 81,
+          "skills": [
+            "addition-within-100-with-carry"
+          ]
+        },
+        {
+          "id": "g2-math-b22",
+          "number": 22,
+          "title": "Phép trừ (có nhớ) số có hai chữ số cho số có một chữ số",
+          "kind": "new",
+          "page": 83,
+          "pdf_page": 84,
+          "skills": [
+            "subtraction-within-100-with-borrow"
+          ]
+        },
+        {
+          "id": "g2-math-b23",
+          "number": 23,
+          "title": "Phép trừ (có nhớ) số có hai chữ số cho số có hai chữ số",
+          "kind": "new",
+          "page": 89,
+          "pdf_page": 90,
+          "skills": [
+            "subtraction-within-100-with-borrow"
+          ]
+        },
+        {
+          "id": "g2-math-b24",
+          "number": 24,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 95,
+          "pdf_page": 96,
+          "skills": [
+            "addition-within-100-with-carry",
+            "subtraction-within-100-with-borrow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd05",
+      "number": 5,
+      "title": "Làm quen với hình phẳng",
+      "volume": 1,
+      "semester": 1,
+      "page": 98,
+      "strands": [
+        "geometry"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b25",
+          "number": 25,
+          "title": "Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng",
+          "kind": "new",
+          "page": 98,
+          "pdf_page": 99,
+          "skills": [
+            "point-segment-line-curve",
+            "collinear-points"
+          ]
+        },
+        {
+          "id": "g2-math-b26",
+          "number": 26,
+          "title": "Đường gấp khúc. Hình tứ giác",
+          "kind": "new",
+          "page": 102,
+          "pdf_page": 103,
+          "skills": [
+            "polyline-length",
+            "quadrilateral",
+            "counting-figures"
+          ]
+        },
+        {
+          "id": "g2-math-b27",
+          "number": 27,
+          "title": "Thực hành gấp, cắt, ghép, xếp hình. Vẽ đoạn thẳng",
+          "kind": "hands-on",
+          "page": 106,
+          "pdf_page": 107,
+          "skills": [
+            "fold-cut-assemble-shapes",
+            "draw-segment"
+          ]
+        },
+        {
+          "id": "g2-math-b28",
+          "number": 28,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 110,
+          "pdf_page": 111,
+          "skills": [
+            "point-segment-line-curve",
+            "collinear-points",
+            "polyline-length",
+            "quadrilateral",
+            "counting-figures",
+            "fold-cut-assemble-shapes",
+            "draw-segment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd06",
+      "number": 6,
+      "title": "Ngày – giờ, giờ – phút, ngày – tháng",
+      "volume": 1,
+      "semester": 1,
+      "page": 112,
+      "strands": [
+        "measurement"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b29",
+          "number": 29,
+          "title": "Ngày – giờ, giờ – phút",
+          "kind": "new",
+          "page": 112,
+          "pdf_page": 113,
+          "skills": [
+            "time-hour-minute"
+          ]
+        },
+        {
+          "id": "g2-math-b30",
+          "number": 30,
+          "title": "Ngày – tháng",
+          "kind": "new",
+          "page": 116,
+          "pdf_page": 117,
+          "skills": [
+            "calendar-day-month"
+          ]
+        },
+        {
+          "id": "g2-math-b31",
+          "number": 31,
+          "title": "Thực hành và trải nghiệm xem đồng hồ, xem lịch",
+          "kind": "hands-on",
+          "page": 119,
+          "pdf_page": 120,
+          "skills": [
+            "time-hour-minute",
+            "calendar-day-month"
+          ]
+        },
+        {
+          "id": "g2-math-b32",
+          "number": 32,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 122,
+          "pdf_page": 123,
+          "skills": [
+            "time-hour-minute",
+            "calendar-day-month"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd07",
+      "number": 7,
+      "title": "Ôn tập học kì 1",
+      "volume": 1,
+      "semester": 1,
+      "page": 124,
+      "strands": [
+        "number",
+        "operations",
+        "measurement",
+        "geometry"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b33",
+          "number": 33,
+          "title": "Ôn tập phép cộng, phép trừ trong phạm vi 20, 100",
+          "kind": "review",
+          "page": 124,
+          "pdf_page": 125,
+          "skills": [
+            "addition-within-20-bridging-10",
+            "subtraction-within-20-bridging-10",
+            "addition-within-100-with-carry",
+            "subtraction-within-100-with-borrow",
+            "word-problem-add-take-away",
+            "word-problem-more-less"
+          ]
+        },
+        {
+          "id": "g2-math-b34",
+          "number": 34,
+          "title": "Ôn tập hình phẳng",
+          "kind": "review",
+          "page": 129,
+          "pdf_page": 130,
+          "skills": [
+            "point-segment-line-curve",
+            "collinear-points",
+            "polyline-length",
+            "quadrilateral",
+            "counting-figures"
+          ]
+        },
+        {
+          "id": "g2-math-b35",
+          "number": 35,
+          "title": "Ôn tập đo lường",
+          "kind": "review",
+          "page": 132,
+          "pdf_page": 133,
+          "skills": [
+            "mass-kilogram",
+            "capacity-litre",
+            "time-hour-minute",
+            "calendar-day-month"
+          ]
+        },
+        {
+          "id": "g2-math-b36",
+          "number": 36,
+          "title": "Ôn tập chung",
+          "kind": "review",
+          "page": 135,
+          "pdf_page": 136,
+          "skills": [
+            "numbers-to-100",
+            "addition-within-100-with-carry",
+            "subtraction-within-100-with-borrow",
+            "quadrilateral",
+            "time-hour-minute"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd08",
+      "number": 8,
+      "title": "Phép nhân, phép chia",
+      "volume": 2,
+      "semester": 2,
+      "page": 4,
+      "strands": [
+        "operations"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b37",
+          "number": 37,
+          "title": "Phép nhân",
+          "kind": "new",
+          "page": 4,
+          "pdf_page": 5,
+          "skills": [
+            "multiplication-concept"
+          ]
+        },
+        {
+          "id": "g2-math-b38",
+          "number": 38,
+          "title": "Thừa số, tích",
+          "kind": "new",
+          "page": 7,
+          "pdf_page": 8,
+          "skills": [
+            "multiplication-terms"
+          ]
+        },
+        {
+          "id": "g2-math-b39",
+          "number": 39,
+          "title": "Bảng nhân 2",
+          "kind": "new",
+          "page": 9,
+          "pdf_page": 10,
+          "skills": [
+            "times-table-2"
+          ]
+        },
+        {
+          "id": "g2-math-b40",
+          "number": 40,
+          "title": "Bảng nhân 5",
+          "kind": "new",
+          "page": 12,
+          "pdf_page": 13,
+          "skills": [
+            "times-table-5"
+          ]
+        },
+        {
+          "id": "g2-math-b41",
+          "number": 41,
+          "title": "Phép chia",
+          "kind": "new",
+          "page": 15,
+          "pdf_page": 16,
+          "skills": [
+            "division-concept"
+          ]
+        },
+        {
+          "id": "g2-math-b42",
+          "number": 42,
+          "title": "Số bị chia, số chia, thương",
+          "kind": "new",
+          "page": 18,
+          "pdf_page": 19,
+          "skills": [
+            "division-terms"
+          ]
+        },
+        {
+          "id": "g2-math-b43",
+          "number": 43,
+          "title": "Bảng chia 2",
+          "kind": "new",
+          "page": 21,
+          "pdf_page": 22,
+          "skills": [
+            "division-table-2"
+          ]
+        },
+        {
+          "id": "g2-math-b44",
+          "number": 44,
+          "title": "Bảng chia 5",
+          "kind": "new",
+          "page": 24,
+          "pdf_page": 25,
+          "skills": [
+            "division-table-5"
+          ]
+        },
+        {
+          "id": "g2-math-b45",
+          "number": 45,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 27,
+          "pdf_page": 28,
+          "skills": [
+            "multiplication-concept",
+            "multiplication-terms",
+            "times-table-2",
+            "times-table-5",
+            "division-concept",
+            "division-terms",
+            "division-table-2",
+            "division-table-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd09",
+      "number": 9,
+      "title": "Làm quen với hình khối",
+      "volume": 2,
+      "semester": 2,
+      "page": 34,
+      "strands": [
+        "geometry"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b46",
+          "number": 46,
+          "title": "Khối trụ, khối cầu",
+          "kind": "new",
+          "page": 34,
+          "pdf_page": 35,
+          "skills": [
+            "solids-cylinder-sphere"
+          ]
+        },
+        {
+          "id": "g2-math-b47",
+          "number": 47,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 37,
+          "pdf_page": 38,
+          "skills": [
+            "solids-cylinder-sphere"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd10",
+      "number": 10,
+      "title": "Các số trong phạm vi 1 000",
+      "volume": 2,
+      "semester": 2,
+      "page": 40,
+      "strands": [
+        "number"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b48",
+          "number": 48,
+          "title": "Đơn vị, chục, trăm, nghìn",
+          "kind": "new",
+          "page": 40,
+          "pdf_page": 41,
+          "skills": [
+            "place-value-hundreds"
+          ]
+        },
+        {
+          "id": "g2-math-b49",
+          "number": 49,
+          "title": "Các số tròn trăm, tròn chục",
+          "kind": "new",
+          "page": 43,
+          "pdf_page": 44,
+          "skills": [
+            "round-hundreds-tens"
+          ]
+        },
+        {
+          "id": "g2-math-b50",
+          "number": 50,
+          "title": "So sánh các số tròn trăm, tròn chục",
+          "kind": "new",
+          "page": 47,
+          "pdf_page": 48,
+          "skills": [
+            "round-hundreds-tens",
+            "compare-numbers-to-1000"
+          ]
+        },
+        {
+          "id": "g2-math-b51",
+          "number": 51,
+          "title": "Số có ba chữ số",
+          "kind": "new",
+          "page": 50,
+          "pdf_page": 51,
+          "skills": [
+            "numbers-to-1000"
+          ]
+        },
+        {
+          "id": "g2-math-b52",
+          "number": 52,
+          "title": "Viết số thành tổng các trăm, chục, đơn vị",
+          "kind": "new",
+          "page": 55,
+          "pdf_page": 56,
+          "skills": [
+            "expanded-form"
+          ]
+        },
+        {
+          "id": "g2-math-b53",
+          "number": 53,
+          "title": "So sánh các số có ba chữ số",
+          "kind": "new",
+          "page": 58,
+          "pdf_page": 59,
+          "skills": [
+            "compare-numbers-to-1000"
+          ]
+        },
+        {
+          "id": "g2-math-b54",
+          "number": 54,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 61,
+          "pdf_page": 62,
+          "skills": [
+            "place-value-hundreds",
+            "round-hundreds-tens",
+            "compare-numbers-to-1000",
+            "numbers-to-1000",
+            "expanded-form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd11",
+      "number": 11,
+      "title": "Độ dài và đơn vị đo độ dài. Tiền Việt Nam",
+      "volume": 2,
+      "semester": 2,
+      "page": 65,
+      "strands": [
+        "measurement"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b55",
+          "number": 55,
+          "title": "Đề-xi-mét. Mét. Ki-lô-mét",
+          "kind": "new",
+          "page": 65,
+          "pdf_page": 66,
+          "skills": [
+            "length-dm-m-km"
+          ]
+        },
+        {
+          "id": "g2-math-b56",
+          "number": 56,
+          "title": "Giới thiệu tiền Việt Nam",
+          "kind": "new",
+          "page": 71,
+          "pdf_page": 72,
+          "skills": [
+            "vietnamese-money"
+          ]
+        },
+        {
+          "id": "g2-math-b57",
+          "number": 57,
+          "title": "Thực hành và trải nghiệm đo độ dài",
+          "kind": "hands-on",
+          "page": 73,
+          "pdf_page": 74,
+          "skills": [
+            "length-dm-m-km"
+          ]
+        },
+        {
+          "id": "g2-math-b58",
+          "number": 58,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 75,
+          "pdf_page": 76,
+          "skills": [
+            "length-dm-m-km",
+            "vietnamese-money"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd12",
+      "number": 12,
+      "title": "Phép cộng, phép trừ trong phạm vi 1 000",
+      "volume": 2,
+      "semester": 2,
+      "page": 79,
+      "strands": [
+        "operations"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b59",
+          "number": 59,
+          "title": "Phép cộng (không nhớ) trong phạm vi 1 000",
+          "kind": "new",
+          "page": 79,
+          "pdf_page": 80,
+          "skills": [
+            "add-sub-within-1000-no-carry"
+          ]
+        },
+        {
+          "id": "g2-math-b60",
+          "number": 60,
+          "title": "Phép cộng (có nhớ) trong phạm vi 1 000",
+          "kind": "new",
+          "page": 83,
+          "pdf_page": 84,
+          "skills": [
+            "add-sub-within-1000-with-carry"
+          ]
+        },
+        {
+          "id": "g2-math-b61",
+          "number": 61,
+          "title": "Phép trừ (không nhớ) trong phạm vi 1 000",
+          "kind": "new",
+          "page": 87,
+          "pdf_page": 88,
+          "skills": [
+            "add-sub-within-1000-no-carry"
+          ]
+        },
+        {
+          "id": "g2-math-b62",
+          "number": 62,
+          "title": "Phép trừ (có nhớ) trong phạm vi 1 000",
+          "kind": "new",
+          "page": 91,
+          "pdf_page": 92,
+          "skills": [
+            "add-sub-within-1000-with-carry"
+          ]
+        },
+        {
+          "id": "g2-math-b63",
+          "number": 63,
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "page": 97,
+          "pdf_page": 98,
+          "skills": [
+            "add-sub-within-1000-no-carry",
+            "add-sub-within-1000-with-carry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd13",
+      "number": 13,
+      "title": "Làm quen với yếu tố thống kê, xác suất",
+      "volume": 2,
+      "semester": 2,
+      "page": 100,
+      "strands": [
+        "statistics_probability"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b64",
+          "number": 64,
+          "title": "Thu thập, phân loại, kiểm đếm số liệu",
+          "kind": "new",
+          "page": 100,
+          "pdf_page": 101,
+          "skills": [
+            "collect-classify-count-data"
+          ]
+        },
+        {
+          "id": "g2-math-b65",
+          "number": 65,
+          "title": "Biểu đồ tranh",
+          "kind": "new",
+          "page": 102,
+          "pdf_page": 103,
+          "skills": [
+            "pictograph"
+          ]
+        },
+        {
+          "id": "g2-math-b66",
+          "number": 66,
+          "title": "Chắc chắn, có thể, không thể",
+          "kind": "new",
+          "page": 106,
+          "pdf_page": 107,
+          "skills": [
+            "certain-possible-impossible"
+          ]
+        },
+        {
+          "id": "g2-math-b67",
+          "number": 67,
+          "title": "Thực hành và trải nghiệm thu thập, phân loại, kiểm đếm số liệu",
+          "kind": "hands-on",
+          "page": 108,
+          "pdf_page": 109,
+          "skills": [
+            "collect-classify-count-data",
+            "pictograph"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-math-cd14",
+      "number": 14,
+      "title": "Ôn tập cuối năm",
+      "volume": 2,
+      "semester": 2,
+      "page": 110,
+      "strands": [
+        "number",
+        "operations",
+        "measurement",
+        "geometry",
+        "statistics_probability"
+      ],
+      "lessons": [
+        {
+          "id": "g2-math-b68",
+          "number": 68,
+          "title": "Ôn tập các số trong phạm vi 1 000",
+          "kind": "review",
+          "page": 110,
+          "pdf_page": 111,
+          "skills": [
+            "numbers-to-1000",
+            "expanded-form",
+            "compare-numbers-to-1000",
+            "round-hundreds-tens"
+          ]
+        },
+        {
+          "id": "g2-math-b69",
+          "number": 69,
+          "title": "Ôn tập phép cộng, phép trừ trong phạm vi 100",
+          "kind": "review",
+          "page": 113,
+          "pdf_page": 114,
+          "skills": [
+            "addition-within-100-with-carry",
+            "subtraction-within-100-with-borrow",
+            "word-problem-more-less"
+          ]
+        },
+        {
+          "id": "g2-math-b70",
+          "number": 70,
+          "title": "Ôn tập phép cộng, phép trừ trong phạm vi 1 000",
+          "kind": "review",
+          "page": 117,
+          "pdf_page": 118,
+          "skills": [
+            "add-sub-within-1000-no-carry",
+            "add-sub-within-1000-with-carry"
+          ]
+        },
+        {
+          "id": "g2-math-b71",
+          "number": 71,
+          "title": "Ôn tập phép nhân, phép chia",
+          "kind": "review",
+          "page": 122,
+          "pdf_page": 123,
+          "skills": [
+            "times-table-2",
+            "times-table-5",
+            "division-table-2",
+            "division-table-5",
+            "multiplication-terms",
+            "division-terms"
+          ]
+        },
+        {
+          "id": "g2-math-b72",
+          "number": 72,
+          "title": "Ôn tập hình học",
+          "kind": "review",
+          "page": 127,
+          "pdf_page": 128,
+          "skills": [
+            "polyline-length",
+            "quadrilateral",
+            "counting-figures",
+            "solids-cylinder-sphere"
+          ]
+        },
+        {
+          "id": "g2-math-b73",
+          "number": 73,
+          "title": "Ôn tập đo lường",
+          "kind": "review",
+          "page": 131,
+          "pdf_page": 132,
+          "skills": [
+            "length-dm-m-km",
+            "mass-kilogram",
+            "capacity-litre",
+            "time-hour-minute",
+            "calendar-day-month",
+            "vietnamese-money"
+          ]
+        },
+        {
+          "id": "g2-math-b74",
+          "number": 74,
+          "title": "Ôn tập kiểm đếm số liệu và lựa chọn khả năng",
+          "kind": "review",
+          "page": 134,
+          "pdf_page": 135,
+          "skills": [
+            "collect-classify-count-data",
+            "pictograph",
+            "certain-possible-impossible"
+          ]
+        },
+        {
+          "id": "g2-math-b75",
+          "number": 75,
+          "title": "Ôn tập chung",
+          "kind": "review",
+          "page": 136,
+          "pdf_page": 137,
+          "skills": [
+            "numbers-to-1000",
+            "add-sub-within-1000-with-carry",
+            "times-table-5",
+            "polyline-length",
+            "length-dm-m-km"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2229 @@
+{
+  "schema_version": 1,
+  "subject": "vietnamese",
+  "grade": 2,
+  "curriculum": "CTGDPT 2018",
+  "book": {
+    "title": "Tiếng Việt 2",
+    "series": "Kết nối tri thức với cuộc sống",
+    "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+    "volumes": [
+      {
+        "volume": 1,
+        "semester": 1,
+        "file": "assets/grade2/vietnamese/text-book/SGK - Tiếng Việt 2 - Tập 1 - Chương trình mới.pdf",
+        "pdf_page_offset": 1
+      },
+      {
+        "volume": 2,
+        "semester": 2,
+        "file": "assets/grade2/vietnamese/text-book/SGK - Tiếng Việt 2 - Tập 2 - Chương trình mới.pdf",
+        "pdf_page_offset": 1
+      }
+    ]
+  },
+  "strands": [
+    {
+      "id": "reading",
+      "name": "Đọc"
+    },
+    {
+      "id": "writing",
+      "name": "Viết"
+    },
+    {
+      "id": "speaking_listening",
+      "name": "Nói và nghe"
+    },
+    {
+      "id": "language",
+      "name": "Kiến thức tiếng Việt"
+    }
+  ],
+  "skills": [
+    {
+      "id": "reading-comprehension",
+      "strand": "reading",
+      "name": "Đọc hiểu văn bản"
+    },
+    {
+      "id": "extended-reading",
+      "strand": "reading",
+      "name": "Đọc mở rộng"
+    },
+    {
+      "id": "uppercase-handwriting",
+      "strand": "writing",
+      "name": "Viết chữ hoa"
+    },
+    {
+      "id": "dictation",
+      "strand": "writing",
+      "name": "Nghe – viết"
+    },
+    {
+      "id": "alphabet",
+      "strand": "writing",
+      "name": "Bảng chữ cái"
+    },
+    {
+      "id": "spelling-distinction",
+      "strand": "writing",
+      "name": "Phân biệt chính tả"
+    },
+    {
+      "id": "capitalize-person-names",
+      "strand": "writing",
+      "name": "Viết hoa tên người"
+    },
+    {
+      "id": "capitalize-place-names",
+      "strand": "writing",
+      "name": "Viết hoa tên riêng địa lí"
+    },
+    {
+      "id": "write-narrative",
+      "strand": "writing",
+      "name": "Viết đoạn văn kể"
+    },
+    {
+      "id": "write-description",
+      "strand": "writing",
+      "name": "Viết đoạn văn tả"
+    },
+    {
+      "id": "write-introduction",
+      "strand": "writing",
+      "name": "Viết đoạn văn giới thiệu"
+    },
+    {
+      "id": "write-feelings",
+      "strand": "writing",
+      "name": "Viết đoạn văn thể hiện tình cảm"
+    },
+    {
+      "id": "write-practical-text",
+      "strand": "writing",
+      "name": "Viết văn bản thông thường (thời gian biểu, danh sách, thiệp, tin nhắn, lời xin lỗi, lời cảm ơn)"
+    },
+    {
+      "id": "storytelling",
+      "strand": "speaking_listening",
+      "name": "Kể chuyện"
+    },
+    {
+      "id": "speaking-on-topic",
+      "strand": "speaking_listening",
+      "name": "Nói theo chủ đề"
+    },
+    {
+      "id": "words-things",
+      "strand": "language",
+      "name": "Từ ngữ chỉ sự vật"
+    },
+    {
+      "id": "words-actions",
+      "strand": "language",
+      "name": "Từ ngữ chỉ hoạt động"
+    },
+    {
+      "id": "words-qualities",
+      "strand": "language",
+      "name": "Từ ngữ chỉ đặc điểm"
+    },
+    {
+      "id": "vocabulary-expansion",
+      "strand": "language",
+      "name": "Mở rộng vốn từ theo chủ điểm"
+    },
+    {
+      "id": "sentence-introduce",
+      "strand": "language",
+      "name": "Câu giới thiệu"
+    },
+    {
+      "id": "sentence-action",
+      "strand": "language",
+      "name": "Câu nêu hoạt động"
+    },
+    {
+      "id": "sentence-quality",
+      "strand": "language",
+      "name": "Câu nêu đặc điểm"
+    },
+    {
+      "id": "punct-period",
+      "strand": "language",
+      "name": "Dấu chấm"
+    },
+    {
+      "id": "punct-question",
+      "strand": "language",
+      "name": "Dấu chấm hỏi"
+    },
+    {
+      "id": "punct-exclamation",
+      "strand": "language",
+      "name": "Dấu chấm than"
+    },
+    {
+      "id": "punct-comma",
+      "strand": "language",
+      "name": "Dấu phẩy"
+    }
+  ],
+  "topics": [
+    {
+      "kind": "theme",
+      "volume": 1,
+      "title": "Em lớn lên từng ngày",
+      "page": 9,
+      "lessons": [
+        {
+          "id": "g2-tv-v1-b01",
+          "number": 1,
+          "title": "Tôi là học sinh lớp 2",
+          "kind": "reading-speaking",
+          "week": 1,
+          "page": 10,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "A"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "topic",
+            "title": "Những ngày hè của em"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "speaking-on-topic"
+          ],
+          "pdf_page": 11
+        },
+        {
+          "id": "g2-tv-v1-b02",
+          "number": 2,
+          "title": "Ngày hôm qua đâu rồi?",
+          "kind": "reading-writing-practice",
+          "week": 1,
+          "page": 13,
+          "writing": {
+            "dictation": "Ngày hôm qua đâu rồi?",
+            "spelling": [],
+            "other": [
+              "Bảng chữ cái"
+            ]
+          },
+          "practice": {
+            "language": "Từ ngữ chỉ sự vật, hoạt động; Câu giới thiệu",
+            "composition": "Viết đoạn văn giới thiệu bản thân"
+          },
+          "extended_reading_page": 16,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "alphabet",
+            "words-things",
+            "words-actions",
+            "sentence-introduce",
+            "write-introduction",
+            "extended-reading"
+          ],
+          "pdf_page": 14
+        },
+        {
+          "id": "g2-tv-v1-b03",
+          "number": 3,
+          "title": "Niềm vui của Bi và Bống",
+          "kind": "reading-speaking",
+          "week": 2,
+          "page": 17,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "Ă",
+                "Â"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Niềm vui của Bi và Bống"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 18
+        },
+        {
+          "id": "g2-tv-v1-b04",
+          "number": 4,
+          "title": "Làm việc thật là vui",
+          "kind": "reading-writing-practice",
+          "week": 2,
+          "page": 20,
+          "writing": {
+            "dictation": "Làm việc thật là vui",
+            "spelling": [],
+            "other": [
+              "Bảng chữ cái"
+            ]
+          },
+          "practice": {
+            "language": "Từ ngữ chỉ sự vật, hoạt động; Câu nêu hoạt động",
+            "composition": "Viết đoạn văn kể một việc làm ở nhà"
+          },
+          "extended_reading_page": 23,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "alphabet",
+            "words-things",
+            "words-actions",
+            "sentence-action",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 21
+        },
+        {
+          "id": "g2-tv-v1-b05",
+          "number": 5,
+          "title": "Em có xinh không?",
+          "kind": "reading-speaking",
+          "week": 3,
+          "page": 24,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "B"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Em có xinh không?"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 25
+        },
+        {
+          "id": "g2-tv-v1-b06",
+          "number": 6,
+          "title": "Một giờ học",
+          "kind": "reading-writing-practice",
+          "week": 3,
+          "page": 27,
+          "writing": {
+            "dictation": "Một giờ học",
+            "spelling": [],
+            "other": [
+              "Bảng chữ cái"
+            ]
+          },
+          "practice": {
+            "language": "Từ ngữ chỉ đặc điểm; Câu nêu đặc điểm",
+            "composition": "Viết đoạn văn kể việc thường làm"
+          },
+          "extended_reading_page": 30,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "alphabet",
+            "words-qualities",
+            "sentence-quality",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 28
+        },
+        {
+          "id": "g2-tv-v1-b07",
+          "number": 7,
+          "title": "Cây xấu hổ",
+          "kind": "reading-speaking",
+          "week": 4,
+          "page": 31,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "C"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Chú đỗ con"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 32
+        },
+        {
+          "id": "g2-tv-v1-b08",
+          "number": 8,
+          "title": "Cầu thủ dự bị",
+          "kind": "reading-writing-practice",
+          "week": 4,
+          "page": 34,
+          "writing": {
+            "dictation": "Cầu thủ dự bị",
+            "spelling": [],
+            "other": [
+              "Viết hoa tên người"
+            ]
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về hoạt động thể thao, vui chơi; Câu nêu hoạt động",
+            "composition": "Viết đoạn văn kể về một hoạt động thể thao hoặc trò chơi"
+          },
+          "extended_reading_page": 38,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "capitalize-person-names",
+            "vocabulary-expansion",
+            "sentence-action",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 35
+        }
+      ],
+      "semester": 1,
+      "id": "g2-tv-cd01",
+      "number": 1,
+      "strands": [
+        "reading",
+        "writing",
+        "speaking_listening",
+        "language"
+      ]
+    },
+    {
+      "kind": "theme",
+      "volume": 1,
+      "title": "Đi học vui sao",
+      "page": 39,
+      "lessons": [
+        {
+          "id": "g2-tv-v1-b09",
+          "number": 9,
+          "title": "Cô giáo lớp em",
+          "kind": "reading-speaking",
+          "week": 5,
+          "page": 40,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "D"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Cậu bé ham học"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 41
+        },
+        {
+          "id": "g2-tv-v1-b10",
+          "number": 10,
+          "title": "Thời khoá biểu",
+          "kind": "reading-writing-practice",
+          "week": 5,
+          "page": 43,
+          "writing": {
+            "dictation": "Thời khoá biểu",
+            "spelling": [
+              "c/k",
+              "ch/tr",
+              "v/d"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Từ ngữ chỉ sự vật, hoạt động; Câu nêu hoạt động",
+            "composition": "Viết thời gian biểu"
+          },
+          "extended_reading_page": 47,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "words-things",
+            "words-actions",
+            "sentence-action",
+            "write-practical-text",
+            "extended-reading"
+          ],
+          "pdf_page": 44
+        },
+        {
+          "id": "g2-tv-v1-b11",
+          "number": 11,
+          "title": "Cái trống trường em",
+          "kind": "reading-speaking",
+          "week": 6,
+          "page": 48,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "Đ"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "topic",
+            "title": "Ngôi trường của em"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "speaking-on-topic"
+          ],
+          "pdf_page": 49
+        },
+        {
+          "id": "g2-tv-v1-b12",
+          "number": 12,
+          "title": "Danh sách học sinh",
+          "kind": "reading-writing-practice",
+          "week": 6,
+          "page": 51,
+          "writing": {
+            "dictation": "Cái trống trường em",
+            "spelling": [
+              "g/gh",
+              "s/x",
+              "dấu hỏi/dấu ngã"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Từ ngữ chỉ sự vật, đặc điểm; Câu nêu đặc điểm",
+            "composition": "Lập danh sách học sinh (tổ)"
+          },
+          "extended_reading_page": 54,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "words-things",
+            "words-qualities",
+            "sentence-quality",
+            "write-practical-text",
+            "extended-reading"
+          ],
+          "pdf_page": 52
+        },
+        {
+          "id": "g2-tv-v1-b13",
+          "number": 13,
+          "title": "Yêu lắm trường ơi!",
+          "kind": "reading-speaking",
+          "week": 7,
+          "page": 55,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "E",
+                "Ê"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Bữa ăn trưa"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 56
+        },
+        {
+          "id": "g2-tv-v1-b14",
+          "number": 14,
+          "title": "Em học vẽ",
+          "kind": "reading-writing-practice",
+          "week": 7,
+          "page": 58,
+          "writing": {
+            "dictation": "Em học vẽ",
+            "spelling": [
+              "ng/ngh",
+              "r/d/gi",
+              "an/ang"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ chỉ đồ dùng học tập; Dấu chấm, dấu chấm hỏi",
+            "composition": "Viết đoạn văn giới thiệu một đồ vật"
+          },
+          "extended_reading_page": 62,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-period",
+            "punct-question",
+            "write-introduction",
+            "extended-reading"
+          ],
+          "pdf_page": 59
+        },
+        {
+          "id": "g2-tv-v1-b15",
+          "number": 15,
+          "title": "Cuốn sách của em",
+          "kind": "reading-speaking",
+          "week": 8,
+          "page": 63,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "G"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Hoạ mi, vẹt và quạ"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 64
+        },
+        {
+          "id": "g2-tv-v1-b16",
+          "number": 16,
+          "title": "Khi trang sách mở ra",
+          "kind": "reading-writing-practice",
+          "week": 8,
+          "page": 66,
+          "writing": {
+            "dictation": "Khi trang sách mở ra",
+            "spelling": [
+              "l/n",
+              "ăn/ăng",
+              "ân/âng"
+            ],
+            "other": [
+              "Viết hoa tên người"
+            ]
+          },
+          "practice": {
+            "language": "Từ ngữ chỉ đặc điểm; Câu nêu đặc điểm; Dấu chấm, dấu chấm hỏi",
+            "composition": "Viết đoạn văn tả đồ dùng học tập"
+          },
+          "extended_reading_page": 70,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "capitalize-person-names",
+            "spelling-distinction",
+            "words-qualities",
+            "sentence-quality",
+            "punct-period",
+            "punct-question",
+            "write-description",
+            "extended-reading"
+          ],
+          "pdf_page": 67
+        }
+      ],
+      "semester": 1,
+      "id": "g2-tv-cd02",
+      "number": 2,
+      "strands": [
+        "reading",
+        "writing",
+        "speaking_listening",
+        "language"
+      ]
+    },
+    {
+      "kind": "review",
+      "volume": 1,
+      "week": 9,
+      "title": "Ôn tập giữa học kì 1",
+      "page": 71,
+      "lessons": [],
+      "semester": 1,
+      "id": "g2-tv-review-w09"
+    },
+    {
+      "kind": "theme",
+      "volume": 1,
+      "title": "Niềm vui tuổi thơ",
+      "page": 78,
+      "lessons": [
+        {
+          "id": "g2-tv-v1-b17",
+          "number": 17,
+          "title": "Gọi bạn",
+          "kind": "reading-speaking",
+          "week": 10,
+          "page": 79,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "H"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Gọi bạn"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 80
+        },
+        {
+          "id": "g2-tv-v1-b18",
+          "number": 18,
+          "title": "Tớ nhớ cậu",
+          "kind": "reading-writing-practice",
+          "week": 10,
+          "page": 82,
+          "writing": {
+            "dictation": "Tớ nhớ cậu",
+            "spelling": [
+              "c/k",
+              "iêu/ươu",
+              "en/eng"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về tình cảm bạn bè; Dấu chấm, dấu chấm hỏi, dấu chấm than",
+            "composition": "Viết đoạn văn kể về một hoạt động em tham gia cùng bạn"
+          },
+          "extended_reading_page": 85,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-period",
+            "punct-question",
+            "punct-exclamation",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 83
+        },
+        {
+          "id": "g2-tv-v1-b19",
+          "number": 19,
+          "title": "Chữ A và những người bạn",
+          "kind": "reading-speaking",
+          "week": 11,
+          "page": 86,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "I",
+                "K"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "topic",
+            "title": "Niềm vui của em"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "speaking-on-topic"
+          ],
+          "pdf_page": 87
+        },
+        {
+          "id": "g2-tv-v1-b20",
+          "number": 20,
+          "title": "Nhím nâu kết bạn",
+          "kind": "reading-writing-practice",
+          "week": 11,
+          "page": 89,
+          "writing": {
+            "dictation": "Nhím nâu kết bạn",
+            "spelling": [
+              "g/gh",
+              "iu/ưu",
+              "iên/iêng"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Từ ngữ chỉ đặc điểm, hoạt động; Câu nêu hoạt động",
+            "composition": "Viết đoạn văn kể về một giờ ra chơi"
+          },
+          "extended_reading_page": 93,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "words-actions",
+            "words-qualities",
+            "sentence-action",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 90
+        },
+        {
+          "id": "g2-tv-v1-b21",
+          "number": 21,
+          "title": "Thả diều",
+          "kind": "reading-speaking",
+          "week": 12,
+          "page": 94,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "L"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Chúng mình là bạn"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 95
+        },
+        {
+          "id": "g2-tv-v1-b22",
+          "number": 22,
+          "title": "Tớ là lê-gô",
+          "kind": "reading-writing-practice",
+          "week": 12,
+          "page": 97,
+          "writing": {
+            "dictation": "Đồ chơi yêu thích",
+            "spelling": [
+              "ng/ngh",
+              "ch/tr",
+              "uôn/uông"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Từ ngữ chỉ sự vật, đặc điểm; Câu nêu đặc điểm",
+            "composition": "Viết đoạn văn giới thiệu một đồ chơi"
+          },
+          "extended_reading_page": 100,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "words-things",
+            "words-qualities",
+            "sentence-quality",
+            "write-introduction",
+            "extended-reading"
+          ],
+          "pdf_page": 98
+        },
+        {
+          "id": "g2-tv-v1-b23",
+          "number": 23,
+          "title": "Rồng rắn lên mây",
+          "kind": "reading-speaking",
+          "week": 13,
+          "page": 101,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "M"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Búp bê biết khóc"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 102
+        },
+        {
+          "id": "g2-tv-v1-b24",
+          "number": 24,
+          "title": "Nặn đồ chơi",
+          "kind": "reading-writing-practice",
+          "week": 13,
+          "page": 104,
+          "writing": {
+            "dictation": "Nặn đồ chơi",
+            "spelling": [
+              "d/gi",
+              "s/x",
+              "ươn/ương"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về đồ chơi; Dấu phẩy",
+            "composition": "Viết đoạn văn tả đồ chơi"
+          },
+          "extended_reading_page": 107,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-comma",
+            "write-description",
+            "extended-reading"
+          ],
+          "pdf_page": 105
+        }
+      ],
+      "semester": 1,
+      "id": "g2-tv-cd03",
+      "number": 3,
+      "strands": [
+        "reading",
+        "writing",
+        "speaking_listening",
+        "language"
+      ]
+    },
+    {
+      "kind": "theme",
+      "volume": 1,
+      "title": "Mái ấm gia đình",
+      "page": 108,
+      "lessons": [
+        {
+          "id": "g2-tv-v1-b25",
+          "number": 25,
+          "title": "Sự tích hoa tỉ muội",
+          "kind": "reading-speaking",
+          "week": 14,
+          "page": 109,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "N"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Hai anh em"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 110
+        },
+        {
+          "id": "g2-tv-v1-b26",
+          "number": 26,
+          "title": "Em mang về yêu thương",
+          "kind": "reading-writing-practice",
+          "week": 14,
+          "page": 112,
+          "writing": {
+            "dictation": "Em mang về yêu thương",
+            "spelling": [
+              "iên/yên/uyên",
+              "r/d/gi",
+              "ai/ay"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về gia đình, từ ngữ chỉ đặc điểm; Câu nêu đặc điểm",
+            "composition": "Viết đoạn văn kể một việc người thân đã làm cho em"
+          },
+          "extended_reading_page": 115,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "words-qualities",
+            "sentence-quality",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 113
+        },
+        {
+          "id": "g2-tv-v1-b27",
+          "number": 27,
+          "title": "Mẹ",
+          "kind": "reading-speaking",
+          "week": 15,
+          "page": 116,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "O"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Sự tích cây vú sữa"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 117
+        },
+        {
+          "id": "g2-tv-v1-b28",
+          "number": 28,
+          "title": "Trò chơi của bố",
+          "kind": "reading-writing-practice",
+          "week": 15,
+          "page": 119,
+          "writing": {
+            "dictation": "Trò chơi của bố",
+            "spelling": [
+              "l/n",
+              "ao/au"
+            ],
+            "other": [
+              "Viết hoa tên riêng địa lí"
+            ]
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về tình cảm gia đình; Dấu chấm, dấu chấm hỏi, dấu chấm than",
+            "composition": "Viết đoạn văn thể hiện tình cảm với người thân"
+          },
+          "extended_reading_page": 122,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "capitalize-place-names",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-period",
+            "punct-question",
+            "punct-exclamation",
+            "write-feelings",
+            "extended-reading"
+          ],
+          "pdf_page": 120
+        },
+        {
+          "id": "g2-tv-v1-b29",
+          "number": 29,
+          "title": "Cánh cửa nhớ bà",
+          "kind": "reading-speaking",
+          "week": 16,
+          "page": 123,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "Ô",
+                "Ơ"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Bà cháu"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 124
+        },
+        {
+          "id": "g2-tv-v1-b30",
+          "number": 30,
+          "title": "Thương ông",
+          "kind": "reading-writing-practice",
+          "week": 16,
+          "page": 126,
+          "writing": {
+            "dictation": "Thương ông",
+            "spelling": [
+              "ch/tr",
+              "ac/at"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Từ ngữ chỉ sự vật, hoạt động; Câu nêu hoạt động",
+            "composition": "Viết đoạn văn kể về việc đã làm cùng người thân"
+          },
+          "extended_reading_page": 129,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "words-things",
+            "words-actions",
+            "sentence-action",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 127
+        },
+        {
+          "id": "g2-tv-v1-b31",
+          "number": 31,
+          "title": "Ánh sáng của yêu thương",
+          "kind": "reading-speaking",
+          "week": 17,
+          "page": 130,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "P"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Ánh sáng của yêu thương"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 131
+        },
+        {
+          "id": "g2-tv-v1-b32",
+          "number": 32,
+          "title": "Chơi chong chóng",
+          "kind": "reading-writing-practice",
+          "week": 17,
+          "page": 133,
+          "writing": {
+            "dictation": "Chơi chong chóng",
+            "spelling": [
+              "iu/ưu",
+              "ăt/ăc",
+              "ât/âc"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về tình cảm gia đình; Dấu phẩy",
+            "composition": "Viết tin nhắn"
+          },
+          "extended_reading_page": 136,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-comma",
+            "write-practical-text",
+            "extended-reading"
+          ],
+          "pdf_page": 134
+        }
+      ],
+      "semester": 1,
+      "id": "g2-tv-cd04",
+      "number": 4,
+      "strands": [
+        "reading",
+        "writing",
+        "speaking_listening",
+        "language"
+      ]
+    },
+    {
+      "kind": "review",
+      "volume": 1,
+      "week": 18,
+      "title": "Ôn tập và Đánh giá cuối học kì 1",
+      "page": 137,
+      "lessons": [],
+      "semester": 1,
+      "id": "g2-tv-review-w18"
+    },
+    {
+      "kind": "theme",
+      "volume": 2,
+      "title": "Vẻ đẹp quanh em",
+      "page": 8,
+      "lessons": [
+        {
+          "id": "g2-tv-v2-b01",
+          "number": 1,
+          "title": "Chuyện bốn mùa",
+          "kind": "reading-speaking",
+          "week": 19,
+          "page": 9,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "Q"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Chuyện bốn mùa"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 10
+        },
+        {
+          "id": "g2-tv-v2-b02",
+          "number": 2,
+          "title": "Mùa nước nổi",
+          "kind": "reading-writing-practice",
+          "week": 19,
+          "page": 12,
+          "writing": {
+            "dictation": "Mùa nước nổi",
+            "spelling": [
+              "c/k",
+              "ch/tr",
+              "ac/at"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về các mùa; Dấu chấm, dấu chấm hỏi",
+            "composition": "Viết đoạn văn tả một đồ vật"
+          },
+          "extended_reading_page": 15,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-period",
+            "punct-question",
+            "write-description",
+            "extended-reading"
+          ],
+          "pdf_page": 13
+        },
+        {
+          "id": "g2-tv-v2-b03",
+          "number": 3,
+          "title": "Hoạ mi hót",
+          "kind": "reading-speaking",
+          "week": 20,
+          "page": 16,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "R"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Hồ nước và mây"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 17
+        },
+        {
+          "id": "g2-tv-v2-b04",
+          "number": 4,
+          "title": "Tết đến rồi",
+          "kind": "reading-writing-practice",
+          "week": 20,
+          "page": 19,
+          "writing": {
+            "dictation": "Tết đến rồi",
+            "spelling": [
+              "g/gh",
+              "s/x",
+              "uc/ut"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về ngày Tết; Dấu chấm, dấu chấm hỏi",
+            "composition": "Viết thiệp chúc Tết"
+          },
+          "extended_reading_page": 22,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-period",
+            "punct-question",
+            "write-practical-text",
+            "extended-reading"
+          ],
+          "pdf_page": 20
+        },
+        {
+          "id": "g2-tv-v2-b05",
+          "number": 5,
+          "title": "Giọt nước và biển lớn",
+          "kind": "reading-speaking",
+          "week": 21,
+          "page": 23,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "S"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Chiếc đèn lồng"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 24
+        },
+        {
+          "id": "g2-tv-v2-b06",
+          "number": 6,
+          "title": "Mùa vàng",
+          "kind": "reading-writing-practice",
+          "week": 21,
+          "page": 26,
+          "writing": {
+            "dictation": "Mùa vàng",
+            "spelling": [
+              "ng/ngh",
+              "r/d/gi",
+              "uc/ưt"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về cây cối",
+            "composition": "Viết đoạn văn kể về việc chăm sóc cây cối"
+          },
+          "extended_reading_page": 30,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "note": "Spelling pair printed as 'uc/ưt' in the table of contents; check the lesson page.",
+          "pdf_page": 27
+        },
+        {
+          "id": "g2-tv-v2-b07",
+          "number": 7,
+          "title": "Hạt thóc",
+          "kind": "reading-speaking",
+          "week": 22,
+          "page": 31,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "T"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Sự tích cây khoai lang"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 32
+        },
+        {
+          "id": "g2-tv-v2-b08",
+          "number": 8,
+          "title": "Luỹ tre",
+          "kind": "reading-writing-practice",
+          "week": 22,
+          "page": 34,
+          "writing": {
+            "dictation": "Luỹ tre",
+            "spelling": [
+              "uynh/uych",
+              "l/n",
+              "iêt/iêc"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về thiên nhiên; Câu nêu đặc điểm",
+            "composition": "Viết đoạn văn kể lại một sự việc đã chứng kiến hoặc tham gia"
+          },
+          "extended_reading_page": 37,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "sentence-quality",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 35
+        }
+      ],
+      "semester": 2,
+      "id": "g2-tv-cd05",
+      "number": 5,
+      "strands": [
+        "reading",
+        "writing",
+        "speaking_listening",
+        "language"
+      ]
+    },
+    {
+      "kind": "theme",
+      "volume": 2,
+      "title": "Hành tinh xanh của em",
+      "page": 38,
+      "lessons": [
+        {
+          "id": "g2-tv-v2-b09",
+          "number": 9,
+          "title": "Vè chim",
+          "kind": "reading-speaking",
+          "week": 23,
+          "page": 39,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "U",
+                "Ư"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Cảm ơn hoạ mi"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 40
+        },
+        {
+          "id": "g2-tv-v2-b10",
+          "number": 10,
+          "title": "Khủng long",
+          "kind": "reading-writing-practice",
+          "week": 23,
+          "page": 42,
+          "writing": {
+            "dictation": "Khủng long",
+            "spelling": [
+              "uya/uyu",
+              "iêu/ươu",
+              "uôt/uôc"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về muông thú; Dấu chấm, dấu chấm hỏi, dấu chấm than",
+            "composition": "Viết đoạn văn giới thiệu tranh ảnh về một con vật"
+          },
+          "extended_reading_page": 45,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-period",
+            "punct-question",
+            "punct-exclamation",
+            "write-introduction",
+            "extended-reading"
+          ],
+          "pdf_page": 43
+        },
+        {
+          "id": "g2-tv-v2-b11",
+          "number": 11,
+          "title": "Sự tích cây thì là",
+          "kind": "reading-speaking",
+          "week": 24,
+          "page": 46,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "V"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Sự tích cây thì là"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 47
+        },
+        {
+          "id": "g2-tv-v2-b12",
+          "number": 12,
+          "title": "Bờ tre đón khách",
+          "kind": "reading-writing-practice",
+          "week": 24,
+          "page": 49,
+          "writing": {
+            "dictation": "Bờ tre đón khách",
+            "spelling": [
+              "d/gi",
+              "iu/ưu",
+              "ươc/ươt"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về vật nuôi; Câu nêu đặc điểm của các loài vật",
+            "composition": "Viết đoạn văn kể về hoạt động của con vật"
+          },
+          "extended_reading_page": 53,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "sentence-quality",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 50
+        },
+        {
+          "id": "g2-tv-v2-b13",
+          "number": 13,
+          "title": "Tiếng chổi tre",
+          "kind": "reading-speaking",
+          "week": 25,
+          "page": 54,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "X"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Hạt giống nhỏ"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 55
+        },
+        {
+          "id": "g2-tv-v2-b14",
+          "number": 14,
+          "title": "Cỏ non cười rồi",
+          "kind": "reading-writing-practice",
+          "week": 25,
+          "page": 57,
+          "writing": {
+            "dictation": "Cỏ non cười rồi",
+            "spelling": [
+              "ng/ngh",
+              "tr/ch",
+              "êt/êch"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về bảo vệ môi trường; Dấu phẩy",
+            "composition": "Viết lời xin lỗi"
+          },
+          "extended_reading_page": 60,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-comma",
+            "write-practical-text",
+            "extended-reading"
+          ],
+          "pdf_page": 58
+        },
+        {
+          "id": "g2-tv-v2-b15",
+          "number": 15,
+          "title": "Những con sao biển",
+          "kind": "reading-speaking",
+          "week": 26,
+          "page": 61,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "Y"
+              ],
+              "style": 1,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "topic",
+            "title": "Bảo vệ môi trường"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "speaking-on-topic"
+          ],
+          "pdf_page": 62
+        },
+        {
+          "id": "g2-tv-v2-b16",
+          "number": 16,
+          "title": "Tạm biệt cánh cam",
+          "kind": "reading-writing-practice",
+          "week": 26,
+          "page": 64,
+          "writing": {
+            "dictation": "Tạm biệt cánh cam",
+            "spelling": [
+              "oanh/oach",
+              "s/x",
+              "dấu hỏi/dấu ngã"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về các loài vật nhỏ bé; Dấu chấm, dấu chấm hỏi",
+            "composition": "Viết đoạn văn kể về việc làm để bảo vệ môi trường"
+          },
+          "extended_reading_page": 67,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-period",
+            "punct-question",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 65
+        }
+      ],
+      "semester": 2,
+      "id": "g2-tv-cd06",
+      "number": 6,
+      "strands": [
+        "reading",
+        "writing",
+        "speaking_listening",
+        "language"
+      ]
+    },
+    {
+      "kind": "review",
+      "volume": 2,
+      "week": 27,
+      "title": "Ôn tập giữa học kì 2",
+      "page": 68,
+      "lessons": [],
+      "semester": 2,
+      "id": "g2-tv-review-w27"
+    },
+    {
+      "kind": "theme",
+      "volume": 2,
+      "title": "Giao tiếp và kết nối",
+      "page": 76,
+      "lessons": [
+        {
+          "id": "g2-tv-v2-b17",
+          "number": 17,
+          "title": "Những cách chào độc đáo",
+          "kind": "reading-speaking",
+          "week": 28,
+          "page": 77,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "A"
+              ],
+              "style": 2,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Lớp học viết thư"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 78
+        },
+        {
+          "id": "g2-tv-v2-b18",
+          "number": 18,
+          "title": "Thư viện biết đi",
+          "kind": "reading-writing-practice",
+          "week": 28,
+          "page": 80,
+          "writing": {
+            "dictation": "Thư viện biết đi",
+            "spelling": [
+              "d/gi",
+              "ch/tr",
+              "dấu hỏi/dấu ngã"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Luyện tập sử dụng dấu câu: dấu chấm, dấu chấm than, dấu phẩy",
+            "composition": "Viết đoạn văn giới thiệu một đồ dùng học tập"
+          },
+          "extended_reading_page": 83,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "punct-period",
+            "punct-exclamation",
+            "punct-comma",
+            "write-introduction",
+            "extended-reading"
+          ],
+          "pdf_page": 81
+        },
+        {
+          "id": "g2-tv-v2-b19",
+          "number": 19,
+          "title": "Cảm ơn anh hà mã",
+          "kind": "reading-speaking",
+          "week": 29,
+          "page": 84,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "M"
+              ],
+              "style": 2,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Cảm ơn anh hà mã"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 85
+        },
+        {
+          "id": "g2-tv-v2-b20",
+          "number": 20,
+          "title": "Từ chú bồ câu đến in-tơ-nét",
+          "kind": "reading-writing-practice",
+          "week": 29,
+          "page": 87,
+          "writing": {
+            "dictation": "Từ chú bồ câu đến in-tơ-nét",
+            "spelling": [
+              "eo/oe",
+              "l/n",
+              "ên/ênh"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về giao tiếp, kết nối; Dấu chấm, dấu phẩy",
+            "composition": "Viết đoạn văn tả một đồ dùng trong gia đình"
+          },
+          "extended_reading_page": 90,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-period",
+            "punct-comma",
+            "write-description",
+            "extended-reading"
+          ],
+          "pdf_page": 88
+        }
+      ],
+      "semester": 2,
+      "id": "g2-tv-cd07",
+      "number": 7,
+      "strands": [
+        "reading",
+        "writing",
+        "speaking_listening",
+        "language"
+      ]
+    },
+    {
+      "kind": "theme",
+      "volume": 2,
+      "title": "Con người Việt Nam",
+      "page": 91,
+      "lessons": [
+        {
+          "id": "g2-tv-v2-b21",
+          "number": 21,
+          "title": "Mai An Tiêm",
+          "kind": "reading-speaking",
+          "week": 30,
+          "page": 92,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "N"
+              ],
+              "style": 2,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Mai An Tiêm"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 93
+        },
+        {
+          "id": "g2-tv-v2-b22",
+          "number": 22,
+          "title": "Thư gửi bố ngoài đảo",
+          "kind": "reading-writing-practice",
+          "week": 30,
+          "page": 95,
+          "writing": {
+            "dictation": "Thư gửi bố ngoài đảo",
+            "spelling": [
+              "d/gi",
+              "s/x",
+              "ip/iêp"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về nghề nghiệp",
+            "composition": "Viết lời cảm ơn các chú bộ đội hải quân"
+          },
+          "extended_reading_page": 99,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "write-practical-text",
+            "extended-reading"
+          ],
+          "pdf_page": 96
+        },
+        {
+          "id": "g2-tv-v2-b23",
+          "number": 23,
+          "title": "Bóp nát quả cam",
+          "kind": "reading-speaking",
+          "week": 31,
+          "page": 100,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "Q"
+              ],
+              "style": 2,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Bóp nát quả cam"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 101
+        },
+        {
+          "id": "g2-tv-v2-b24",
+          "number": 24,
+          "title": "Chiếc rễ đa tròn",
+          "kind": "reading-writing-practice",
+          "week": 31,
+          "page": 104,
+          "writing": {
+            "dictation": "Chiếc rễ đa tròn",
+            "spelling": [
+              "iu/ưu",
+              "im/iêm"
+            ],
+            "other": [
+              "Viết hoa tên người"
+            ]
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về Bác Hồ và nhân dân",
+            "composition": "Viết đoạn văn kể một sự việc"
+          },
+          "extended_reading_page": 108,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "capitalize-person-names",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 105
+        }
+      ],
+      "semester": 2,
+      "id": "g2-tv-cd08",
+      "number": 8,
+      "strands": [
+        "reading",
+        "writing",
+        "speaking_listening",
+        "language"
+      ]
+    },
+    {
+      "kind": "theme",
+      "volume": 2,
+      "title": "Việt Nam quê hương em",
+      "page": 109,
+      "lessons": [
+        {
+          "id": "g2-tv-v2-b25",
+          "number": 25,
+          "title": "Đất nước chúng mình",
+          "kind": "reading-speaking",
+          "week": 32,
+          "page": 110,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "V"
+              ],
+              "style": 2,
+              "review": false
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Thánh Gióng"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 111
+        },
+        {
+          "id": "g2-tv-v2-b26",
+          "number": 26,
+          "title": "Trên các miền đất nước",
+          "kind": "reading-writing-practice",
+          "week": 32,
+          "page": 113,
+          "writing": {
+            "dictation": "Trên các miền đất nước",
+            "spelling": [
+              "ch/tr",
+              "iu/iêu"
+            ],
+            "other": [
+              "Viết hoa tên riêng địa lí"
+            ]
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về sản phẩm truyền thống của đất nước; Câu giới thiệu",
+            "composition": "Viết đoạn văn giới thiệu một đồ vật được làm từ tre hoặc gỗ"
+          },
+          "extended_reading_page": 118,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "capitalize-place-names",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "sentence-introduce",
+            "write-introduction",
+            "extended-reading"
+          ],
+          "pdf_page": 114
+        },
+        {
+          "id": "g2-tv-v2-b27",
+          "number": 27,
+          "title": "Chuyện quả bầu",
+          "kind": "reading-speaking",
+          "week": 33,
+          "page": 119,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "A",
+                "M",
+                "N"
+              ],
+              "style": 2,
+              "review": true
+            }
+          },
+          "speaking": {
+            "kind": "storytelling",
+            "title": "Chuyện quả bầu"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "storytelling"
+          ],
+          "pdf_page": 120
+        },
+        {
+          "id": "g2-tv-v2-b28",
+          "number": 28,
+          "title": "Khám phá đáy biển ở Trường Sa",
+          "kind": "reading-writing-practice",
+          "week": 33,
+          "page": 122,
+          "writing": {
+            "dictation": "Khám phá đáy biển ở Trường Sa",
+            "spelling": [
+              "it/uyt",
+              "ươu/iêu",
+              "in/inh"
+            ],
+            "other": []
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về các loài vật dưới biển; Dấu chấm, dấu phẩy",
+            "composition": "Viết đoạn văn kể về một buổi đi chơi"
+          },
+          "extended_reading_page": 125,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "punct-period",
+            "punct-comma",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 123
+        },
+        {
+          "id": "g2-tv-v2-b29",
+          "number": 29,
+          "title": "Hồ Gươm",
+          "kind": "reading-speaking",
+          "week": 34,
+          "page": 126,
+          "writing": {
+            "uppercase": {
+              "letters": [
+                "Q",
+                "V"
+              ],
+              "style": 2,
+              "review": true
+            }
+          },
+          "speaking": {
+            "kind": "topic",
+            "title": "Nói về quê hương, đất nước em"
+          },
+          "skills": [
+            "reading-comprehension",
+            "uppercase-handwriting",
+            "speaking-on-topic"
+          ],
+          "pdf_page": 127
+        },
+        {
+          "id": "g2-tv-v2-b30",
+          "number": 30,
+          "title": "Cánh đồng quê em",
+          "kind": "reading-writing-practice",
+          "week": 34,
+          "page": 129,
+          "writing": {
+            "dictation": "Cánh đồng quê em",
+            "spelling": [
+              "r/d/gi",
+              "dấu hỏi/dấu ngã"
+            ],
+            "other": [
+              "Viết hoa tên riêng địa lí"
+            ]
+          },
+          "practice": {
+            "language": "Mở rộng vốn từ về nghề nghiệp",
+            "composition": "Viết đoạn văn kể về công việc của một người"
+          },
+          "extended_reading_page": 132,
+          "skills": [
+            "reading-comprehension",
+            "dictation",
+            "capitalize-place-names",
+            "spelling-distinction",
+            "vocabulary-expansion",
+            "write-narrative",
+            "extended-reading"
+          ],
+          "pdf_page": 130
+        }
+      ],
+      "semester": 2,
+      "id": "g2-tv-cd09",
+      "number": 9,
+      "strands": [
+        "reading",
+        "writing",
+        "speaking_listening",
+        "language"
+      ]
+    },
+    {
+      "kind": "review",
+      "volume": 2,
+      "week": 35,
+      "title": "Ôn tập và Đánh giá cuối học kì 2",
+      "page": 133,
+      "lessons": [],
+      "semester": 2,
+      "id": "g2-tv-review-w35"
+    }
+  ]
+}

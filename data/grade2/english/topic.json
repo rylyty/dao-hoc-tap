@@ -1,0 +1,888 @@
+{
+  "schema_version": 1,
+  "subject": "english",
+  "grade": 2,
+  "curriculum": "CTGDPT 2018",
+  "book": {
+    "title": "Tiếng Anh 2",
+    "series": "Global Success",
+    "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+    "volumes": [
+      {
+        "volume": 1,
+        "semester": null,
+        "file": "assets/grade2/english/text-book/SGK – Tiếng Anh 2 – Chương trình mới.pdf",
+        "pdf_page_offset": 1
+      }
+    ],
+    "glossary_page": 74
+  },
+  "strands": [
+    {
+      "id": "phonics",
+      "name": "Phonics"
+    },
+    {
+      "id": "vocabulary",
+      "name": "Vocabulary"
+    },
+    {
+      "id": "sentence_patterns",
+      "name": "Sentence patterns"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phonics-p",
+      "strand": "phonics",
+      "name": "Phonics /p/"
+    },
+    {
+      "id": "phonics-k",
+      "strand": "phonics",
+      "name": "Phonics /k/"
+    },
+    {
+      "id": "phonics-s",
+      "strand": "phonics",
+      "name": "Phonics /s/"
+    },
+    {
+      "id": "phonics-r",
+      "strand": "phonics",
+      "name": "Phonics /r/"
+    },
+    {
+      "id": "phonics-q",
+      "strand": "phonics",
+      "name": "Phonics /q/"
+    },
+    {
+      "id": "phonics-x",
+      "strand": "phonics",
+      "name": "Phonics /x/"
+    },
+    {
+      "id": "phonics-j",
+      "strand": "phonics",
+      "name": "Phonics /j/"
+    },
+    {
+      "id": "phonics-v",
+      "strand": "phonics",
+      "name": "Phonics /v/"
+    },
+    {
+      "id": "phonics-y",
+      "strand": "phonics",
+      "name": "Phonics /y/"
+    },
+    {
+      "id": "phonics-z",
+      "strand": "phonics",
+      "name": "Phonics /z/"
+    },
+    {
+      "id": "phonics-i",
+      "strand": "phonics",
+      "name": "Phonics /i/"
+    },
+    {
+      "id": "phonics-a",
+      "strand": "phonics",
+      "name": "Phonics /a/"
+    },
+    {
+      "id": "phonics-n",
+      "strand": "phonics",
+      "name": "Phonics /n/"
+    },
+    {
+      "id": "phonics-er",
+      "strand": "phonics",
+      "name": "Phonics /er/"
+    },
+    {
+      "id": "phonics-sh",
+      "strand": "phonics",
+      "name": "Phonics /sh/"
+    },
+    {
+      "id": "phonics-t",
+      "strand": "phonics",
+      "name": "Phonics /t/"
+    },
+    {
+      "id": "vocab-u01",
+      "strand": "vocabulary",
+      "name": "pasta, popcorn, pizza"
+    },
+    {
+      "id": "vocab-u02",
+      "strand": "vocabulary",
+      "name": "kite, bike, kitten"
+    },
+    {
+      "id": "vocab-u03",
+      "strand": "vocabulary",
+      "name": "sail, sand, sea"
+    },
+    {
+      "id": "vocab-u04",
+      "strand": "vocabulary",
+      "name": "rainbow, river, road"
+    },
+    {
+      "id": "vocab-u05",
+      "strand": "vocabulary",
+      "name": "question, square, quiz"
+    },
+    {
+      "id": "vocab-u06",
+      "strand": "vocabulary",
+      "name": "box, fox, ox"
+    },
+    {
+      "id": "vocab-u07",
+      "strand": "vocabulary",
+      "name": "juice, jelly, jam"
+    },
+    {
+      "id": "vocab-u08",
+      "strand": "vocabulary",
+      "name": "village, van, volleyball"
+    },
+    {
+      "id": "vocab-u09",
+      "strand": "vocabulary",
+      "name": "yogurt, yams, yo-yos"
+    },
+    {
+      "id": "vocab-u10",
+      "strand": "vocabulary",
+      "name": "zoo, zebu, zebra"
+    },
+    {
+      "id": "vocab-u11",
+      "strand": "vocabulary",
+      "name": "sliding, riding, driving"
+    },
+    {
+      "id": "vocab-u12",
+      "strand": "vocabulary",
+      "name": "grapes, cake, table"
+    },
+    {
+      "id": "vocab-u13",
+      "strand": "vocabulary",
+      "name": "eleven, thirteen, fourteen, fifteen"
+    },
+    {
+      "id": "vocab-u14",
+      "strand": "vocabulary",
+      "name": "brother, sister, grandmother"
+    },
+    {
+      "id": "vocab-u15",
+      "strand": "vocabulary",
+      "name": "shirts, shoes, shorts"
+    },
+    {
+      "id": "vocab-u16",
+      "strand": "vocabulary",
+      "name": "tent, teapot, blanket"
+    },
+    {
+      "id": "pattern-u01",
+      "strand": "sentence_patterns",
+      "name": "The popcorn is yummy."
+    },
+    {
+      "id": "pattern-u02",
+      "strand": "sentence_patterns",
+      "name": "Is she flying a kite? Yes, she is. / No, she isn't."
+    },
+    {
+      "id": "pattern-u03",
+      "strand": "sentence_patterns",
+      "name": "Let's look at the sea!"
+    },
+    {
+      "id": "pattern-u04",
+      "strand": "sentence_patterns",
+      "name": "What can you see? I can see a rainbow."
+    },
+    {
+      "id": "pattern-u05",
+      "strand": "sentence_patterns",
+      "name": "What's he doing? He's doing a quiz."
+    },
+    {
+      "id": "pattern-u06",
+      "strand": "sentence_patterns",
+      "name": "Is there a fox? Yes, there is. / No, there isn't."
+    },
+    {
+      "id": "pattern-u07",
+      "strand": "sentence_patterns",
+      "name": "Pass me the jam, please. Here you are."
+    },
+    {
+      "id": "pattern-u08",
+      "strand": "sentence_patterns",
+      "name": "Can you draw a van? Yes, I can. / No, I can't."
+    },
+    {
+      "id": "pattern-u09",
+      "strand": "sentence_patterns",
+      "name": "What do you want? I want some yams."
+    },
+    {
+      "id": "pattern-u10",
+      "strand": "sentence_patterns",
+      "name": "Do you like the zoo? Yes, I do. / No, I don't."
+    },
+    {
+      "id": "pattern-u11",
+      "strand": "sentence_patterns",
+      "name": "They're driving cars."
+    },
+    {
+      "id": "pattern-u12",
+      "strand": "sentence_patterns",
+      "name": "The cake is on the table. The grapes are on the table."
+    },
+    {
+      "id": "pattern-u13",
+      "strand": "sentence_patterns",
+      "name": "What number is it? It's eleven."
+    },
+    {
+      "id": "pattern-u14",
+      "strand": "sentence_patterns",
+      "name": "How old is your brother? He's nineteen."
+    },
+    {
+      "id": "pattern-u15",
+      "strand": "sentence_patterns",
+      "name": "Where are the shoes? Over there."
+    },
+    {
+      "id": "pattern-u16",
+      "strand": "sentence_patterns",
+      "name": "Is the blanket near the tent? No, it isn't. It's in the tent."
+    }
+  ],
+  "topics": [
+    {
+      "id": "g2-en-block1",
+      "number": 1,
+      "title": "Units 1–4",
+      "semester": 1,
+      "page": 6,
+      "lessons": [
+        {
+          "id": "g2-en-u01",
+          "number": 1,
+          "title": "At my birthday party",
+          "kind": "unit",
+          "semester": 1,
+          "page": 6,
+          "pdf_page": 7,
+          "phonics": "p",
+          "vocabulary": [
+            "pasta",
+            "popcorn",
+            "pizza"
+          ],
+          "sentence_patterns": [
+            "The popcorn is yummy."
+          ],
+          "skills": [
+            "phonics-p",
+            "vocab-u01",
+            "pattern-u01"
+          ]
+        },
+        {
+          "id": "g2-en-u02",
+          "number": 2,
+          "title": "In the backyard",
+          "kind": "unit",
+          "semester": 1,
+          "page": 9,
+          "pdf_page": 10,
+          "phonics": "k",
+          "vocabulary": [
+            "kite",
+            "bike",
+            "kitten"
+          ],
+          "sentence_patterns": [
+            "Is she flying a kite?",
+            "Yes, she is. / No, she isn't."
+          ],
+          "skills": [
+            "phonics-k",
+            "vocab-u02",
+            "pattern-u02"
+          ]
+        },
+        {
+          "id": "g2-en-fun1",
+          "number": 1,
+          "title": "Fun time 1",
+          "kind": "fun-time",
+          "page": 12,
+          "pdf_page": 13,
+          "covers_units": [
+            1,
+            2
+          ],
+          "skills": [
+            "phonics-p",
+            "vocab-u01",
+            "pattern-u01",
+            "phonics-k",
+            "vocab-u02",
+            "pattern-u02"
+          ]
+        },
+        {
+          "id": "g2-en-u03",
+          "number": 3,
+          "title": "At the seaside",
+          "kind": "unit",
+          "semester": 1,
+          "page": 14,
+          "pdf_page": 15,
+          "phonics": "s",
+          "vocabulary": [
+            "sail",
+            "sand",
+            "sea"
+          ],
+          "sentence_patterns": [
+            "Let's look at the sea!"
+          ],
+          "skills": [
+            "phonics-s",
+            "vocab-u03",
+            "pattern-u03"
+          ]
+        },
+        {
+          "id": "g2-en-u04",
+          "number": 4,
+          "title": "In the countryside",
+          "kind": "unit",
+          "semester": 1,
+          "page": 17,
+          "pdf_page": 18,
+          "phonics": "r",
+          "vocabulary": [
+            "rainbow",
+            "river",
+            "road"
+          ],
+          "sentence_patterns": [
+            "What can you see?",
+            "I can see a rainbow."
+          ],
+          "skills": [
+            "phonics-r",
+            "vocab-u04",
+            "pattern-u04"
+          ]
+        },
+        {
+          "id": "g2-en-review1",
+          "number": 1,
+          "title": "Review 1",
+          "kind": "review",
+          "page": 20,
+          "pdf_page": 21,
+          "covers_units": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "skills": [
+            "phonics-p",
+            "vocab-u01",
+            "pattern-u01",
+            "phonics-k",
+            "vocab-u02",
+            "pattern-u02",
+            "phonics-s",
+            "vocab-u03",
+            "pattern-u03",
+            "phonics-r",
+            "vocab-u04",
+            "pattern-u04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-en-block2",
+      "number": 2,
+      "title": "Units 5–8",
+      "semester": 1,
+      "page": 23,
+      "lessons": [
+        {
+          "id": "g2-en-u05",
+          "number": 5,
+          "title": "In the classroom",
+          "kind": "unit",
+          "semester": 1,
+          "page": 23,
+          "pdf_page": 24,
+          "phonics": "q",
+          "vocabulary": [
+            "question",
+            "square",
+            "quiz"
+          ],
+          "sentence_patterns": [
+            "What's he doing?",
+            "He's doing a quiz."
+          ],
+          "skills": [
+            "phonics-q",
+            "vocab-u05",
+            "pattern-u05"
+          ]
+        },
+        {
+          "id": "g2-en-u06",
+          "number": 6,
+          "title": "On the farm",
+          "kind": "unit",
+          "semester": 1,
+          "page": 26,
+          "pdf_page": 27,
+          "phonics": "x",
+          "vocabulary": [
+            "box",
+            "fox",
+            "ox"
+          ],
+          "sentence_patterns": [
+            "Is there a fox?",
+            "Yes, there is. / No, there isn't."
+          ],
+          "skills": [
+            "phonics-x",
+            "vocab-u06",
+            "pattern-u06"
+          ]
+        },
+        {
+          "id": "g2-en-fun2",
+          "number": 2,
+          "title": "Fun time 2",
+          "kind": "fun-time",
+          "page": 29,
+          "pdf_page": 30,
+          "covers_units": [
+            5,
+            6
+          ],
+          "skills": [
+            "phonics-q",
+            "vocab-u05",
+            "pattern-u05",
+            "phonics-x",
+            "vocab-u06",
+            "pattern-u06"
+          ]
+        },
+        {
+          "id": "g2-en-u07",
+          "number": 7,
+          "title": "In the kitchen",
+          "kind": "unit",
+          "semester": 1,
+          "page": 31,
+          "pdf_page": 32,
+          "phonics": "j",
+          "vocabulary": [
+            "juice",
+            "jelly",
+            "jam"
+          ],
+          "sentence_patterns": [
+            "Pass me the jam, please.",
+            "Here you are."
+          ],
+          "skills": [
+            "phonics-j",
+            "vocab-u07",
+            "pattern-u07"
+          ]
+        },
+        {
+          "id": "g2-en-u08",
+          "number": 8,
+          "title": "In the village",
+          "kind": "unit",
+          "semester": 1,
+          "page": 34,
+          "pdf_page": 35,
+          "phonics": "v",
+          "vocabulary": [
+            "village",
+            "van",
+            "volleyball"
+          ],
+          "sentence_patterns": [
+            "Can you draw a van?",
+            "Yes, I can. / No, I can't."
+          ],
+          "skills": [
+            "phonics-v",
+            "vocab-u08",
+            "pattern-u08"
+          ]
+        },
+        {
+          "id": "g2-en-review2",
+          "number": 2,
+          "title": "Review 2",
+          "kind": "review",
+          "page": 37,
+          "pdf_page": 38,
+          "covers_units": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "skills": [
+            "phonics-q",
+            "vocab-u05",
+            "pattern-u05",
+            "phonics-x",
+            "vocab-u06",
+            "pattern-u06",
+            "phonics-j",
+            "vocab-u07",
+            "pattern-u07",
+            "phonics-v",
+            "vocab-u08",
+            "pattern-u08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-en-block3",
+      "number": 3,
+      "title": "Units 9–12",
+      "semester": 2,
+      "page": 40,
+      "lessons": [
+        {
+          "id": "g2-en-u09",
+          "number": 9,
+          "title": "In the grocery store",
+          "kind": "unit",
+          "semester": 2,
+          "page": 40,
+          "pdf_page": 41,
+          "phonics": "y",
+          "vocabulary": [
+            "yogurt",
+            "yams",
+            "yo-yos"
+          ],
+          "sentence_patterns": [
+            "What do you want?",
+            "I want some yams."
+          ],
+          "skills": [
+            "phonics-y",
+            "vocab-u09",
+            "pattern-u09"
+          ]
+        },
+        {
+          "id": "g2-en-u10",
+          "number": 10,
+          "title": "At the zoo",
+          "kind": "unit",
+          "semester": 2,
+          "page": 43,
+          "pdf_page": 44,
+          "phonics": "z",
+          "vocabulary": [
+            "zoo",
+            "zebu",
+            "zebra"
+          ],
+          "sentence_patterns": [
+            "Do you like the zoo?",
+            "Yes, I do. / No, I don't."
+          ],
+          "skills": [
+            "phonics-z",
+            "vocab-u10",
+            "pattern-u10"
+          ]
+        },
+        {
+          "id": "g2-en-fun3",
+          "number": 3,
+          "title": "Fun time 3",
+          "kind": "fun-time",
+          "page": 46,
+          "pdf_page": 47,
+          "covers_units": [
+            9,
+            10
+          ],
+          "skills": [
+            "phonics-y",
+            "vocab-u09",
+            "pattern-u09",
+            "phonics-z",
+            "vocab-u10",
+            "pattern-u10"
+          ]
+        },
+        {
+          "id": "g2-en-u11",
+          "number": 11,
+          "title": "In the playground",
+          "kind": "unit",
+          "semester": 2,
+          "page": 48,
+          "pdf_page": 49,
+          "phonics": "i",
+          "vocabulary": [
+            "sliding",
+            "riding",
+            "driving"
+          ],
+          "sentence_patterns": [
+            "They're driving cars."
+          ],
+          "skills": [
+            "phonics-i",
+            "vocab-u11",
+            "pattern-u11"
+          ]
+        },
+        {
+          "id": "g2-en-u12",
+          "number": 12,
+          "title": "At the café",
+          "kind": "unit",
+          "semester": 2,
+          "page": 51,
+          "pdf_page": 52,
+          "phonics": "a",
+          "vocabulary": [
+            "grapes",
+            "cake",
+            "table"
+          ],
+          "sentence_patterns": [
+            "The cake is on the table.",
+            "The grapes are on the table."
+          ],
+          "skills": [
+            "phonics-a",
+            "vocab-u12",
+            "pattern-u12"
+          ]
+        },
+        {
+          "id": "g2-en-review3",
+          "number": 3,
+          "title": "Review 3",
+          "kind": "review",
+          "page": 54,
+          "pdf_page": 55,
+          "covers_units": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "skills": [
+            "phonics-y",
+            "vocab-u09",
+            "pattern-u09",
+            "phonics-z",
+            "vocab-u10",
+            "pattern-u10",
+            "phonics-i",
+            "vocab-u11",
+            "pattern-u11",
+            "phonics-a",
+            "vocab-u12",
+            "pattern-u12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2-en-block4",
+      "number": 4,
+      "title": "Units 13–16",
+      "semester": 2,
+      "page": 57,
+      "lessons": [
+        {
+          "id": "g2-en-u13",
+          "number": 13,
+          "title": "In the maths class",
+          "kind": "unit",
+          "semester": 2,
+          "page": 57,
+          "pdf_page": 58,
+          "phonics": "n",
+          "vocabulary": [
+            "eleven",
+            "thirteen",
+            "fourteen",
+            "fifteen"
+          ],
+          "sentence_patterns": [
+            "What number is it?",
+            "It's eleven."
+          ],
+          "skills": [
+            "phonics-n",
+            "vocab-u13",
+            "pattern-u13"
+          ]
+        },
+        {
+          "id": "g2-en-u14",
+          "number": 14,
+          "title": "At home",
+          "kind": "unit",
+          "semester": 2,
+          "page": 60,
+          "pdf_page": 61,
+          "phonics": "er",
+          "vocabulary": [
+            "brother",
+            "sister",
+            "grandmother"
+          ],
+          "sentence_patterns": [
+            "How old is your brother?",
+            "He's nineteen."
+          ],
+          "skills": [
+            "phonics-er",
+            "vocab-u14",
+            "pattern-u14"
+          ]
+        },
+        {
+          "id": "g2-en-fun4",
+          "number": 4,
+          "title": "Fun time 4",
+          "kind": "fun-time",
+          "page": 63,
+          "pdf_page": 64,
+          "covers_units": [
+            13,
+            14
+          ],
+          "skills": [
+            "phonics-n",
+            "vocab-u13",
+            "pattern-u13",
+            "phonics-er",
+            "vocab-u14",
+            "pattern-u14"
+          ]
+        },
+        {
+          "id": "g2-en-u15",
+          "number": 15,
+          "title": "In the clothes shop",
+          "kind": "unit",
+          "semester": 2,
+          "page": 65,
+          "pdf_page": 66,
+          "phonics": "sh",
+          "vocabulary": [
+            "shirts",
+            "shoes",
+            "shorts"
+          ],
+          "sentence_patterns": [
+            "Where are the shoes?",
+            "Over there."
+          ],
+          "skills": [
+            "phonics-sh",
+            "vocab-u15",
+            "pattern-u15"
+          ]
+        },
+        {
+          "id": "g2-en-u16",
+          "number": 16,
+          "title": "At the campsite",
+          "kind": "unit",
+          "semester": 2,
+          "page": 68,
+          "pdf_page": 69,
+          "phonics": "t",
+          "vocabulary": [
+            "tent",
+            "teapot",
+            "blanket"
+          ],
+          "sentence_patterns": [
+            "Is the blanket near the tent?",
+            "No, it isn't. It's in the tent."
+          ],
+          "skills": [
+            "phonics-t",
+            "vocab-u16",
+            "pattern-u16"
+          ]
+        },
+        {
+          "id": "g2-en-review4",
+          "number": 4,
+          "title": "Review 4",
+          "kind": "review",
+          "page": 71,
+          "pdf_page": 72,
+          "covers_units": [
+            13,
+            14,
+            15,
+            16
+          ],
+          "skills": [
+            "phonics-n",
+            "vocab-u13",
+            "pattern-u13",
+            "phonics-er",
+            "vocab-u14",
+            "pattern-u14",
+            "phonics-sh",
+            "vocab-u15",
+            "pattern-u15",
+            "phonics-t",
+            "vocab-u16",
+            "pattern-u16"
+          ]
+        }
+      ]
+    }
+  ]
+}

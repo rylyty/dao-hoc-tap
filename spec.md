@@ -1,0 +1,175 @@
+# Spec: system architecture and tech stack (current state)
+
+Status: snapshot of 2026-12-24. Describes what exists today, not the app still to be designed.
+
+The project has two parts:
+
+1. **Reference.** What we learned about kurio.vn, a Vietnamese maths app for children, by reading its
+   shipped web bundle. Nothing was executed against its API and none of its content was copied.
+2. **Our content pipeline.** Python tools that turn the grade-2 textbooks (scans in `assets/grade2/`)
+   into structured, original learning content: topic outlines, question banks with SVG pictures,
+   generated mid-term papers, and a revision road map. There is **no learner-facing app yet**.
+
+---
+
+## 1. Reference: kurio.vn
+
+### 1.1 Tech stack
+
+| Layer | Finding | Confidence |
+|---|---|---|
+| UI | React 19.3 (`createRoot`) single-page app | seen in bundle |
+| Routing | React Router (`createBrowserRouter`), one lazily loaded chunk per screen (`OnboardingScreen`, `GamesHubScreen`, `EloScreen`, `ExamScreen`, …) | seen |
+| Build | Vite / Rollup, hashed ES modules with `modulepreload` | seen |
+| Language | TypeScript (comments name `core/responsive.ts`, `core/pixel.ts`) | inferred |
+| State | Per-feature stores (`yearlyExamDetailStore`, `roadExamDetailStore`), zustand-style `create()` | inferred |
+| Data | axios client with token refresh; Firebase Auth + Firestore; REST under `/services/*/v1`; WebSocket for Elo ranking | seen |
+| Animation | Rive (`@rive-app/canvas`/`webgl`, wasm) for the mascot, lottie-react, CSS keyframes | seen |
+| Maths | KaTeX | seen |
+| Other | yup, DOMPurify, marked, clsx, moment, Google Text-to-Speech, Web Audio | seen |
+| Hosting | AWS S3 + CloudFront; SPA fallback to `index.html`; static SEO pages | seen (headers) |
+| Install | Web manifest, iOS home-screen tags, `viewport-fit=cover` | seen |
+
+### 1.2 Styling
+
+- CSS Modules (`._dialog_ryu93_41`) + clsx; no CSS framework. One CSS file per screen.
+- Flutter-style scaling: sizes are `calc(N * var(--d))`, where JS sets `--d` from fixed design frames
+  (phone 320×568, tablet 744×1133, desktop by 900 px height, each clamped). No width breakpoints;
+  JS also sets `--vh`, `--kb` (keyboard), `--safe-*` (notch). Text floor 12 px / 14 px for reading.
+- Palette in JS: purple `#572CD1`, navy text `#0A2A66`, yellow `#F3C00E`, red `#E64934`, green `#65A83D`,
+  blue `#1D95F7`, with role names (`correctColor`, …).
+- Type: Montserrat (body), Grandstander / Original Surfer (display), Be Vietnam Pro (loader).
+- Look: "chunky cartoon": solid unblurred drop shadows, thick outlines, big radii, bouncy motion,
+  `prefers-reduced-motion` respected.
+
+### 1.3 Exam and Semester Prep architecture
+
+Detailed diagram: `docs/exam-semester-prep-architecture.html`.
+
+```
+Exam tab / contest hubs ─┐                          ┌─ ExamRepository ─────────┐
+                         ├─► ExamScreen (shared) ─► store ─┤                          ├─► axios ─► /services/practice/v1
+Semester Prep road map ──┘    timer · autosave      └─ RoadMapExamRepository ──┘
+```
+
+One attempt:
+
+1. `PUT take-exam/{examId}` → `takeExamId`; saved in localStorage per grade for resume.
+2. `GET get-exam-questions/{takeExamId}` → questions + server `deadline` (if past: show solutions).
+3. Each answer: `POST submit-exam-answers` with `submit:false` (errors ignored).
+4. Countdown to `deadline − 4 s`; at zero auto-submit or time-up dialog; "leave site?" guard.
+5. Finish: `submit:true` + `duration` → `GET get-exam-solutions` → score, correct count, ranking.
+
+Semester Prep: road map → exams → problem sets, using `take-road-map-exam/*` and
+`take-road-map-problem-set/*` twins of the same calls, plus restart/reset.
+
+Answer encoding: MultipleChoice = index; MultipleResponse = index list; Gapfill = string list;
+DragDrop = 0-based positions. Lessons use more interactive types (Sudoku, ColourFill, NumberTrace,
+Rive scenes); a Games hub and Elo ranking exist alongside lessons.
+
+### 1.4 Boundaries we keep
+
+- No crawling of Kurio's logged-in API, no copying of its questions, art, mascot or branding.
+- Textbook and exam exercises are not transcribed; questions are written fresh and aligned to lessons.
+
+---
+
+## 2. Our content pipeline
+
+### 2.1 Stack
+
+| Concern | Choice |
+|---|---|
+| Language | Python 3 (stdlib only for builders) |
+| PDF reading | PyMuPDF + Pillow, used once to render scanned textbook pages for reading; textbooks have no text layer (PDF page = printed page + 1) |
+| Pictures | Hand-written SVG generator (`tools/svgkit.py`), accessible `<title>`/`<desc>` |
+| Data format | JSON, UTF-8, `schema_version: 1` |
+| Tests | pytest (66 tests) |
+| Review | Static HTML preview pages, checked in headless Chrome |
+
+### 2.2 Layout
+
+```
+assets/grade2/            source PDFs (textbooks, practice papers) – input only
+tools/
+  content_common.py       paths, JSON io, shared checks, finish() writes only when valid
+  build_topics*.py        topic.json for math / vietnamese / english
+  question_kit.py         calc(), distractors, question() record builder, image writer
+  svgkit.py               figures: ten-frame make-ten, take-away, bar model, operation chain,
+                          place value, number line, column arithmetic
+  build_questions_cd02.py question bank for Toán 2 topic 2
+  build_papers_mid1.py    mid-term-1 paper generator (template of 11 slots, seeded)
+  build_roadmap_mid1.py   Semester Prep road map for mid-term 1
+  validate_content.py     cross-file validator (exit 1 on any problem)
+  preview_questions.py    HTML review page for a bank or a paper
+data/grade2/<subject>/
+  topic.json              topics → lessons → skills
+  questions/<topic>.json  question banks
+  exams/mid1/             template.json + de-NN.json papers
+  roadmaps/mid1.json      road map
+  img/                    <question-id>-{prompt,solution}.svg
+tests/test_content_tools.py
+```
+
+Rebuild order and file formats: `data/README.md`.
+
+### 2.3 Data model
+
+```
+Subject (topic.json)
+ ├─ skills[]                 id, name
+ └─ topics[]                 id, number, title, semester
+     └─ lessons[]            id (g2-math-b05), number, title, kind (new|practice|review|hands-on),
+                             page, pdf_page, skills[]
+
+Question                     id, type, grade, lesson, skills[], difficulty (1 know · 2 understand · 3 apply),
+                             prompt{text, images[]}, choices?, answer, solution{text, steps[], images[]},
+                             source{kind: original}, status (draft|reviewed|published)
+   answer:  multiple_choice → index · multiple_response → sorted indexes · gapfill → strings, one per "[ ]"
+
+Exam paper (de-NN.json)      id, title, duration_min, total_points, seed, scope.lessons[],
+                             sections[{kind: mcq|written, questions[Question + format + points]}]
+
+Road map (mid1.json)         stages[] (one per topic, unlock.after chain)
+                               └─ problem_sets[] (one per lesson, target 6, question ids)
+                               └─ stage_test {size, draw_from[], ready}
+                             mock_exam {papers[], unlock}, gaps[]
+```
+
+Images are SVG files referenced by `src` relative to `image_root`, with `alt`, `width`, `height`.
+
+### 2.4 Current content
+
+| Subject | Outline | Questions |
+|---|---|---|
+| Toán 2 (Kết nối tri thức) | 14 topics, 75 lessons, 47 skills | 14 in topic 2 bank; 3 generated mid-term papers × 11 |
+| Tiếng Việt 2 (Kết nối tri thức) | 9 themes + 4 review weeks, 62 lessons, 26 skills | none |
+| Tiếng Anh 2 (Global Success) | 16 units in 4 blocks, 48 skills | none |
+
+Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All content is `draft`.
+
+### 2.5 Guarantees
+
+- Answers and distractors are computed from the numbers, never typed.
+- Builders validate before writing; nothing invalid reaches `data/`.
+- Validator checks: unique ids; lesson/skill references; skills taught in the question's lesson;
+  answer shape per type; SVG well-formed, inside the image root, size and alt present; papers add up
+  and stay in scope; road-map questions belong to their lesson; unlock chain and stage-test sources resolve.
+- Papers are reproducible from their seed; different seeds give different papers.
+
+### 2.6 Known limitations
+
+- Figure arguments and worked steps repeat the question's numbers as separate literals in the topic-2 bank.
+- Skill tags for Tiếng Việt come from keyword rules over lesson titles.
+- Semester split for Tiếng Anh (after Unit 8) and the mid-term scope (Bài 1–18) are assumptions.
+
+---
+
+## 3. What does not exist yet
+
+- A learner-facing app (screens, playing questions, feedback, sound, animation).
+- Any game layer: rewards, progression, mini-games, characters.
+- Learner profiles, progress tracking, spaced review, parent view.
+- Content beyond grade 2 maths topic 2 and mid-term papers.
+
+These are the subject of the design work that follows.

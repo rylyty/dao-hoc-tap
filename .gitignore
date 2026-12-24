@@ -1,0 +1,10 @@
+# source PDFs (copyrighted textbooks and practice papers) stay local
+assets/
+node_modules/
+dist/
+.superpowers/
+__pycache__/
+.pytest_cache/
+*.pyc
+app/test-results/
+app/playwright-report/

@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "id": "g2-math-mid1",
+  "subject": "math",
+  "grade": 2,
+  "semester": 1,
+  "title": "Ôn thi giữa học kì 1 – Toán 2",
+  "scope": "Bài 1–18",
+  "stages": [
+    {
+      "id": "mid1-g2-math-cd01",
+      "name": "Chủ đề 1: Ôn tập và bổ sung",
+      "topic": "g2-math-cd01",
+      "unlock": {
+        "after": null
+      },
+      "problem_sets": [
+        {
+          "id": "mid1-g2-math-b01",
+          "lesson": "g2-math-b01",
+          "title": "Ôn tập các số đến 100",
+          "kind": "review",
+          "target": 6,
+          "questions": []
+        },
+        {
+          "id": "mid1-g2-math-b02",
+          "lesson": "g2-math-b02",
+          "title": "Tia số. Số liền trước, số liền sau",
+          "kind": "new",
+          "target": 6,
+          "questions": []
+        },
+        {
+          "id": "mid1-g2-math-b03",
+          "lesson": "g2-math-b03",
+          "title": "Các thành phần của phép cộng, phép trừ",
+          "kind": "new",
+          "target": 6,
+          "questions": []
+        },
+        {
+          "id": "mid1-g2-math-b04",
+          "lesson": "g2-math-b04",
+          "title": "Hơn, kém nhau bao nhiêu",
+          "kind": "new",
+          "target": 6,
+          "questions": []
+        },
+        {
+          "id": "mid1-g2-math-b05",
+          "lesson": "g2-math-b05",
+          "title": "Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100",
+          "kind": "review",
+          "target": 6,
+          "questions": []
+        },
+        {
+          "id": "mid1-g2-math-b06",
+          "lesson": "g2-math-b06",
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "target": 6,
+          "questions": []
+        }
+      ],
+      "stage_test": {
+        "size": 5,
+        "draw_from": [
+          "mid1-g2-math-b01",
+          "mid1-g2-math-b02",
+          "mid1-g2-math-b03",
+          "mid1-g2-math-b04",
+          "mid1-g2-math-b05",
+          "mid1-g2-math-b06"
+        ],
+        "ready": false
+      }
+    },
+    {
+      "id": "mid1-g2-math-cd02",
+      "name": "Chủ đề 2: Phép cộng, phép trừ trong phạm vi 20",
+      "topic": "g2-math-cd02",
+      "unlock": {
+        "after": "mid1-g2-math-cd01"
+      },
+      "problem_sets": [
+        {
+          "id": "mid1-g2-math-b07",
+          "lesson": "g2-math-b07",
+          "title": "Phép cộng (qua 10) trong phạm vi 20",
+          "kind": "new",
+          "target": 6,
+          "questions": [
+            "g2-s1-c2-q0001",
+            "g2-s1-c2-q0002"
+          ]
+        },
+        {
+          "id": "mid1-g2-math-b08",
+          "lesson": "g2-math-b08",
+          "title": "Bảng cộng (qua 10)",
+          "kind": "new",
+          "target": 6,
+          "questions": [
+            "g2-s1-c2-q0003",
+            "g2-s1-c2-q0004"
+          ]
+        },
+        {
+          "id": "mid1-g2-math-b09",
+          "lesson": "g2-math-b09",
+          "title": "Bài toán về thêm, bớt một số đơn vị",
+          "kind": "new",
+          "target": 6,
+          "questions": [
+            "g2-s1-c2-q0005",
+            "g2-s1-c2-q0006"
+          ]
+        },
+        {
+          "id": "mid1-g2-math-b10",
+          "lesson": "g2-math-b10",
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "target": 6,
+          "questions": []
+        },
+        {
+          "id": "mid1-g2-math-b11",
+          "lesson": "g2-math-b11",
+          "title": "Phép trừ (qua 10) trong phạm vi 20",
+          "kind": "new",
+          "target": 6,
+          "questions": [
+            "g2-s1-c2-q0007",
+            "g2-s1-c2-q0008"
+          ]
+        },
+        {
+          "id": "mid1-g2-math-b12",
+          "lesson": "g2-math-b12",
+          "title": "Bảng trừ (qua 10)",
+          "kind": "new",
+          "target": 6,
+          "questions": [
+            "g2-s1-c2-q0009",
+            "g2-s1-c2-q0010"
+          ]
+        },
+        {
+          "id": "mid1-g2-math-b13",
+          "lesson": "g2-math-b13",
+          "title": "Bài toán về nhiều hơn, ít hơn một số đơn vị",
+          "kind": "new",
+          "target": 6,
+          "questions": [
+            "g2-s1-c2-q0011",
+            "g2-s1-c2-q0012"
+          ]
+        },
+        {
+          "id": "mid1-g2-math-b14",
+          "lesson": "g2-math-b14",
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "target": 6,
+          "questions": [
+            "g2-s1-c2-q0013",
+            "g2-s1-c2-q0014"
+          ]
+        }
+      ],
+      "stage_test": {
+        "size": 5,
+        "draw_from": [
+          "mid1-g2-math-b07",
+          "mid1-g2-math-b08",
+          "mid1-g2-math-b09",
+          "mid1-g2-math-b10",
+          "mid1-g2-math-b11",
+          "mid1-g2-math-b12",
+          "mid1-g2-math-b13",
+          "mid1-g2-math-b14"
+        ],
+        "ready": true
+      }
+    },
+    {
+      "id": "mid1-g2-math-cd03",
+      "name": "Chủ đề 3: Làm quen với khối lượng, dung tích",
+      "topic": "g2-math-cd03",
+      "unlock": {
+        "after": "mid1-g2-math-cd02"
+      },
+      "problem_sets": [
+        {
+          "id": "mid1-g2-math-b15",
+          "lesson": "g2-math-b15",
+          "title": "Ki-lô-gam",
+          "kind": "new",
+          "target": 6,
+          "questions": []
+        },
+        {
+          "id": "mid1-g2-math-b16",
+          "lesson": "g2-math-b16",
+          "title": "Lít",
+          "kind": "new",
+          "target": 6,
+          "questions": []
+        },
+        {
+          "id": "mid1-g2-math-b17",
+          "lesson": "g2-math-b17",
+          "title": "Thực hành và trải nghiệm với các đơn vị ki-lô-gam, lít",
+          "kind": "hands-on",
+          "target": 6,
+          "questions": []
+        },
+        {
+          "id": "mid1-g2-math-b18",
+          "lesson": "g2-math-b18",
+          "title": "Luyện tập chung",
+          "kind": "practice",
+          "target": 6,
+          "questions": []
+        }
+      ],
+      "stage_test": {
+        "size": 5,
+        "draw_from": [
+          "mid1-g2-math-b15",
+          "mid1-g2-math-b16",
+          "mid1-g2-math-b17",
+          "mid1-g2-math-b18"
+        ],
+        "ready": false
+      }
+    }
+  ],
+  "mock_exam": {
+    "papers": [
+      "g2-math-mid1-de01",
+      "g2-math-mid1-de02",
+      "g2-math-mid1-de03"
+    ],
+    "unlock": {
+      "after": "mid1-g2-math-cd03"
+    }
+  },
+  "gaps": [
+    {
+      "lesson": "g2-math-b01",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b02",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b03",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b04",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b05",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b06",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b07",
+      "have": 2,
+      "need": 4
+    },
+    {
+      "lesson": "g2-math-b08",
+      "have": 2,
+      "need": 4
+    },
+    {
+      "lesson": "g2-math-b09",
+      "have": 2,
+      "need": 4
+    },
+    {
+      "lesson": "g2-math-b10",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b11",
+      "have": 2,
+      "need": 4
+    },
+    {
+      "lesson": "g2-math-b12",
+      "have": 2,
+      "need": 4
+    },
+    {
+      "lesson": "g2-math-b13",
+      "have": 2,
+      "need": 4
+    },
+    {
+      "lesson": "g2-math-b14",
+      "have": 2,
+      "need": 4
+    },
+    {
+      "lesson": "g2-math-b15",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b16",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b17",
+      "have": 0,
+      "need": 6
+    },
+    {
+      "lesson": "g2-math-b18",
+      "have": 0,
+      "need": 6
+    }
+  ]
+}

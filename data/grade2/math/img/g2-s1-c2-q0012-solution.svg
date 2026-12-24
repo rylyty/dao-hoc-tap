@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" role="img" aria-labelledby="g2-s1-c2-q0012-solution-title g2-s1-c2-q0012-solution-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-s1-c2-q0012-solution-title">Hộp đỏ: 15 − 7</title>
+  <desc id="g2-s1-c2-q0012-solution-desc">Sơ đồ đoạn thẳng: Hộp xanh 15 chiếc; Hộp đỏ ít hơn 7 chiếc.</desc>
+  <rect width="640" height="290" rx="16" fill="#FFF8EC"/>
+  <text x="124" y="77" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="end">Hộp xanh</text>
+  <text x="124" y="157" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="end">Hộp đỏ</text>
+  <rect x="140" y="50" width="380" height="40" rx="6" fill="#3B82F6"/>
+  <text x="330.0" y="77" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">15 chiếc</text>
+  <rect x="140" y="130" width="203" height="40" rx="6" fill="#22A06B"/>
+  <rect x="343" y="130" width="177" height="40" rx="6" fill="none" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="431.3333333333333" y="157" font-size="18" font-weight="700" fill="#E5484D" text-anchor="middle">7</text>
+  <text x="431.3333333333333" y="196" font-size="16" font-weight="600" fill="#E5484D" text-anchor="middle">ít hơn 7</text>
+  <text x="241.33333333333331" y="157" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">8 chiếc</text>
+  <rect x="160.0" y="228" width="320" height="44" rx="22" fill="#1F2A44"/>
+  <text x="320" y="257" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">15 − 7 = 8 (chiếc)</text>
+</svg>

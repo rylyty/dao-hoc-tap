@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "kind": "exam-template",
+  "id": "g2-math-mid1",
+  "title": "Đề kiểm tra giữa học kì 1 – Toán 2",
+  "duration_min": 40,
+  "total_points": 10.0,
+  "shape_from": "assets/grade2/math/exercise/ (three practice papers: 6 multiple-choice + 4–5 written)",
+  "scope": "Bài 1–18 (taught by week 9)",
+  "levels": {
+    "1": "nhận biết",
+    "2": "thông hiểu",
+    "3": "vận dụng"
+  },
+  "slots": [
+    {
+      "n": 1,
+      "section": "mcq",
+      "format": "compose-number",
+      "level": 1,
+      "points": 0.5,
+      "about": "Viết số từ số chục và số đơn vị"
+    },
+    {
+      "n": 2,
+      "section": "mcq",
+      "format": "neighbour-number",
+      "level": 1,
+      "points": 0.5,
+      "about": "Số liền trước, liền sau (có qua chục)"
+    },
+    {
+      "n": 3,
+      "section": "mcq",
+      "format": "operation-terms",
+      "level": 1,
+      "points": 0.5,
+      "about": "Tổng / hiệu khi biết tên các thành phần"
+    },
+    {
+      "n": 4,
+      "section": "mcq",
+      "format": "more-by",
+      "level": 2,
+      "points": 0.5,
+      "about": "Hơn, kém nhau bao nhiêu"
+    },
+    {
+      "n": 5,
+      "section": "mcq",
+      "format": "mass-or-capacity",
+      "level": 2,
+      "points": 0.5,
+      "about": "Bài toán kg hoặc lít"
+    },
+    {
+      "n": 6,
+      "section": "mcq",
+      "format": "largest-or-smallest",
+      "level": 2,
+      "points": 0.5,
+      "about": "So sánh kết quả các phép tính qua 10"
+    },
+    {
+      "n": 7,
+      "section": "written",
+      "format": "column-arithmetic",
+      "level": 1,
+      "points": 2.0,
+      "about": "Đặt tính rồi tính (không nhớ, phạm vi 100)"
+    },
+    {
+      "n": 8,
+      "section": "written",
+      "format": "operation-chain",
+      "level": 2,
+      "points": 1.0,
+      "about": "Tính theo chiều mũi tên (qua 10)"
+    },
+    {
+      "n": 9,
+      "section": "written",
+      "format": "compare-signs",
+      "level": 2,
+      "points": 1.0,
+      "about": "Điền dấu >, <, ="
+    },
+    {
+      "n": 10,
+      "section": "written",
+      "format": "more-less-word-problem",
+      "level": 2,
+      "points": 1.5,
+      "about": "Bài toán nhiều hơn, ít hơn"
+    },
+    {
+      "n": 11,
+      "section": "written",
+      "format": "two-step-word-problem",
+      "level": 3,
+      "points": 1.5,
+      "about": "Bài toán hai bước với kg hoặc lít"
+    }
+  ]
+}
