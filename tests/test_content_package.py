@@ -107,3 +107,59 @@ def test_generator_spec_has_answer_consistent_with_type() -> None:
             errors: list[str] = []
             vc.check_answer(q, errors)
             assert errors == []
+
+
+# ── Review ledger (Task 5) ───────────────────────────────────────────────────
+import review_samples  # noqa: E402
+from generators import LevelGenerator  # noqa: E402
+
+
+def only_b07(version: int = 1) -> dict:
+    gen = GENERATORS["g2-math-b07"]
+    return {"g2-math-b07": LevelGenerator(gen.lesson, version, gen.levels)}
+
+
+def test_status_comes_from_ledger_and_survives_rebuild(tmp_path: Path) -> None:
+    ledger = {"g2-math-b07@1": {"status": "reviewed", "note": "checked 10 samples"}}
+    for _ in range(2):
+        manifest, errors = pkg.build_package(tmp_path, size=SMALL, ledger=ledger, generators=only_b07())
+        assert errors == []
+        assert manifest["topics"][0]["lessons"][0]["status"] == "reviewed"
+        assert load_pool(tmp_path, "g2-math-b07", 1)["status"] == "reviewed"
+
+
+def test_bumping_generator_version_resets_status_to_draft(tmp_path: Path) -> None:
+    ledger = {"g2-math-b07@1": {"status": "reviewed", "note": ""}}
+    manifest, errors = pkg.build_package(tmp_path, size=SMALL, ledger=ledger, generators=only_b07(version=2))
+    assert errors == []
+    assert manifest["topics"][0]["lessons"][0]["status"] == "draft"
+
+
+def test_unknown_ledger_status_is_an_error(tmp_path: Path) -> None:
+    _, errors = pkg.build_package(tmp_path, size=SMALL, ledger={"g2-math-b07@1": {"status": "ok"}}, generators=only_b07())
+    assert any("status" in e for e in errors)
+
+
+def test_review_samples_writes_one_page_per_pool(tmp_path: Path) -> None:
+    content = tmp_path / "content"
+    pkg.build_package(content, size=12, ledger={}, generators=only_b07())
+    pages = review_samples.write_samples(content, tmp_path / "review", per_pool=10)
+    names = sorted(p.name for p in pages)
+    assert names == ["b07-L1.preview.html", "b07-L2.preview.html", "b07-L3.preview.html", "index.html"]
+    page = (tmp_path / "review" / "b07-L1.preview.html").read_text(encoding="utf-8")
+    assert page.count("<article") == 10
+    assert "g2-math-b07" in (tmp_path / "review" / "index.html").read_text(encoding="utf-8")
+
+
+def test_mark_records_status_for_current_generator_version(tmp_path: Path) -> None:
+    ledger_path = tmp_path / "review.json"
+    review_samples.mark(ledger_path, "g2-math-b07", "needs-fix", "level 3 names repeat")
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    assert ledger == {"g2-math-b07@1": {"status": "needs-fix", "note": "level 3 names repeat"}}
+
+
+def test_mark_rejects_unknown_status_and_lesson(tmp_path: Path) -> None:
+    with pytest.raises(ValueError):
+        review_samples.mark(tmp_path / "r.json", "g2-math-b07", "great", "")
+    with pytest.raises(ValueError):
+        review_samples.mark(tmp_path / "r.json", "g2-math-b99", "reviewed", "")

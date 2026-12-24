@@ -27,6 +27,7 @@ REVIEW_LEDGER = DATA / "review.json"
 POOL_SIZE = 50
 MIN_POOL = 20          # a pool may come out smaller than asked when its question space is small
 MAX_REROLLS = 60
+REVIEW_STATUSES = ("reviewed", "needs-fix", "draft")
 SOURCE_REF = "Learning Island – original question, aligned to Toán 2 (Kết nối tri thức)"
 
 STARTER_BLOCKS = ["grass", "dirt", "wood"]
@@ -123,6 +124,8 @@ def build_package(out: Path, size: int = POOL_SIZE, ledger: dict | None = None,
     pools: dict[str, dict] = {}
     topics_out, used_skills, missing = [], set(), []
     min_pool = min(MIN_POOL, size)
+    errors += [f"review ledger: {key} has unknown status {entry.get('status')!r}" for key, entry in ledger.items()
+               if entry.get("status") not in REVIEW_STATUSES]
     topics = scope_topics()
     for t in topics:
         lessons_out = []

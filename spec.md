@@ -165,6 +165,10 @@ Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All co
   always cross 10; numbers stay ≤ 20. Topic 3 (Bài 15–18, `generators/cd03.py`): kg and l, with balance-scale
   and 1-litre-bottle pictures at level 1. All 18 lessons in scope have generators (tested).
 - Two questions count as the same when type, prompt and the set of choices match.
+- Review: `data/review.json` maps `<lesson>@<generator version>` → `{status: reviewed|needs-fix|draft, note}`;
+  the package copies the status into each lesson and pool (unknown status = build error). A new generator
+  version starts as draft. `tools/review_samples.py` writes `data/review/` sample pages (10 per pool) and
+  records verdicts (`mark`). The app plays every status; the parent screen shows which are unreviewed.
 
 ### 2.5 Guarantees
 

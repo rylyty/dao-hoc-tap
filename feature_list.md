@@ -12,7 +12,7 @@ Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` · Design: `docs/su
 | A2 | Question generators, topic 1 (Bài 1–6), 3 levels | 2 | done | `tests/test_generators_cd01.py` (589) |
 | A3 | Question generators, topic 2 (Bài 7–14), 3 levels | 3 | done | `tests/test_generators_cd02.py` (864) |
 | A4 | Question generators, topic 3 (Bài 15–18), 3 levels | 4 | done | `tests/test_generators_cd03.py` (375) |
-| A5 | Review ledger + sample preview pages per lesson/level | 5 | todo | |
+| A5 | Review ledger + sample preview pages per lesson/level | 5 | done | `tests/test_content_package.py` (6 review tests) |
 
 ## B. Game rules (TypeScript, pure)
 
