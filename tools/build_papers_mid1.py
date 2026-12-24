@@ -19,7 +19,7 @@ from typing import Callable
 
 import svgkit as S
 from content_common import DATA, display_path, load_json, write_json
-from question_kit import mc_numbers, question, sign_of, write_images
+from question_kit import mc_numbers, no_carry_pair, question, sign_of, write_images
 from validate_content import check_answer
 
 MATH = DATA / "grade2" / "math"
@@ -44,17 +44,6 @@ class Slot:
 
 def L(n: int) -> str:
     return f"g2-math-b{n:02d}"
-
-
-def no_carry_pair(rng: random.Random, op: str) -> tuple[int, int]:
-    """Two two-digit numbers whose sum or difference needs no carrying/borrowing."""
-    if op == "+":
-        ta = rng.randint(1, 8); tb = rng.randint(1, 9 - ta)
-        ua = rng.randint(0, 9); ub = rng.randint(0, 9 - ua)
-        return 10 * ta + ua, 10 * tb + ub
-    ta = rng.randint(3, 9); tb = rng.randint(1, ta - 1)
-    ua = rng.randint(1, 9); ub = rng.randint(0, ua)
-    return 10 * ta + ua, 10 * tb + ub
 
 
 # ── Multiple choice ─────────────────────────────────────────────────────────

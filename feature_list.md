@@ -9,7 +9,7 @@ Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` · Design: `docs/su
 | # | Feature | Plan task | Status | Tests |
 |---|---|---|---|---|
 | A1 | Generator framework + content package builder + package validation | 1 | done | `tests/test_content_package.py` (8) |
-| A2 | Question generators, topic 1 (Bài 1–6), 3 levels | 2 | todo | |
+| A2 | Question generators, topic 1 (Bài 1–6), 3 levels | 2 | done | `tests/test_generators_cd01.py` (589) |
 | A3 | Question generators, topic 2 (Bài 7–14), 3 levels | 3 | todo | |
 | A4 | Question generators, topic 3 (Bài 15–18), 3 levels | 4 | todo | |
 | A5 | Review ledger + sample preview pages per lesson/level | 5 | todo | |

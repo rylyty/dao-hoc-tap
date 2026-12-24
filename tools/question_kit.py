@@ -72,3 +72,14 @@ def write_images(folder: Path, written: dict[str, str]) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for name, doc in written.items():
         (folder / name).write_text(doc, encoding="utf-8")
+
+
+def no_carry_pair(rng: random.Random, op: str) -> tuple[int, int]:
+    """Two two-digit numbers whose sum or difference needs no carrying/borrowing."""
+    if op == "+":
+        ta = rng.randint(1, 8); tb = rng.randint(1, 9 - ta)
+        ua = rng.randint(0, 9); ub = rng.randint(0, 9 - ua)
+        return 10 * ta + ua, 10 * tb + ub
+    ta = rng.randint(3, 9); tb = rng.randint(1, ta - 1)
+    ua = rng.randint(1, 9); ub = rng.randint(0, ua)
+    return 10 * ta + ua, 10 * tb + ub

@@ -213,3 +213,22 @@ def column_arith(slug: str, items: list[tuple[int, str, int]]) -> tuple[str, int
         body.append(text(x + 40, 172, f"{chr(97 + i)})", 16, 600, SUB))
     desc = "; ".join(f"{a} {op} {b} = {a + b if op == '+' else a - b}" for a, op, b in items)
     return svg(slug, 50 + 150 * len(items), 196, "Đặt tính rồi tính", f"Đặt tính theo cột: {desc}.", "".join(body))
+
+
+def term_labels(slug: str, a: int, op: str, b: int) -> tuple[str, int, int]:
+    """An equation with the name of each part under it (số hạng / tổng, số bị trừ / số trừ / hiệu)."""
+    plus = op == "+"
+    result = a + b if plus else a - b
+    if result < 0:
+        raise ValueError(f"term_labels needs a non-negative result, got {a} {op} {b}")
+    names = ("Số hạng", "Số hạng", "Tổng") if plus else ("Số bị trừ", "Số trừ", "Hiệu")
+    colors = (BLUE_D, GREEN_D, HI)
+    xs = (90, 230, 380)
+    body = [text(160, 70, "+" if plus else "−", 34, 700, SUB), text(305, 70, "=", 34, 700, SUB)]
+    for x, value, name, color in zip(xs, (a, b, result), names, colors):
+        body.append(text(x, 70, str(value), 34, 700, color))
+        body.append(f'  <line x1="{x}" y1="84" x2="{x}" y2="104" stroke="{color}" stroke-width="2"/>\n')
+        body.append(text(x, 126, name, 17, 700, color))
+    sign = "+" if plus else "−"
+    desc = f"Phép tính {a} {sign} {b} = {result}: " + ", ".join(f"{v} là {n.lower()}" for v, n in zip((a, b, result), names)) + "."
+    return svg(slug, 470, 150, "Tên các thành phần của phép tính", desc, "".join(body))

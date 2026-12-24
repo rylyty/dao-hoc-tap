@@ -96,7 +96,7 @@ tools/
   build_topics*.py        topic.json for math / vietnamese / english
   question_kit.py         calc(), distractors, question() record builder, image writer
   svgkit.py               figures: ten-frame make-ten, take-away, bar model, operation chain,
-                          place value, number line, column arithmetic
+                          place value, number line, column arithmetic, term labels
   build_questions_cd02.py question bank for Toán 2 topic 2
   build_papers_mid1.py    mid-term-1 paper generator (template of 11 slots, seeded)
   build_roadmap_mid1.py   Semester Prep road map for mid-term 1
@@ -160,6 +160,7 @@ Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All co
 - `pools/<bNN>-L<level>.json`: up to 50 questions with distinct prompts, ids `g2m-<bNN>-L<level>-<nnn>`,
   `difficulty` = level, seeded by lesson + level + generator version (reproducible).
 - `img/`: question and solution SVGs. Scope: lessons Bài 1–18.
+- Generators written: topic 1 (Bài 1–6, `generators/cd01.py`; Bài 6 mixes Bài 1–5), Bài 7.
 
 ### 2.5 Guarantees
 
