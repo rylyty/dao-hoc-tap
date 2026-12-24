@@ -1,0 +1,75 @@
+.lesson {
+  max-width: 760px; min-height: 100%; margin: 0 auto; padding: 1rem 1.25rem 2rem;
+  display: flex; flex-direction: column;
+}
+.lesson > .question, .lesson > .round-end, .lesson > .screen-message { margin-block: auto; }
+/* Blocks sitting on a white cloud get a sky-tinted face so they read as blocks. */
+.question .block { --face: #e4f2fc; --edge: #a9c8e0; }
+
+.lesson-bar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.lesson-bar .home { padding: 0; font-size: var(--text-l); }
+.lesson-title { flex: 1; display: flex; flex-direction: column; font-size: var(--text-s); font-weight: 700; line-height: 1.2; }
+.tag {
+  align-self: flex-start; padding: 0.1rem 0.75rem; border-radius: 999px;
+  background: var(--honey); font-size: 1rem; font-weight: 700;
+}
+
+/* The round as five block slots that fill up. */
+.round-slots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.round-slots li {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.35); box-shadow: inset 0 0 0 3px rgba(30, 58, 95, 0.15);
+}
+.round-slots li.won { background: var(--grass); box-shadow: 0 4px 0 var(--grass-dark); }
+.round-slots li.tried { background: var(--honey); box-shadow: 0 4px 0 var(--honey-dark); }
+
+.question {
+  background: var(--cloud);
+  border-radius: var(--radius-cloud);
+  padding: 1.5rem 1.75rem 2rem;
+  box-shadow: 0 10px 0 rgba(30, 58, 95, 0.12);
+}
+.question-head { display: flex; align-items: center; gap: 1rem; min-height: var(--tap); }
+.speaker { padding: 0; font-size: var(--text-m); }
+.hint { background: #e3f6dd; color: var(--grass-dark); font-size: var(--text-s); }
+
+.prompt-text { font-size: var(--text-l); font-weight: 700; line-height: 1.6; margin: 0.75rem 0 1rem; }
+.prompt-image { display: block; margin: 0 auto 1rem; max-height: 300px; width: auto; }
+
+.blank {
+  display: inline-block; min-width: 2.6em; height: 1.5em; margin: 0 0.2em; padding: 0 0.3em;
+  border: 0; border-radius: 10px; vertical-align: middle; text-align: center;
+  font: inherit; color: var(--ink); background: #eef5fb;
+  box-shadow: inset 0 -4px 0 #c9d6e2;
+  caret-color: transparent;
+}
+.blank:focus { outline: none; }
+.blank.active { background: #fff6dc; box-shadow: inset 0 0 0 3px var(--honey), inset 0 -4px 0 var(--honey-dark); }
+.blank.sign { cursor: pointer; }
+
+.answer-area { display: grid; gap: 1.25rem; margin-top: 0.5rem; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem 0.9rem; }
+.choices .block { font-size: var(--text-l); min-height: 84px; }
+.choices .block[aria-pressed="true"] { --face: #fff6dc; --edge: var(--honey-dark); box-shadow: inset 0 0 0 4px var(--honey); }
+.sign-buttons { display: flex; justify-content: center; gap: 1.25rem; }
+.sign-buttons .block { width: 96px; height: 84px; font-size: var(--text-xl); }
+.number-pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.9rem 0.7rem; }
+.number-pad .block { padding: 0; font-size: var(--text-l); height: 72px; }
+.number-pad .erase { --face: #eef5fb; }
+.check { justify-self: center; min-width: 240px; min-height: 76px; font-size: var(--text-l); }
+
+.feedback { margin-top: 1.25rem; padding: 1.25rem 1.5rem; border-radius: 22px; display: grid; gap: 0.75rem; }
+.feedback.right { background: #e3f6dd; }
+.feedback.look { background: #fff6dc; }
+.feedback-title { margin: 0; font-size: var(--text-l); font-weight: 800; }
+.feedback-blocks { margin: 0; font-size: var(--text-m); font-weight: 800; color: var(--wood-dark); }
+.review ol { margin: 0; padding-left: 1.5rem; font-size: var(--text-m); line-height: 1.5; }
+.review img { display: block; margin: 0.75rem auto 0; max-height: 280px; width: auto; }
+.feedback .next { justify-self: center; min-width: 260px; min-height: 76px; font-size: var(--text-l); }
+
+.round-end { text-align: center; }
+.round-end h1 { font-size: var(--text-xl); font-weight: 800; margin: 0 0 0.5rem; }
+.round-end p { font-size: var(--text-m); }
+.round-actions { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; }
+.round-actions .block { min-width: 220px; min-height: 84px; font-size: var(--text-l); }
+.feedback-extra { margin: 0; font-size: var(--text-m); font-weight: 700; }

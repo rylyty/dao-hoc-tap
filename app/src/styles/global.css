@@ -1,0 +1,88 @@
+@import "@fontsource/baloo-2/latin-500.css";
+@import "@fontsource/baloo-2/latin-700.css";
+@import "@fontsource/baloo-2/latin-800.css";
+@import "@fontsource/baloo-2/vietnamese-500.css";
+@import "@fontsource/baloo-2/vietnamese-700.css";
+@import "@fontsource/baloo-2/vietnamese-800.css";
+
+/* Learning Island tokens: a floating island in a daytime sky. Blocks are the interface. */
+:root {
+  --sky: #9fdcff;
+  --sky-deep: #6cc3f5;
+  --cloud: #ffffff;
+  --ink: #1e3a5f;
+  --ink-soft: #4d6b8a;
+  --grass: #5bbf4a;
+  --grass-dark: #3d8f30;
+  --honey: #ffc233;
+  --honey-dark: #d99a00;
+  --wood: #c98a4b;
+  --wood-dark: #8f5a28;
+  --stone: #9aa7b4;
+
+  --font: "Baloo 2", "Avenir Next Rounded", system-ui, sans-serif;
+  --text-s: 1.125rem;
+  --text-m: 1.5rem;
+  --text-l: 2rem;
+  --text-xl: 2.75rem;
+
+  --block-edge: 6px;
+  --radius-block: 14px;
+  --radius-cloud: 32px;
+  --tap: 64px;
+  --press: 90ms;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: var(--font);
+  font-weight: 500;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 55%, #d6f0ff 100%);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+button { font: inherit; color: inherit; }
+img { max-width: 100%; height: auto; }
+
+/* A chunky block button: a solid face on a darker edge; pressing pushes it down. */
+.block {
+  --face: var(--cloud);
+  --edge: #c9d6e2;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: var(--radius-block);
+  background: var(--face);
+  box-shadow: 0 var(--block-edge) 0 var(--edge);
+  font-size: var(--text-m);
+  font-weight: 700;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform var(--press) ease-out, box-shadow var(--press) ease-out;
+}
+.block:active, .block[aria-pressed="true"] {
+  transform: translateY(var(--block-edge));
+  box-shadow: 0 0 0 var(--edge);
+}
+.block:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.block:disabled { opacity: 0.45; cursor: default; }
+.block.go { --face: var(--grass); --edge: var(--grass-dark); color: var(--cloud); }
+.block.warm { --face: var(--honey); --edge: var(--honey-dark); }
+.block.wood { --face: var(--wood); --edge: var(--wood-dark); color: var(--cloud); }
+
+.screen-message {
+  max-width: 32rem;
+  margin: 20vh auto 0;
+  padding: 2rem;
+  text-align: center;
+  font-size: var(--text-m);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

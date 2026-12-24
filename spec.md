@@ -222,6 +222,17 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   `learning-island/state/save`, `requestPersistence` once); `game.ts` (zustand vanilla store: `answer` applies
   mastery + rewards + mistakes + seen and saves before resolving; warm-ups never change progress, a wrong one marks
   the lesson for review; `tick` counts a minute; `commit` saves any change).
+- `app/src/lesson/` (screens): `LessonPlayer` runs a session = warm-ups (2, from mastered lessons, first visit
+  of the session only) then rounds of 5 lesson questions; after each round "Học tiếp" or "Đi xây đảo". Gap-fill
+  blanks `[ ]` render inline: digit blanks are inputs fed by an on-screen `NumberPad` (iPad keyboard suppressed,
+  digits only, ≤ 3), sign blanks take `SignButtons` (>, <, =); multiple choice = `ChoiceInput`. Answers are
+  checked by `answer.ts` (`checkAnswer`, leading zeros/spaces ignored). Wrong → worked steps + solution picture,
+  then always a new question (no retry). Step-back shows the level-1 picture; when a level-1 prompt has no
+  picture, its solution picture is the hint. `speech.ts` reads the prompt in vi-VN (rate 0.85, device voice
+  preferred; signs/blanks read as words), automatically when `settings.readAloud`, and via the 🔊 button.
+- Look: sky gradient, white cloud card, chunky "block" buttons that press down (Baloo 2, self-hosted via
+  @fontsource, Vietnamese subset); round progress = 5 block slots (green = right, honey = tried).
+- Voice check on his iPad (list `vi` voices, read two word problems): **pending — needs the parent's iPad**.
 - `app/src/content/manifest.ts`: package types (JSON keys kept snake_case), `parseManifest`/`parsePool` shape checks,
   `loadManifest`/`loadPool` from `CONTENT_BASE`.
 
