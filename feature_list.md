@@ -1,0 +1,44 @@
+# Feature list — Learning Island v1
+
+A feature is **done** only when its tests pass and this file and `spec.md` are updated.
+Status: `todo` · `in progress` · `done` · `blocked`.
+Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` · Design: `docs/superpowers/specs/2026-12-24-island-learning-app-design.md`
+
+## A. Content package (Python)
+
+| # | Feature | Plan task | Status | Tests |
+|---|---|---|---|---|
+| A1 | Generator framework + content package builder + package validation | 1 | todo | |
+| A2 | Question generators, topic 1 (Bài 1–6), 3 levels | 2 | todo | |
+| A3 | Question generators, topic 2 (Bài 7–14), 3 levels | 3 | todo | |
+| A4 | Question generators, topic 3 (Bài 15–18), 3 levels | 4 | todo | |
+| A5 | Review ledger + sample preview pages per lesson/level | 5 | todo | |
+
+## B. Game rules (TypeScript, pure)
+
+| # | Feature | Plan task | Status | Tests |
+|---|---|---|---|---|
+| B1 | App scaffold + mastery engine (levels, step-back, mastery) | 6 | todo | |
+| B2 | Rewards (blocks, stars, badges, creatures, land, mascot stage) + unlocking | 7 | todo | |
+| B3 | Question picker + warm-ups + daily limit clock | 8 | todo | |
+| B4 | Saved state on the iPad (IndexedDB) + migrations | 9 | todo | |
+
+## C. Screens
+
+| # | Feature | Plan task | Status | Tests |
+|---|---|---|---|---|
+| C1 | Lesson player, answer inputs, feedback, read-aloud | 10 | todo | |
+| C2 | Island view: place / remove / undo / rotate / zoom | 11 | todo | |
+| C3 | Home, mascot, collection book, trophy hall, topic map | 12 | todo | |
+| C4 | Parent screen (PIN, limit, progress, bonus, backup) + goodbye screen | 13 | todo | |
+| C5 | Big Challenge (mid-term papers) | 14 | todo | |
+| C6 | Offline install (PWA) + deploy guide | 15 | todo | |
+
+## Needs the parent / the iPad
+
+| # | Item | Status |
+|---|---|---|
+| P1 | Vietnamese voice check on his iPad | todo |
+| P2 | Deploy to an HTTPS host and install on his iPad | todo |
+| P3 | Playtest with him and tune rewards | todo |
+| P4 | Review question generators (sample pages) | todo |
