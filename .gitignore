@@ -8,3 +8,4 @@ __pycache__/
 *.pyc
 app/test-results/
 app/playwright-report/
+app/public/content/

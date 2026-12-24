@@ -133,6 +133,38 @@ def check_papers(subject_dir: Path, lessons: dict[str, set[str]], seen: set[str]
     return ids
 
 
+def check_package(pkg_dir: Path, seen: set[str], errors: list[str]) -> None:
+    """App content package: manifest references, pools per lesson and level, questions and images."""
+    manifest = load_json(pkg_dir / "manifest.json")
+    blocks = {b["id"] for b in manifest["block_types"]}
+    skills = {s["id"] for s in manifest["skills"]}
+    errors += [f"package: unknown starter block {b}" for b in manifest["starter_blocks"] if b not in blocks]
+    lessons = {les["id"]: set(les["skills"]) for t in manifest["topics"] for les in t["lessons"]}
+    for t in manifest["topics"]:
+        if t["block_type"] not in blocks:
+            errors.append(f"package: topic {t['id']} unlocks unknown block {t['block_type']}")
+        for les in t["lessons"]:
+            errors += [f"package: {les['id']} skill {s} has no creature entry" for s in les["skills"] if s not in skills]
+            for level in ("1", "2", "3"):
+                rel = les["pools"].get(level)
+                if not rel or not (pkg_dir / rel).is_file():
+                    errors.append(f"package: {les['id']} missing pool for level {level}")
+                    continue
+                pool = load_json(pkg_dir / rel)
+                if not pool["questions"]:
+                    errors.append(f"package: {rel} is empty")
+                for q in pool["questions"]:
+                    if q["id"] in seen:
+                        errors.append(f"package: duplicate question id {q['id']}")
+                    seen.add(q["id"])
+                    if q["difficulty"] != int(level):
+                        errors.append(f"package: {q['id']} difficulty {q['difficulty']} in level {level} pool")
+                    try:
+                        check_question(q, lessons, pkg_dir / pool["image_root"], errors)
+                    except (KeyError, TypeError) as exc:
+                        errors.append(f"package: {q['id']} malformed ({exc!r})")
+
+
 def check_roadmaps(subject_dir: Path, lessons: dict[str, set[str]], owned: dict[str, str], papers: set[str],
                    errors: list[str]) -> None:
     for path in sorted((subject_dir / "roadmaps").glob("*.json")):
@@ -169,6 +201,9 @@ def main() -> int:
         papers = check_papers(subject_dir, lessons, seen, errors)
         check_roadmaps(subject_dir, lessons, owned, papers, errors)
         counts.append(f"{subject_dir.relative_to(DATA).as_posix()}: {len(lessons)} lessons, {len(owned)} questions, {len(papers)} papers")
+    for manifest in sorted(ROOT.glob("app/public/content/*/*/manifest.json")):
+        check_package(manifest.parent, seen, errors)
+        counts.append(f"package {manifest.parent.relative_to(ROOT).as_posix()}")
     if errors:
         sys.stderr.write("\n".join(errors) + f"\n{len(errors)} problem(s)\n")
         return 1

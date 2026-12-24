@@ -1,0 +1,109 @@
+"""Tests for the app content package: generators, pools, manifest and package validation."""
+from __future__ import annotations
+
+import json
+import random
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+
+import build_content_package as pkg  # noqa: E402
+import validate_content as vc  # noqa: E402
+from generators import GENERATORS  # noqa: E402
+
+SMALL = 8
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, dict]:
+    out = tmp_path_factory.mktemp("content")
+    manifest, errors = pkg.build_package(out, size=SMALL, ledger={})
+    assert errors == []
+    return out, manifest
+
+
+def load_pool(out: Path, lesson: str, level: int) -> dict:
+    return json.loads((out / pkg.pool_path(lesson, level)).read_text(encoding="utf-8"))
+
+
+def test_pool_has_requested_size_and_unique_prompts(built: tuple[Path, dict]) -> None:
+    out, manifest = built
+    for topic in manifest["topics"]:
+        for lesson in topic["lessons"]:
+            for level in (1, 2, 3):
+                qs = load_pool(out, lesson["id"], level)["questions"]
+                assert len(qs) == SMALL
+                keys = [pkg.dedupe_key(q) for q in qs]
+                assert len(set(keys)) == SMALL
+
+
+def test_question_ids_are_stable_for_same_seed() -> None:
+    gen = GENERATORS["g2-math-b07"]
+    first = pkg.build_pool(gen, 2, SMALL, {})
+    again = pkg.build_pool(gen, 2, SMALL, {})
+    assert [q["id"] for q in first] == [f"g2m-b07-L2-{n:03d}" for n in range(1, SMALL + 1)]
+    assert first == again
+
+
+def test_level1_questions_have_prompt_or_solution_image(built: tuple[Path, dict]) -> None:
+    out, manifest = built
+    for topic in manifest["topics"]:
+        for lesson in topic["lessons"]:
+            for q in load_pool(out, lesson["id"], 1)["questions"]:
+                assert q["prompt"]["images"] or q["solution"]["images"], q["id"]
+
+
+def test_question_difficulty_equals_pool_level(built: tuple[Path, dict]) -> None:
+    out, manifest = built
+    lesson = manifest["topics"][0]["lessons"][0]["id"]
+    for level in (1, 2, 3):
+        assert {q["difficulty"] for q in load_pool(out, lesson, level)["questions"]} == {level}
+
+
+def test_manifest_lists_every_lesson_with_three_pools(built: tuple[Path, dict]) -> None:
+    out, manifest = built
+    assert manifest["schema_version"] == 1 and manifest["content_version"]
+    lessons = [les for t in manifest["topics"] for les in t["lessons"]]
+    assert lessons, "manifest has no lessons"
+    for les in lessons:
+        assert set(les["pools"]) == {"1", "2", "3"}
+        for path in les["pools"].values():
+            assert (out / path).is_file()
+    skill_ids = {s["id"] for s in manifest["skills"]}
+    assert all(set(les["skills"]) <= skill_ids for les in lessons)
+    assert all(s["creature"]["id"] and s["creature"]["name"] for s in manifest["skills"])
+    block_ids = {b["id"] for b in manifest["block_types"]}
+    assert all(t["block_type"] in block_ids for t in manifest["topics"])
+
+
+def test_validator_accepts_built_package(built: tuple[Path, dict]) -> None:
+    out, _ = built
+    errors: list[str] = []
+    vc.check_package(out, set(), errors)
+    assert errors == []
+
+
+def test_validator_rejects_package_with_missing_pool(tmp_path: Path) -> None:
+    pkg.build_package(tmp_path, size=SMALL, ledger={})
+    manifest = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
+    first = manifest["topics"][0]["lessons"][0]
+    (tmp_path / first["pools"]["2"]).unlink()
+    errors: list[str] = []
+    vc.check_package(tmp_path, set(), errors)
+    assert any("missing pool" in e for e in errors)
+
+
+def test_generator_spec_has_answer_consistent_with_type() -> None:
+    gen = GENERATORS["g2-math-b07"]
+    for seed in range(30):
+        for level in (1, 2, 3):
+            spec = gen.make(random.Random(seed), level)
+            q = {"id": "x", "type": spec["type"], "answer": spec["answer"], "prompt": {"text": spec["prompt"]}}
+            if "choices" in spec:
+                q["choices"] = spec["choices"]
+            errors: list[str] = []
+            vc.check_answer(q, errors)
+            assert errors == []

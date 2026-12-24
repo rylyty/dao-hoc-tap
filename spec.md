@@ -100,7 +100,9 @@ tools/
   build_questions_cd02.py question bank for Toán 2 topic 2
   build_papers_mid1.py    mid-term-1 paper generator (template of 11 slots, seeded)
   build_roadmap_mid1.py   Semester Prep road map for mid-term 1
-  validate_content.py     cross-file validator (exit 1 on any problem)
+  validate_content.py     cross-file validator (exit 1 on any problem), incl. the app content package
+  generators/             one question generator per lesson (3 levels each), registered in GENERATORS
+  build_content_package.py  app content package: manifest + pools + images
   preview_questions.py    HTML review page for a bank or a paper
 data/grade2/<subject>/
   topic.json              topics → lessons → skills
@@ -147,6 +149,17 @@ Images are SVG files referenced by `src` relative to `image_root`, with `alt`, `
 | Tiếng Anh 2 (Global Success) | 16 units in 4 blocks, 48 skills | none |
 
 Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All content is `draft`.
+
+### 2.4b App content package (Learning Island)
+
+`python tools/build_content_package.py` writes `app/public/content/grade2/math/` (generated, git-ignored):
+
+- `manifest.json`: `content_version` (hash of all pools), `starter_blocks`, `block_types[]`, `skills[]` each with
+  its `creature {id, name, color}`, `topics[]` (with the `block_type` mastering it unlocks) → `lessons[]` with
+  `pools {"1","2","3"}`, `generator_version`, `status`, and `missing_lessons` (in scope, no generator yet).
+- `pools/<bNN>-L<level>.json`: up to 50 questions with distinct prompts, ids `g2m-<bNN>-L<level>-<nnn>`,
+  `difficulty` = level, seeded by lesson + level + generator version (reproducible).
+- `img/`: question and solution SVGs. Scope: lessons Bài 1–18.
 
 ### 2.5 Guarantees
 

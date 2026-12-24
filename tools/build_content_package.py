@@ -1,0 +1,197 @@
+"""Build the app content package (app/public/content/grade2/math/) from the lesson generators.
+
+Writes manifest.json (topics → lessons → pools, skills with their creatures, block types),
+one pool file per lesson and level in pools/, and question images in img/.
+Questions are generated from fixed seeds, so the package is reproducible; bump a generator's
+version to change its questions. Pools are validated before anything is written.
+
+Usage: python tools/build_content_package.py [pool_size]
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+import shutil
+import sys
+from pathlib import Path
+
+from build_papers_mid1 import SCOPE_LAST_LESSON
+from content_common import DATA, ROOT, display_path, load_json, write_json
+from generators import GENERATORS, LessonGenerator
+from question_kit import question
+from validate_content import check_answer, check_package
+
+PACKAGE = ROOT / "app" / "public" / "content" / "grade2" / "math"
+REVIEW_LEDGER = DATA / "review.json"
+POOL_SIZE = 50
+MIN_POOL = 20          # a pool may come out smaller than asked when its question space is small
+MAX_REROLLS = 60
+SOURCE_REF = "Learning Island – original question, aligned to Toán 2 (Kết nối tri thức)"
+
+STARTER_BLOCKS = ["grass", "dirt", "wood"]
+BLOCK_TYPES = [
+    {"id": "grass", "name": "Cỏ", "color": "#7BC950"},
+    {"id": "dirt", "name": "Đất", "color": "#A8744F"},
+    {"id": "wood", "name": "Gỗ", "color": "#D9A066"},
+    {"id": "stone", "name": "Đá", "color": "#9AA5B1"},
+    {"id": "glass", "name": "Kính", "color": "#A8E0F0"},
+    {"id": "brick", "name": "Gạch", "color": "#C8553D"},
+    {"id": "gold", "name": "Vàng", "color": "#F2C230"},
+]
+TOPIC_BLOCKS = {"g2-math-cd01": "stone", "g2-math-cd02": "glass", "g2-math-cd03": "brick"}
+RARE_BLOCK = "gold"
+CREATURES = [  # original, generic animals; assigned to skills in textbook order
+    ("tho", "Thỏ Bông", "#F4A6C0"), ("cu", "Cú Tròn", "#B08968"), ("ech", "Ếch Xanh", "#7BC950"),
+    ("meo", "Mèo Mướp", "#F2A541"), ("rua", "Rùa Chậm", "#6FA86B"), ("vit", "Vịt Vàng", "#F2D541"),
+    ("nhim", "Nhím Nhỏ", "#8D6E63"), ("soc", "Sóc Nâu", "#C77D4A"), ("cavoi", "Cá Voi Xanh", "#5B9BD5"),
+    ("canhcut", "Cánh Cụt", "#4A5568"), ("cao", "Cáo Lửa", "#E8743B"), ("gau", "Gấu Mật", "#A0522D"),
+    ("voi", "Voi Con", "#9AA5B1"), ("huou", "Hươu Sao", "#D9A066"), ("khi", "Khỉ Lém", "#B5651D"),
+]
+
+
+def short(lesson: str) -> str:
+    return lesson.rsplit("-", 1)[-1]
+
+
+def pool_path(lesson: str, level: int) -> str:
+    return f"pools/{short(lesson)}-L{level}.json"
+
+
+def dedupe_key(q: dict) -> str:
+    return f"{q['type']}|{q['prompt']['text']}"
+
+
+def build_pool(gen: LessonGenerator, level: int, size: int, written: dict[str, str]) -> list[dict]:
+    """Up to `size` questions with distinct prompts, from a seed fixed by lesson, level and version."""
+    rng = random.Random(f"{gen.lesson}-L{level}-v{gen.version}")
+    pool: list[dict] = []
+    keys: set[str] = set()
+    for n in range(1, size + 1):
+        qid = f"g2m-{short(gen.lesson)}-L{level}-{n:03d}"
+        for _ in range(MAX_REROLLS):
+            spec = gen.make(rng, level)
+            scratch: dict[str, str] = {}
+            q = question(qid, spec["type"], gen.lesson, spec["skills"], level, spec["prompt"], spec["answer"],
+                         spec["steps"], scratch, choices=spec.get("choices"), prompt_fig=spec.get("prompt_fig"),
+                         solution_fig=spec.get("solution_fig"), source_ref=SOURCE_REF)
+            if dedupe_key(q) not in keys:
+                keys.add(dedupe_key(q))
+                written.update(scratch)
+                pool.append(q)
+                break
+        else:
+            return pool  # question space exhausted
+    return pool
+
+
+def scope_topics() -> list[dict]:
+    topic = load_json(DATA / "grade2" / "math" / "topic.json")
+    names = {s["id"]: s["name"] for s in topic["skills"]}
+    out = []
+    for t in topic["topics"]:
+        lessons = [les for les in t["lessons"] if les["number"] <= SCOPE_LAST_LESSON]
+        if lessons:
+            out.append({**t, "lessons": lessons, "skill_names": names})
+    return out
+
+
+def skills_with_creatures(topics: list[dict], used: set[str]) -> list[dict]:
+    order: list[str] = []
+    for t in topics:
+        for les in t["lessons"]:
+            order += [s for s in les["skills"] if s not in order]
+    if len(order) > len(CREATURES):
+        raise ValueError(f"{len(order)} skills but only {len(CREATURES)} creatures")
+    names = topics[0]["skill_names"] if topics else {}
+    out = []
+    for skill, (cid, cname, color) in zip(order, CREATURES):
+        if skill in used:
+            out.append({"id": skill, "name": names.get(skill, skill),
+                        "creature": {"id": f"creature-{cid}", "name": cname, "color": color}})
+    return out
+
+
+def build_package(out: Path, size: int = POOL_SIZE, ledger: dict | None = None,
+                  generators: dict[str, LessonGenerator] | None = None) -> tuple[dict, list[str]]:
+    """Generate, validate and (if valid) write the package to `out`. Returns (manifest, errors)."""
+    gens = GENERATORS if generators is None else generators
+    ledger = {} if ledger is None else ledger
+    errors: list[str] = []
+    written: dict[str, str] = {}
+    pools: dict[str, dict] = {}
+    topics_out, used_skills, missing = [], set(), []
+    min_pool = min(MIN_POOL, size)
+    topics = scope_topics()
+    for t in topics:
+        lessons_out = []
+        for les in t["lessons"]:
+            gen = gens.get(les["id"])
+            if gen is None:
+                missing.append(les["id"])
+                continue
+            status = ledger.get(f"{les['id']}@{gen.version}", {}).get("status", "draft")
+            paths = {}
+            for level in (1, 2, 3):
+                try:
+                    qs = build_pool(gen, level, size, written)
+                except (ValueError, KeyError, TypeError) as exc:
+                    errors.append(f"{les['id']} L{level}: generator failed ({exc})")
+                    continue
+                if len(qs) < min_pool:
+                    errors.append(f"{les['id']} L{level}: only {len(qs)} distinct questions (need {min_pool})")
+                path = pool_path(les["id"], level)
+                paths[str(level)] = path
+                pools[path] = {"schema_version": 1, "lesson": les["id"], "level": level,
+                               "generator_version": gen.version, "status": status, "image_root": "",
+                               "questions": qs}
+            used_skills.update(les["skills"])
+            lessons_out.append({"id": les["id"], "number": les["number"], "title": les["title"], "kind": les["kind"],
+                                "skills": les["skills"], "generator_version": gen.version, "status": status,
+                                "pools": paths})
+        if lessons_out:
+            topics_out.append({"id": t["id"], "number": t["number"], "title": t["title"],
+                               "block_type": TOPIC_BLOCKS.get(t["id"], RARE_BLOCK), "lessons": lessons_out})
+    skills = skills_with_creatures(topics, used_skills)
+    digest = hashlib.sha256(json.dumps(pools, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
+    manifest = {"schema_version": 1, "content_version": digest, "subject": "math", "grade": 2,
+                "title": "Toán 2", "starter_blocks": STARTER_BLOCKS, "rare_block": RARE_BLOCK,
+                "block_types": BLOCK_TYPES, "skills": skills, "topics": topics_out, "papers": [],
+                "missing_lessons": missing}
+    lesson_skills = {les["id"]: set(les["skills"]) for t in topics_out for les in t["lessons"]}
+    for pool in pools.values():
+        for q in pool["questions"]:
+            check_answer(q, errors)
+            errors += [f"{q['id']}: skill {s} not taught in {q['lesson']}" for s in q["skills"]
+                       if s not in lesson_skills[q["lesson"]]]
+    if errors:
+        return manifest, errors
+    if out.exists():
+        for sub in ("pools", "img"):
+            shutil.rmtree(out / sub, ignore_errors=True)
+    (out / "img").mkdir(parents=True, exist_ok=True)
+    for name, doc in written.items():
+        (out / "img" / name).write_text(doc, encoding="utf-8")
+    for path, pool in pools.items():
+        write_json(out / path, pool)
+    write_json(out / "manifest.json", manifest)
+    check_package(out, set(), errors)  # images and references, now that files exist
+    return manifest, errors
+
+
+def main() -> int:
+    size = int(sys.argv[1]) if len(sys.argv) > 1 else POOL_SIZE
+    ledger = load_json(REVIEW_LEDGER) if REVIEW_LEDGER.exists() else {}
+    manifest, errors = build_package(PACKAGE, size, ledger)
+    if errors:
+        sys.stderr.write("\n".join(errors) + "\nnothing written\n")
+        return 1
+    lessons = sum(len(t["lessons"]) for t in manifest["topics"])
+    note = f"; no generator yet for {len(manifest['missing_lessons'])} lessons" if manifest["missing_lessons"] else ""
+    sys.stdout.write(f"wrote {display_path(PACKAGE)} - {len(manifest['topics'])} topics, {lessons} lessons, "
+                     f"content {manifest['content_version']}{note}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

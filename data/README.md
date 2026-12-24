@@ -11,6 +11,7 @@ python tools/build_topics_en.py        # english topic.json         (Tiếng Anh
 python tools/build_questions_cd02.py   # math questions/cd02.json + img/*.svg
 python tools/build_papers_mid1.py 3     # math exams/mid1/de-01..03.json + template.json (any count)
 python tools/build_roadmap_mid1.py     # math roadmaps/mid1.json
+python tools/build_content_package.py  # app/public/content/grade2/math (git-ignored; pools per lesson × level)
 python tools/validate_content.py       # cross-file checks; exits 1 on any problem
 python tools/preview_questions.py data/grade2/math/questions/cd02.json   # review page
 python tools/preview_questions.py data/grade2/math/exams/mid1/de-01.json # review page for a paper
