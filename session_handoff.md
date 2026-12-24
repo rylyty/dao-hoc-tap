@@ -11,11 +11,24 @@ Last updated: 2026-12-24 · Branch: `feat/learning-island` · Base: `main` 2c1c8
 - Milestone A (content) done: generators for all 18 lessons of topics 1–3 (3 levels each, ~50 questions per pool),
   content package builder (`tools/build_content_package.py`), review ledger + sample pages (`tools/review_samples.py`).
 
-## Remaining
-- Milestones B (game rules, TypeScript) and C (screens) — see `feature_list.md`.
+- Milestone B (game rules) done in `app/` (Vite + React + TypeScript): mastery levels and step-back, rewards and
+  unlocking, question picker and warm-ups, daily-limit clock, progress saved on the iPad (IndexedDB) with safe
+  migration of old/corrupt saves.
+- Lesson player done: warm-ups, rounds of 5, number pad / sign buttons / choices, worked steps after a wrong answer,
+  picture hint on step-back, Vietnamese read-aloud. Tested in WebKit at iPad size (`npm run test:e2e`).
 
-## Blockers
-- None yet.
+## How to run
+- `cd app && npm run content` (builds questions from `tools/`), then `npm run dev` and open the printed address.
+- Tests: `python -m pytest tests -q` (content), `cd app && npm test && npm run test:e2e` (app).
+
+## Remaining
+- Island building (Task 11), home/collection/trophy hall/topic map (12), parent screen + daily limit + backup (13),
+  Big Challenge mid-term papers (14), offline install + hosting + playtest (15). See `feature_list.md`.
+
+## Blockers / needs you
+- Voice check on his iPad: open the app, tap 🔊 on a word problem, tell me if the Vietnamese voice is clear.
+  (Text is always on screen, so this only affects read-aloud.)
+- Generator review: open `data/review/index.html` (after `python tools/review_samples.py`) and mark lessons.
 
 ## Decisions
 - Progress stays on the iPad (IndexedDB) with backup/restore files; no backend in v1 (parent's choice).
