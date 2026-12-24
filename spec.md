@@ -187,7 +187,23 @@ Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All co
 
 ---
 
-## 3. What does not exist yet
+## 3. Learning Island app (`app/`)
+
+Design: `docs/superpowers/specs/2026-12-24-island-learning-app-design.md`. Plan: `docs/superpowers/plans/2026-12-24-learning-island.md`.
+
+### 3.1 Stack
+Vite 8 + React 19 + TypeScript (strict), three / @react-three/fiber / drei, zustand, idb, vite-plugin-pwa;
+tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build | test | test:e2e | typecheck`.
+
+### 3.2 Game rules (pure modules in `app/src/engine/`)
+- `tuning.ts`: every tunable number (spec defaults).
+- `mastery.ts`: `LessonProgress {level, recent, wrongStreak, stepBackLeft, mastered}`; `recordAnswer(p, correct)` →
+  `{progress, event: none|level-up|step-back|mastered}`; `currentPlayLevel(p)` → `{level, hint}`.
+  Pass = 4 of the last 5 correct (4 in a row passes at once); 2 wrong in a row → 3 questions one level lower with
+  the picture hint (they don't count toward passing; recent answers are cleared); level 3 pass → mastered (sticky,
+  announced once).
+
+## 4. What does not exist yet
 
 - A learner-facing app (screens, playing questions, feedback, sound, animation).
 - Any game layer: rewards, progression, mini-games, characters.

@@ -8,8 +8,11 @@ Last updated: 2026-12-24 · Branch: `feat/learning-island` · Base: `main` 2c1c8
 - Git repository created; existing pipeline committed on `main`; work happens on `feat/learning-island`.
   `assets/` (textbook PDFs) is git-ignored and stays local.
 
+- Milestone A (content) done: generators for all 18 lessons of topics 1–3 (3 levels each, ~50 questions per pool),
+  content package builder (`tools/build_content_package.py`), review ledger + sample pages (`tools/review_samples.py`).
+
 ## Remaining
-- All 15 plan tasks — see `feature_list.md`.
+- Milestones B (game rules, TypeScript) and C (screens) — see `feature_list.md`.
 
 ## Blockers
 - None yet.
