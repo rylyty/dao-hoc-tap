@@ -210,6 +210,11 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   halves rewards (min 1). Unlocked block types = starter blocks + one per mastered topic.
 - `unlock.ts`: first lesson/topic always open; next lesson opens at level 2 of the previous one in its topic; next
   topic opens when the previous topic is fully mastered; `nextLesson` = first open, unmastered lesson.
+- `picker.ts`: `pickQuestion(pool, seen, reported, rng)` never serves a reported question, avoids the last 10
+  served, else the least recently seen; null when nothing is left. `pickWarmups` = 2 level-2 questions from mastered
+  lessons (distinct when possible).
+- `dailyLimit.ts`: minutes per local date; `limitState(usage, limit|null, extraToday, now)` → ok | warn (≤ 5 min
+  left) | over.
 - `app/src/content/manifest.ts`: package types (JSON keys kept snake_case), `parseManifest`/`parsePool` shape checks,
   `loadManifest`/`loadPool` from `CONTENT_BASE`.
 
