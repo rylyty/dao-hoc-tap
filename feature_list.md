@@ -28,7 +28,7 @@ Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` · Design: `docs/su
 | # | Feature | Plan task | Status | Tests |
 |---|---|---|---|---|
 | C1 | Lesson player, answer inputs, feedback, read-aloud | 10 | done | `answer.test.ts` (6), `speech.test.ts` (4), `session.test.ts` (4), `e2e/lesson.spec.ts` (4, WebKit iPad 820×1180). Voice check on his iPad: pending (parent) |
-| C2 | Island view: place / remove / undo / rotate / zoom | 11 | todo | |
+| C2 | Island view: place / remove / undo / rotate / zoom | 11 | done | `voxel.test.ts` (7), `controls.test.ts` (2), `e2e/island.spec.ts` (3) |
 | C3 | Home, mascot, collection book, trophy hall, topic map | 12 | todo | |
 | C4 | Parent screen (PIN, limit, progress, bonus, backup) + goodbye screen | 13 | todo | |
 | C5 | Big Challenge (mid-term papers) | 14 | todo | |

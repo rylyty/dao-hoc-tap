@@ -1,0 +1,34 @@
+.island-screen { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.island-bar { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem 0; }
+.island-bar .home { padding: 0; font-size: var(--text-l); }
+.island-bar h1 { margin: 0; font-size: var(--text-l); font-weight: 800; }
+.island-count { flex: 1; margin: 0; font-size: var(--text-s); font-weight: 700; color: var(--ink-soft); }
+.island-canvas { flex: 1; min-height: 0; touch-action: none; }
+.island-canvas canvas { display: block; }
+
+.island-message {
+  position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%);
+  margin: 0; padding: 0.6rem 1.25rem; border-radius: 999px;
+  background: var(--cloud); box-shadow: 0 6px 0 rgba(30, 58, 95, 0.15);
+  font-size: var(--text-m); font-weight: 700; white-space: nowrap;
+}
+
+/* The hotbar: his blocks as a row of chunky slots, chosen one pressed in. */
+.hotbar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.9rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.55);
+}
+.hotbar-blocks { flex: 1; display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 8px; }
+.slot {
+  display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 0.5rem;
+  align-items: center; padding: 0.4rem 0.9rem; min-width: 112px; font-size: var(--text-s);
+}
+.slot[aria-pressed="true"] { --face: #fff6dc; --edge: var(--honey-dark); box-shadow: inset 0 0 0 4px var(--honey); }
+.swatch {
+  grid-row: span 2; width: 34px; height: 34px; border-radius: 6px;
+  background: var(--swatch); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.18);
+}
+.slot-name { font-weight: 700; text-align: left; }
+.slot-count { font-weight: 800; font-size: var(--text-m); text-align: left; line-height: 1; }
+.undo { flex: none; }

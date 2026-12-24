@@ -233,6 +233,14 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
 - Look: sky gradient, white cloud card, chunky "block" buttons that press down (Baloo 2, self-hosted via
   @fontsource, Vietnamese subset); round progress = 5 block slots (green = right, honey = tried).
 - Voice check on his iPad (list `vi` voices, read two word problems): **pending — needs the parent's iPad**.
+- `app/src/island/`: `voxel.ts` (pure): blocks `"x,y,z"` → type; `place` refuses with no blocks in hand, outside
+  land (or below ground), at height ≥ 12, or on a taken cell — inventory unchanged; `remove` gives the block back;
+  `undo` reverses the last of up to 10 actions (map + inventory; history is per visit, not saved). Land = 8×8
+  start patch, widened by a ring of 2 cells per extra land patch (one per mastered topic). `controls.ts`: tap
+  (< 500 ms, ≤ 12 px) = place beside the tapped face, hold 500 ms = remove, movement = drag; one finger never
+  rotates, two fingers spin/zoom. `IslandScene` (react-three-fiber): orthographic isometric camera with a fixed
+  tilt, meadow checker ground on a rock cone, one instanced mesh per block type; `IslandView`: hotbar with counts
+  of unlocked (and held) block types, "Hoàn tác", refusal messages; every change is saved at once.
 - `app/src/content/manifest.ts`: package types (JSON keys kept snake_case), `parseManifest`/`parsePool` shape checks,
   `loadManifest`/`loadPool` from `CONTENT_BASE`.
 

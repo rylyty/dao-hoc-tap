@@ -1,0 +1,24 @@
+import type { Pos } from "./voxel";
+
+export const LONG_PRESS_MS = 500;
+/** Finger movement (px) beyond which a touch is a drag (rotate), not a tap. */
+export const TAP_SLOP_PX = 12;
+
+export type Gesture = "tap" | "long-press" | "drag";
+
+export function classifyGesture(durationMs: number, movedPx: number): Gesture {
+  if (movedPx > TAP_SLOP_PX) return "drag";
+  return durationMs >= LONG_PRESS_MS ? "long-press" : "tap";
+}
+
+interface Vec { x: number; y: number; z: number }
+
+/** From a hit on a face: the empty cell beside that face (to place) and the cell that was hit (to remove). */
+export function cellFromHit(point: Vec, normal: Vec): { place: Pos; block: Pos } {
+  const cell = (sign: number): Pos => ({
+    x: Math.floor(point.x + sign * normal.x * 0.5),
+    y: Math.floor(point.y + sign * normal.y * 0.5),
+    z: Math.floor(point.z + sign * normal.z * 0.5),
+  });
+  return { place: cell(1), block: cell(-1) };
+}

@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { loadManifest } from "./content/manifest";
 import { pickWarmups, type WarmupRef } from "./engine/picker";
 import { nextLesson } from "./engine/unlock";
+import { IslandView } from "./island/IslandView";
 import { LessonPlayer } from "./lesson/LessonPlayer";
 import { loadRaw, requestPersistence, saveState } from "./store/db";
 import { createGame } from "./store/game";
 import { GameProvider, useGame, type GameStore } from "./store/GameContext";
 import { migrate } from "./store/schema";
 
-type Screen = { name: "home" } | { name: "lesson"; lessonId: string; warmups: WarmupRef[] };
+type Screen = { name: "home" } | { name: "island" } | { name: "lesson"; lessonId: string; warmups: WarmupRef[] };
 
 async function boot(): Promise<GameStore> {
   const manifest = await loadManifest();
@@ -21,12 +22,13 @@ async function boot(): Promise<GameStore> {
 }
 
 /** Temporary home until the island home screen (Task 12): one big button to the next lesson. */
-function Home({ onLearn }: { onLearn(): void }) {
+function Home({ onLearn, onBuild }: { onLearn(): void; onBuild(): void }) {
   const title = useGame((s) => s.manifest?.title ?? "");
   return (
     <main className="screen-message">
       <h1>{title}</h1>
-      <button type="button" className="block go" onClick={onLearn}>Học ▶</button>
+      <button type="button" className="block go" onClick={onLearn}>Học ▶</button>{" "}
+      <button type="button" className="block wood" onClick={onBuild}>Xây đảo</button>
     </main>
   );
 }
@@ -47,9 +49,10 @@ function Game() {
 
   if (screen.name === "lesson") {
     return <LessonPlayer key={screen.lessonId} lessonId={screen.lessonId} warmups={screen.warmups}
-                         onExit={() => setScreen({ name: "home" })} />;
+                         onExit={(reason) => setScreen(reason === "build" ? { name: "island" } : { name: "home" })} />;
   }
-  return <Home onLearn={learn} />;
+  if (screen.name === "island") return <IslandView onLearn={learn} onHome={() => setScreen({ name: "home" })} />;
+  return <Home onLearn={learn} onBuild={() => setScreen({ name: "island" })} />;
 }
 
 export default function App() {
