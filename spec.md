@@ -160,7 +160,10 @@ Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All co
 - `pools/<bNN>-L<level>.json`: up to 50 questions with distinct prompts, ids `g2m-<bNN>-L<level>-<nnn>`,
   `difficulty` = level, seeded by lesson + level + generator version (reproducible).
 - `img/`: question and solution SVGs. Scope: lessons Bài 1–18.
-- Generators written: topic 1 (Bài 1–6, `generators/cd01.py`; Bài 6 mixes Bài 1–5), Bài 7.
+- Generators written: topic 1 (Bài 1–6, `generators/cd01.py`; Bài 6 mixes Bài 1–5), topic 2 (Bài 7–14,
+  `generators/cd02.py`; Bài 10 and 14 mix the lessons before them). Additions/subtractions in Bài 7, 8, 11, 12
+  always cross 10; numbers stay ≤ 20.
+- Two questions count as the same when type, prompt and the set of choices match.
 
 ### 2.5 Guarantees
 

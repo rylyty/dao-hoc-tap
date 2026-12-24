@@ -59,7 +59,8 @@ def pool_path(lesson: str, level: int) -> str:
 
 
 def dedupe_key(q: dict) -> str:
-    return f"{q['type']}|{q['prompt']['text']}"
+    """Two questions are the same when type, prompt and the set of choices match (order ignored)."""
+    return f"{q['type']}|{q['prompt']['text']}|{'/'.join(sorted(q.get('choices', [])))}"
 
 
 def build_pool(gen: LessonGenerator, level: int, size: int, written: dict[str, str]) -> list[dict]:
