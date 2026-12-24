@@ -21,7 +21,7 @@ Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` · Design: `docs/su
 | B1 | App scaffold + mastery engine (levels, step-back, mastery) | 6 | done | `app/src/engine/mastery.test.ts` (11) |
 | B2 | Rewards (blocks, stars, badges, creatures, land, mascot stage) + unlocking | 7 | done | `rewards.test.ts` (9), `unlock.test.ts` (5), `manifest.test.ts` (3) |
 | B3 | Question picker + warm-ups + daily limit clock | 8 | done | `picker.test.ts` (6), `dailyLimit.test.ts` (6) |
-| B4 | Saved state on the iPad (IndexedDB) + migrations | 9 | todo | |
+| B4 | Saved state on the iPad (IndexedDB) + migrations | 9 | done | `schema.test.ts` (6), `db.test.ts` (2), `game.test.ts` (7) |
 
 ## C. Screens
 

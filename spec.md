@@ -215,6 +215,13 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   lessons (distinct when possible).
 - `dailyLimit.ts`: minutes per local date; `limitState(usage, limit|null, extraToday, now)` → ok | warn (≤ 5 min
   left) | over.
+- `app/src/store/`: `schema.ts` (`SaveState` v1: profile, progress, mistakes, review, seen, inventory, stars,
+  badges, creatures, landPatches, island voxels, settings {dailyLimitMin, pinHash, pinSalt, readAloud, sound},
+  usage, extraMinutes, reported; `migrate` never throws: unreadable record → fresh state + `recoveredFromError`,
+  missing fields → defaults, question ids of lessons no longer in the content dropped); `db.ts` (IndexedDB
+  `learning-island/state/save`, `requestPersistence` once); `game.ts` (zustand vanilla store: `answer` applies
+  mastery + rewards + mistakes + seen and saves before resolving; warm-ups never change progress, a wrong one marks
+  the lesson for review; `tick` counts a minute; `commit` saves any change).
 - `app/src/content/manifest.ts`: package types (JSON keys kept snake_case), `parseManifest`/`parsePool` shape checks,
   `loadManifest`/`loadPool` from `CONTENT_BASE`.
 
