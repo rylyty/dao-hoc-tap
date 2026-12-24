@@ -20,8 +20,6 @@ export const BLOCKS_LEVEL_PASS = 10;
 export const STARS_LEVEL_PASS = 1;
 /** Bonus for mastering a whole topic. */
 export const BLOCKS_TOPIC_MASTERED = 20;
-/** Share of the newest unlocked block type in answer rewards (the rest goes to older types). */
-export const NEWEST_BLOCK_SHARE = 0.7;
 
 /** Daily limit: warning this many minutes before the end. */
 export const LIMIT_WARNING_MIN = 5;

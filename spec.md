@@ -202,6 +202,16 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   Pass = 4 of the last 5 correct (4 in a row passes at once); 2 wrong in a row → 3 questions one level lower with
   the picture hint (they don't count toward passing; recent answers are cleared); level 3 pass → mastered (sticky,
   announced once).
+- `rewards.ts`: `rewardFor({correct, hint, replay, event, lessonId, manifest, progress})` → `{blocks, stars, badges,
+  creatures, landPatches, unlockedBlocks, mascotStage?}`. Correct = 2 blocks of the newest unlocked type (1 with
+  hint, 0 when wrong); level pass +10 blocks spread over unlocked types + 1 star; lesson mastered → `badge-<lesson>`;
+  a skill's creature when every lesson teaching that skill is mastered; topic mastered → `badge-<topic>`, land
+  patch, the topic's block type + 20 blocks of it, mascot stage = topics mastered; replay of a mastered lesson
+  halves rewards (min 1). Unlocked block types = starter blocks + one per mastered topic.
+- `unlock.ts`: first lesson/topic always open; next lesson opens at level 2 of the previous one in its topic; next
+  topic opens when the previous topic is fully mastered; `nextLesson` = first open, unmastered lesson.
+- `app/src/content/manifest.ts`: package types (JSON keys kept snake_case), `parseManifest`/`parsePool` shape checks,
+  `loadManifest`/`loadPool` from `CONTENT_BASE`.
 
 ## 4. What does not exist yet
 
