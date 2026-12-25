@@ -12,7 +12,8 @@ from generators import GENERATORS  # noqa: E402  (path set by generator_checks)
 
 TOPIC8 = [f"g2-math-b{n}" for n in range(37, 46)]
 TOPIC9 = ["g2-math-b46", "g2-math-b47"]
-SEM2 = TOPIC8 + TOPIC9
+TOPIC10 = [f"g2-math-b{n}" for n in range(48, 55)]
+SEM2 = TOPIC8 + TOPIC9 + TOPIC10
 TYPEABLE = re.compile(r"^(\d{1,3}|[<>=])$")
 
 
@@ -95,3 +96,44 @@ def test_topic9_answers_match_the_picture(lesson: str, level: int) -> None:
 
 
 SOLID_NAMES = {"cylinder": "khối trụ", "sphere": "khối cầu", "cube": "khối lập phương", "box": "khối hộp chữ nhật"}
+
+
+# ── Topic 10: every answer recomputed from what the question asks ───────────
+def expected_answer(check: tuple) -> object:
+    from number_words import number_words
+    kind, *args = check
+    if kind == "value":
+        return [str(args[0])]
+    if kind == "expanded":
+        n = args[0]
+        return [str(p) for p in (n // 100 * 100, n // 10 % 10 * 10, n % 10) if p]
+    if kind == "sign":
+        a, b = args
+        return [">" if a > b else "<" if a < b else "="]
+    if kind == "order":
+        nums, ascending = args
+        return [str(v) for v in sorted(nums, reverse=not ascending)]
+    if kind == "words":
+        return number_words(args[0])
+    if kind == "pick":
+        nums, rule = args
+        return str({"max": max, "min": min}[rule](nums)) if rule in ("max", "min") else \
+            str(next(v for v in nums if v % (100 if rule == "round-hundred" else 10) == 0))
+    raise AssertionError(f"unknown check {check}")
+
+
+@pytest.mark.parametrize("lesson", TOPIC10)
+@pytest.mark.parametrize("level", LEVELS)
+def test_topic10_answers_are_right(lesson: str, level: int) -> None:
+    from number_words import has_two_readings
+    for spec in specs(lesson, level, 60):
+        want = expected_answer(spec["check"])
+        got = spec["answer"] if spec["type"] == "gapfill" else spec["choices"][spec["answer"]]
+        if spec["type"] != "gapfill" and isinstance(want, list):
+            want = want[0]
+        assert got == want, (spec["prompt"], got, want)
+        if spec["check"][0] == "words":
+            assert not has_two_readings(spec["check"][1])
+        if spec["check"][0] == "pick" and spec["check"][2] not in ("max", "min"):
+            step = 100 if spec["check"][2] == "round-hundred" else 10
+            assert sum(int(c) % step == 0 for c in spec["choices"]) == 1, spec["choices"]
