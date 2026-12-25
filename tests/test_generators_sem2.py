@@ -11,7 +11,8 @@ from generator_checks import LEVELS, SEEDS, check_pool, check_spec
 from generators import GENERATORS  # noqa: E402  (path set by generator_checks)
 
 TOPIC8 = [f"g2-math-b{n}" for n in range(37, 46)]
-SEM2 = TOPIC8
+TOPIC9 = ["g2-math-b46", "g2-math-b47"]
+SEM2 = TOPIC8 + TOPIC9
 TYPEABLE = re.compile(r"^(\d{1,3}|[<>=])$")
 
 
@@ -70,3 +71,27 @@ def test_topic8_writes_products_the_textbook_way() -> None:
                         assert m.group(3) == m.group(1) and int(m.group(4)) == m.group(0).count("+") + 1, m.group(0)
                     else:
                         assert m.group(7) == m.group(5) and int(m.group(6)) == m.group(0).count("+") + 1, m.group(0)
+
+
+# ── Topic 9: the answer matches the solids drawn ────────────────────────────
+@pytest.mark.parametrize("lesson", TOPIC9)
+@pytest.mark.parametrize("level", LEVELS)
+def test_topic9_answers_match_the_picture(lesson: str, level: int) -> None:
+    import svg_solids as SO
+    for spec in specs(lesson, level, 60):
+        kinds, ask = spec["solids"], spec["ask"]
+        assert all(k in SO.SOLID_KINDS for k in kinds) and ask in SO.SOLID_KINDS
+        if spec["type"] == "gapfill":
+            assert spec["answer"] == [str(kinds.count(ask))], spec
+            continue
+        right = spec["choices"][spec["answer"]]
+        if right.startswith("Hình "):
+            assert kinds[int(right.split()[1]) - 1] == ask
+            assert sum(kinds[int(c.split()[1]) - 1] == ask for c in spec["choices"]) == 1, spec
+        elif right in SO.OBJECTS:
+            assert SO.OBJECTS[right] == ask and sum(SO.OBJECTS[c] == ask for c in spec["choices"]) == 1, spec
+        else:
+            assert right == SOLID_NAMES[ask], spec
+
+
+SOLID_NAMES = {"cylinder": "khối trụ", "sphere": "khối cầu", "cube": "khối lập phương", "box": "khối hộp chữ nhật"}
