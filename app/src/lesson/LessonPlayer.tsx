@@ -52,6 +52,7 @@ export function LessonPlayer({ lessonId, warmups, onExit, fetchPool = loadPool, 
   const [phase, setPhase] = useState<Phase>({ name: "loading" });
   const [response, setResponse] = useState<Response>(null);
   const [active, setActive] = useState(0);
+  const checking = useRef(false);
 
   const loadNext = useCallback(async (s: SessionState) => {
     const save = store.getState().save!;
@@ -86,12 +87,14 @@ export function LessonPlayer({ lessonId, warmups, onExit, fetchPool = loadPool, 
   if (!lesson) return <p className="screen-message">Không tìm thấy bài học này.</p>;
 
   const check = async () => {
-    if (!current || !isComplete(current.question, response)) return;
+    // a second tap while the answer is being saved must not record it again
+    if (!current || checking.current || !isComplete(current.question, response)) return;
+    checking.current = true;
     const correct = checkAnswer(current.question, response);
     const { target, question } = current;
     const outcome = await store.getState().answer({
       lessonId: target.lesson, questionId: question.id, correct, hint: target.hint, warmup: target.warmup,
-    });
+    }).finally(() => { checking.current = false; });
     if (!target.warmup) setResults((r) => [...r, correct]);
     setSession((s) => afterAnswer(s, target.warmup));
     setPhase({ name: "feedback", correct, outcome });

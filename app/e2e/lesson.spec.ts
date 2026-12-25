@@ -78,3 +78,13 @@ test("blanks are inputs that take digits only, and the speaker reads the questio
   expect(spoken.length).toBe(before + 1);
   expect(spoken.at(-1)).toContain("chỗ trống");
 });
+
+test("a double tap on Kiểm tra records the answer once", async ({ page }) => {
+  await openFresh(page);
+  await page.getByRole("button", { name: /Học/ }).click();
+  await answer(page, true, "double-tap");
+  await expect(page.getByRole("region", { name: "Cùng xem lại" }).or(page.getByText("Đúng rồi!"))).toBeVisible();
+  await expect(page.locator(".round-slots li.won, .round-slots li.tried")).toHaveCount(1);
+  await expect(page.getByText(/\+2 khối/)).toBeVisible();
+});
+

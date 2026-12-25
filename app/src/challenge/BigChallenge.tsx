@@ -102,6 +102,7 @@ export function BigChallenge({ onExit }: { onExit(): void }) {
   const [phase, setPhase] = useState<Phase>({ name: "loading" });
   const seconds = useElapsed(phase.name === "paper");
   const loaded = useRef(false);
+  const submitting = useRef(false);
 
   useEffect(() => {
     if (loaded.current || !ref) return;
@@ -115,7 +116,8 @@ export function BigChallenge({ onExit }: { onExit(): void }) {
   const questions = paper ? paperQuestions(paper) : [];
 
   const submit = async () => {
-    if (!paper) return;
+    if (!paper || submitting.current) return;
+    submitting.current = true;
     const score = scorePaper(paper, responses);
     const outcome = recordChallenge(store.getState().save!, manifest, paper.id, score);
     await store.getState().commit(outcome.save);

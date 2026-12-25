@@ -76,7 +76,7 @@ export async function currentQuestion(page: Page) {
 const otherSign = (s: string) => (s === "<" ? ">" : "<");
 
 /** Answer the question on screen, right or wrong, and press Kiểm tra. Returns its id. */
-export async function answer(page: Page, correct: boolean): Promise<string> {
+export async function answer(page: Page, correct: boolean, press: "tap" | "double-tap" = "tap"): Promise<string> {
   const { id } = await currentQuestion(page);
   const q = await questionFor(page, id);
   if (q.type === "gapfill") {
@@ -95,7 +95,9 @@ export async function answer(page: Page, correct: boolean): Promise<string> {
     const pick = correct ? (q.answer as number) : ((q.answer as number) + 1) % n;
     await page.getByRole("group", { name: "Chọn đáp án" }).getByRole("button").nth(pick).click();
   }
-  await page.getByRole("button", { name: "Kiểm tra" }).click();
+  const check = page.getByRole("button", { name: "Kiểm tra" });
+  if (press === "double-tap") await check.dblclick();
+  else await check.click();
   return id;
 }
 
