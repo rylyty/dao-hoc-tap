@@ -1,9 +1,11 @@
 import { openDB } from "idb";
-import type { SaveState } from "./schema";
+import type { Manifest } from "../content/manifest";
+import { migrate, type SaveState } from "./schema";
 
 const DB_NAME = "learning-island";
 const STORE = "state";
 const KEY = "save";
+const UNREADABLE_PREFIX = "unreadable-";
 
 function db(name: string) {
   return openDB(name, 1, {
@@ -14,8 +16,26 @@ function db(name: string) {
 }
 
 /** The stored record as-is (may be anything); undefined when nothing was saved yet. */
-export async function loadRaw(name = DB_NAME): Promise<unknown> {
-  return (await db(name)).get(STORE, KEY);
+export async function loadRaw(name = DB_NAME, key = KEY): Promise<unknown> {
+  return (await db(name)).get(STORE, key);
+}
+
+/**
+ * The saved state for this content. A record that cannot be read is first kept under its own
+ * "unreadable-<time>" key, so the fresh state that replaces it never destroys it.
+ */
+export async function loadSave(m: Manifest, now: Date, name = DB_NAME): Promise<SaveState> {
+  const raw = await loadRaw(name);
+  const state = migrate(raw, m, now);
+  if (state.recoveredFromError && raw !== undefined) {
+    await (await db(name)).put(STORE, raw, `${UNREADABLE_PREFIX}${now.toISOString()}`);
+  }
+  return state;
+}
+
+export async function unreadableKeys(name = DB_NAME): Promise<string[]> {
+  const keys = await (await db(name)).getAllKeys(STORE);
+  return keys.map(String).filter((k) => k.startsWith(UNREADABLE_PREFIX));
 }
 
 export async function saveState(state: SaveState, name = DB_NAME): Promise<void> {

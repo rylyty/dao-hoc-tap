@@ -14,10 +14,9 @@ import { TrophyHall } from "./home/TrophyHall";
 import { LessonPlayer } from "./lesson/LessonPlayer";
 import { ParentGate } from "./parent/ParentGate";
 import { ParentScreen } from "./parent/ParentScreen";
-import { loadRaw, requestPersistence, saveState } from "./store/db";
+import { loadSave, requestPersistence, saveState } from "./store/db";
 import { createGame } from "./store/game";
 import { GameProvider, useGame, useGameStore, type GameStore } from "./store/GameContext";
-import { migrate } from "./store/schema";
 
 type Screen = { name: "home" } | { name: Page } | { name: "parent-gate"; changePin?: boolean } | { name: "parent" } | { name: "challenge" }
   | { name: "lesson"; lessonId: string; warmups: WarmupRef[] };
@@ -26,7 +25,7 @@ const MINUTE_MS = 60_000;
 
 async function boot(): Promise<GameStore> {
   const manifest = await loadManifest();
-  const save = migrate(await loadRaw(), manifest, new Date());
+  const save = await loadSave(manifest, new Date());
   const game = createGame({ save: saveState, now: () => new Date() });
   game.getState().start(manifest, save);
   await game.getState().commit(save);
