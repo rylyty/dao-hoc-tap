@@ -15,7 +15,8 @@ TOPIC9 = ["g2-math-b46", "g2-math-b47"]
 TOPIC10 = [f"g2-math-b{n}" for n in range(48, 55)]
 TOPIC11 = [f"g2-math-b{n}" for n in range(55, 59)]
 TOPIC12 = [f"g2-math-b{n}" for n in range(59, 64)]
-SEM2 = TOPIC8 + TOPIC9 + TOPIC10 + TOPIC11 + TOPIC12
+TOPIC13_ = [f"g2-math-b{n}" for n in range(64, 68)]
+SEM2 = TOPIC8 + TOPIC9 + TOPIC10 + TOPIC11 + TOPIC12 + TOPIC13_
 TYPEABLE = re.compile(r"^(\d{1,3}|[<>=])$")
 
 
@@ -243,3 +244,51 @@ def test_topic12_column_steps_read_like_the_textbook(fact: tuple, lines: list[st
     steps = column_steps(*fact)
     for line in lines:
         assert line in steps, (line, steps)
+
+
+# ── Topic 13: counts read from the picture, chance from the bag ────────────
+CHANCE_WORDS = {"certain": "chắc chắn", "possible": "có thể", "impossible": "không thể"}
+
+
+def chance_of(event: tuple[str, ...], balls: dict[str, int]) -> str:
+    """Drawing one ball: is "its colour is in `event`" certain, possible or impossible?"""
+    hits = sum(n for c, n in balls.items() if c in event)
+    return "certain" if hits == sum(balls.values()) else "impossible" if hits == 0 else "possible"
+
+
+def topic13_expected(check: tuple) -> str:
+    kind, *a = check
+    if kind in ("count", "diff", "total", "most", "least"):
+        rows = dict(a[-1])
+        if kind == "count":
+            return str(rows[a[0]])
+        if kind == "diff":
+            assert rows[a[0]] > rows[a[1]]
+            return str(rows[a[0]] - rows[a[1]])
+        if kind == "total":
+            return str(sum(rows.values()))
+        best = (max if kind == "most" else min)(rows.values())
+        assert list(rows.values()).count(best) == 1, rows
+        return next(label for label, n in rows.items() if n == best)
+    if kind == "chance":
+        event, balls = a
+        return CHANCE_WORDS[chance_of(event, balls)]
+    raise AssertionError(check)
+
+
+TOPIC13 = [f"g2-math-b{n}" for n in range(64, 68)]
+
+
+@pytest.mark.parametrize("lesson", TOPIC13)
+@pytest.mark.parametrize("level", LEVELS)
+def test_topic13_answers_are_right(lesson: str, level: int) -> None:
+    for spec in specs(lesson, level, 60):
+        if spec["check"][0] == "which":
+            _, wanted, balls, events = spec["check"]
+            kinds = [chance_of(e, balls) for e in events]
+            assert kinds.count(wanted) == 1 and kinds[spec["answer"]] == wanted, (spec["choices"], kinds)
+            continue
+        want = topic13_expected(spec["check"])
+        got = spec["answer"] if spec["type"] == "gapfill" else [spec["choices"][spec["answer"]]]
+        assert got == [want], (spec["prompt"], got, want)
+        assert spec.get("prompt_fig") or spec["check"][0] == "chance", spec["prompt"]  # data questions show the data
