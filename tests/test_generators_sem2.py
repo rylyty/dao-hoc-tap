@@ -14,7 +14,8 @@ TOPIC8 = [f"g2-math-b{n}" for n in range(37, 46)]
 TOPIC9 = ["g2-math-b46", "g2-math-b47"]
 TOPIC10 = [f"g2-math-b{n}" for n in range(48, 55)]
 TOPIC11 = [f"g2-math-b{n}" for n in range(55, 59)]
-SEM2 = TOPIC8 + TOPIC9 + TOPIC10 + TOPIC11
+TOPIC12 = [f"g2-math-b{n}" for n in range(59, 64)]
+SEM2 = TOPIC8 + TOPIC9 + TOPIC10 + TOPIC11 + TOPIC12
 TYPEABLE = re.compile(r"^(\d{1,3}|[<>=])$")
 
 
@@ -193,3 +194,52 @@ def test_topic11_unit_questions_offer_every_unit_once() -> None:
             for spec in specs(lesson, level, 80):
                 if spec["check"][0] == "unit":
                     assert sorted(spec["choices"]) == sorted(CM), spec["choices"]
+
+
+# ── Topic 12: column sums to 1000, with the carries each lesson promises ───
+def carries(a: int, op: str, b: int) -> int:
+    """How many columns carry (or borrow) when a op b is worked in columns."""
+    count, carry = 0, 0
+    for place in range(3):
+        da, db = a // 10 ** place % 10, b // 10 ** place % 10
+        carry = int(da + db + carry >= 10) if op == "+" else int(da < db + carry)
+        count += carry
+    return count
+
+
+TOPIC12_RULES = {"g2-math-b59": ("+", 0), "g2-math-b60": ("+", 1), "g2-math-b61": ("-", 0), "g2-math-b62": ("-", 1)}
+
+
+@pytest.mark.parametrize("lesson", TOPIC12)
+@pytest.mark.parametrize("level", LEVELS)
+def test_topic12_answers_and_carries_are_right(lesson: str, level: int) -> None:
+    for spec in specs(lesson, level, 60):
+        kind, a, op, b, *rest = spec["check"]
+        r = a + b if op == "+" else a - b
+        assert 0 < r <= 999 and 0 < a <= 999 and 0 < b <= 999, spec["check"]
+        assert max(a, b, r) >= 100, spec["check"]  # every fact uses three-digit numbers
+        want = {"result": str(r), "a": str(a), "b": str(b)}.get(kind) or (">" if r > rest[0] else "<" if r < rest[0] else "=")
+        got = spec["answer"] if spec["type"] == "gapfill" else [spec["choices"][spec["answer"]]]
+        assert got == [want], (spec["prompt"], got, want)
+        n = carries(a, op, b)
+        if lesson in TOPIC12_RULES:
+            assert (op, n) == TOPIC12_RULES[lesson], (lesson, spec["check"], n)
+        else:
+            assert n <= 1, spec["check"]
+        assert spec["skills"] == ["add-sub-within-1000-with-carry" if n else "add-sub-within-1000-no-carry"]
+
+
+@pytest.mark.parametrize("fact, lines", [
+    ((356, "+", 427), ["Hàng đơn vị: 6 + 7 = 13, viết 3, nhớ 1.", "Hàng chục: 5 + 2 = 7, thêm 1 bằng 8, viết 8.",
+                       "Hàng trăm: 3 + 4 = 7, viết 7."]),
+    ((523, "-", 487), ["Hàng đơn vị: 3 không trừ được 7, lấy 13 trừ 7 bằng 6, viết 6, nhớ 1.",
+                       "Hàng chục: 8 thêm 1 bằng 9, 2 không trừ được 9, lấy 12 trừ 9 bằng 3, viết 3, nhớ 1.",
+                       "Hàng trăm: 4 thêm 1 bằng 5, 5 trừ 5 bằng 0, không viết."]),
+    ((745, "-", 32), ["Hàng đơn vị: 5 trừ 2 bằng 3, viết 3.", "Hàng chục: 4 trừ 3 bằng 1, viết 1.", "Hàng trăm: hạ 7."]),
+    ((608, "-", 205), ["Hàng chục: 0 trừ 0 bằng 0, viết 0."]),
+])
+def test_topic12_column_steps_read_like_the_textbook(fact: tuple, lines: list[str]) -> None:
+    from generators.cd12 import column_steps
+    steps = column_steps(*fact)
+    for line in lines:
+        assert line in steps, (line, steps)
