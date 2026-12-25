@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { landCells, place, remove, undo, voxelKey, type IslandState } from "./voxel";
+import { ISLAND_MIN_ZOOM, landCells, landHalf, place, remove, undo, voxelKey, type IslandState } from "./voxel";
 import { MAX_HEIGHT, UNDO_DEPTH } from "../engine/tuning";
 
 const land = landCells(["start"]);
@@ -70,5 +70,21 @@ describe("island voxels", () => {
     const copy = structuredClone(s);
     place(s, at(0, 0, 0), "grass", land);
     expect(s).toEqual(copy);
+  });
+});
+
+describe("land for all of semester 1", () => {
+  const patches = (topics: number) => ["start", ...Array.from({ length: topics }, (_, i) => `cd0${i + 1}`)];
+
+  it("keeps the land of topics 1–3 as it shipped, then grows one cell a side per topic", () => {
+    expect([0, 1, 2, 3].map((n) => landHalf(patches(n)))).toEqual([4, 6, 8, 10]);
+    expect([4, 5, 6, 7].map((n) => landHalf(patches(n)))).toEqual([11, 12, 13, 14]);
+    expect(landCells(patches(7)).size).toBe(28 * 28);
+  });
+
+  it("fits a fully grown island across an iPad in portrait at the widest zoom", () => {
+    const IPAD_PORTRAIT_WIDTH = 820;
+    const diagonal = 2 * landHalf(patches(7)) * Math.SQRT2;
+    expect(diagonal * ISLAND_MIN_ZOOM).toBeLessThanOrEqual(IPAD_PORTRAIT_WIDTH);
   });
 });

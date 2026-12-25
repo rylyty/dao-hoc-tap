@@ -3,7 +3,7 @@ import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Color, Group, InstancedMesh, Object3D, TOUCH } from "three";
 import { classifyGesture, cellFromHit, LONG_PRESS_MS, pressAction } from "./controls";
-import { parseKey, type Pos } from "./voxel";
+import { ISLAND_MIN_ZOOM, parseKey, type Pos } from "./voxel";
 
 /** Isometric look: the camera's angle from straight up is fixed; he can only spin around and zoom. */
 const POLAR = 0.96;
@@ -158,7 +158,7 @@ export function IslandScene({ blocks, creatures, land, colors, onPlace, onRemove
           return <Creature key={c.id} color={c.color} home={{ x, y, z }} seed={hash(c.id) % 10} />;
         })}
         <OrbitControls makeDefault enablePan={false} minPolarAngle={POLAR} maxPolarAngle={POLAR}
-                       minZoom={18} maxZoom={110} touches={{ ONE: NO_GESTURE, TWO: TOUCH.DOLLY_ROTATE }} />
+                       minZoom={ISLAND_MIN_ZOOM} maxZoom={110} touches={{ ONE: NO_GESTURE, TWO: TOUCH.DOLLY_ROTATE }} />
       </Canvas>
     </div>
   );
