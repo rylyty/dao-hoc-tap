@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "exam-template",
+  "id": "g2-math-end2",
+  "title": "Đề kiểm tra cuối năm – Toán 2",
+  "duration_min": 40,
+  "total_points": 10.0,
+  "shape_from": "the mid-term papers (exams/mid1/template.json): 6 multiple-choice + written",
+  "scope": "Bài 1–75 (the whole year, weighted to semester 2)",
+  "levels": {
+    "1": "nhận biết",
+    "2": "thông hiểu",
+    "3": "vận dụng"
+  },
+  "slots": [
+    {
+      "n": 1,
+      "section": "mcq",
+      "format": "choose",
+      "level": 2,
+      "points": 0.5,
+      "about": "số có ba chữ số"
+    },
+    {
+      "n": 2,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "cộng, trừ có nhớ trong phạm vi 1 000"
+    },
+    {
+      "n": 3,
+      "section": "mcq",
+      "format": "choose",
+      "level": 2,
+      "points": 0.5,
+      "about": "bảng nhân, bảng chia"
+    },
+    {
+      "n": 4,
+      "section": "mcq",
+      "format": "choose",
+      "level": 2,
+      "points": 0.5,
+      "about": "đơn vị đo độ dài"
+    },
+    {
+      "n": 5,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "chắc chắn, có thể, không thể"
+    },
+    {
+      "n": 6,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "xem đồng hồ, xem lịch"
+    },
+    {
+      "n": 7,
+      "section": "written",
+      "format": "column",
+      "level": 2,
+      "points": 2.0,
+      "about": "đặt tính rồi tính trong phạm vi 1 000"
+    },
+    {
+      "n": 8,
+      "section": "written",
+      "format": "fill",
+      "level": 2,
+      "points": 1.0,
+      "about": "đổi đơn vị đo độ dài, tiền Việt Nam"
+    },
+    {
+      "n": 9,
+      "section": "written",
+      "format": "fill",
+      "level": 1,
+      "points": 1.0,
+      "about": "kiểm đếm, biểu đồ tranh"
+    },
+    {
+      "n": 10,
+      "section": "written",
+      "format": "fill",
+      "level": 2,
+      "points": 1.0,
+      "about": "cộng, trừ có nhớ trong phạm vi 100"
+    },
+    {
+      "n": 11,
+      "section": "written",
+      "format": "word",
+      "level": 3,
+      "points": 1.5,
+      "about": "bài toán có lời văn"
+    },
+    {
+      "n": 12,
+      "section": "written",
+      "format": "fill",
+      "level": 3,
+      "points": 0.5,
+      "about": "vận dụng: độ dài đường gấp khúc"
+    }
+  ]
+}

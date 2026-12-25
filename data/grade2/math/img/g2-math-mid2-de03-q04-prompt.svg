@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" width="640" height="180" role="img" aria-labelledby="g2-math-mid2-de03-q04-prompt-title g2-math-mid2-de03-q04-prompt-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-mid2-de03-q04-prompt-title">Các hình khối</title>
+  <desc id="g2-math-mid2-de03-q04-prompt-desc">4 hình khối được đánh số từ 1 đến 4.</desc>
+  <rect width="640" height="180" rx="16" fill="#FFF8EC"/>
+  <g class="solid"><path d="M55.0 56 l18 -18 h64 l-18 18 z" fill="#fff" fill-opacity=".55" stroke="#15803D" stroke-width="2.5"/><path d="M119.0 56 l18 -18 v64 l-18 18 z" fill="#22A06B" fill-opacity=".8" stroke="#15803D" stroke-width="2.5"/><rect x="55.0" y="56" width="64" height="64" fill="#22A06B" stroke="#15803D" stroke-width="2.5"/></g>
+  <text x="95.0" y="160" font-size="18" font-weight="700" fill="#5B6478" text-anchor="middle">Hình 1</text>
+  <g class="solid"><path d="M195.0 68 l18 -18 h84 l-18 18 z" fill="#fff" fill-opacity=".55" stroke="#1D4ED8" stroke-width="2.5"/><path d="M279.0 68 l18 -18 v52 l-18 18 z" fill="#3B82F6" fill-opacity=".8" stroke="#1D4ED8" stroke-width="2.5"/><rect x="195.0" y="68" width="84" height="52" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5"/></g>
+  <text x="245.0" y="160" font-size="18" font-weight="700" fill="#5B6478" text-anchor="middle">Hình 2</text>
+  <g class="solid"><circle cx="395.0" cy="85" r="45" fill="#22A06B" stroke="#15803D" stroke-width="2.5"/><ellipse cx="395.0" cy="85" rx="45" ry="13" fill="none" stroke="#15803D" stroke-dasharray="5 4" stroke-width="1.5"/><circle cx="380.0" cy="68" r="8" fill="#fff" fill-opacity=".6"/></g>
+  <text x="395.0" y="160" font-size="18" font-weight="700" fill="#5B6478" text-anchor="middle">Hình 3</text>
+  <g class="solid"><path d="M505.0 56 l18 -18 h64 l-18 18 z" fill="#fff" fill-opacity=".55" stroke="#1D4ED8" stroke-width="2.5"/><path d="M569.0 56 l18 -18 v64 l-18 18 z" fill="#3B82F6" fill-opacity=".8" stroke="#1D4ED8" stroke-width="2.5"/><rect x="505.0" y="56" width="64" height="64" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2.5"/></g>
+  <text x="545.0" y="160" font-size="18" font-weight="700" fill="#5B6478" text-anchor="middle">Hình 4</text>
+</svg>

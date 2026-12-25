@@ -61,6 +61,7 @@ def test_topic8_facts_are_right_and_in_the_table(lesson: str, level: int) -> Non
         for a, op, b, r in spec["facts"]:
             assert (a * b == r) if op == "×" else (b * r == a and a % b == 0), spec["facts"]
             assert 0 < r <= 50 and 0 < a <= 50 and 0 < b <= 10
+            assert op == "×" or b >= 2, f"dividing by {b} is not taught in Toán 2: {spec['prompt']}"
             if lesson in TABLE:
                 # tables of 2 and 5: the table number is the first factor, or the divisor
                 assert (a if op == "×" else b) == TABLE[lesson], (lesson, spec["facts"])

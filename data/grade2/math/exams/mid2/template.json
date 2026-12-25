@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "exam-template",
+  "id": "g2-math-mid2",
+  "title": "Đề kiểm tra giữa học kì 2 – Toán 2",
+  "duration_min": 40,
+  "total_points": 10.0,
+  "shape_from": "the mid-term papers (exams/mid1/template.json): 6 multiple-choice + written",
+  "scope": "Bài 37–54 (the first half of semester 2)",
+  "levels": {
+    "1": "nhận biết",
+    "2": "thông hiểu",
+    "3": "vận dụng"
+  },
+  "slots": [
+    {
+      "n": 1,
+      "section": "mcq",
+      "format": "choose",
+      "level": 2,
+      "points": 0.5,
+      "about": "bảng nhân 2, bảng nhân 5"
+    },
+    {
+      "n": 2,
+      "section": "mcq",
+      "format": "choose",
+      "level": 2,
+      "points": 0.5,
+      "about": "bảng chia 2, bảng chia 5"
+    },
+    {
+      "n": 3,
+      "section": "mcq",
+      "format": "choose",
+      "level": 2,
+      "points": 0.5,
+      "about": "thừa số, tích; số bị chia, số chia, thương"
+    },
+    {
+      "n": 4,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "khối trụ, khối cầu"
+    },
+    {
+      "n": 5,
+      "section": "mcq",
+      "format": "choose",
+      "level": 2,
+      "points": 0.5,
+      "about": "đọc số có ba chữ số"
+    },
+    {
+      "n": 6,
+      "section": "mcq",
+      "format": "choose",
+      "level": 2,
+      "points": 0.5,
+      "about": "số lớn nhất, số bé nhất"
+    },
+    {
+      "n": 7,
+      "section": "written",
+      "format": "fill",
+      "level": 2,
+      "points": 2.0,
+      "about": "tính nhẩm (bảng nhân, bảng chia 2 và 5)"
+    },
+    {
+      "n": 8,
+      "section": "written",
+      "format": "fill",
+      "level": 1,
+      "points": 1.0,
+      "about": "viết số thành tổng trăm, chục, đơn vị"
+    },
+    {
+      "n": 9,
+      "section": "written",
+      "format": "fill",
+      "level": 2,
+      "points": 1.0,
+      "about": "so sánh các số có ba chữ số"
+    },
+    {
+      "n": 10,
+      "section": "written",
+      "format": "fill",
+      "level": 1,
+      "points": 1.0,
+      "about": "số tròn chục, tròn trăm trên tia số"
+    },
+    {
+      "n": 11,
+      "section": "written",
+      "format": "word",
+      "level": 3,
+      "points": 1.5,
+      "about": "bài toán nhân, chia"
+    },
+    {
+      "n": 12,
+      "section": "written",
+      "format": "fill",
+      "level": 3,
+      "points": 0.5,
+      "about": "vận dụng: số liền trước, liền sau, thứ tự"
+    }
+  ]
+}

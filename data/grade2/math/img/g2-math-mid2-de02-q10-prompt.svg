@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 130" width="510" height="130" role="img" aria-labelledby="g2-math-mid2-de02-q10-prompt-title g2-math-mid2-de02-q10-prompt-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-mid2-de02-q10-prompt-title">Tia số</title>
+  <desc id="g2-math-mid2-de02-q10-prompt-desc">Tia số bắt đầu từ 240, hai vạch liền nhau cách nhau 10; một vạch còn trống.</desc>
+  <rect width="510" height="130" rx="16" fill="#FFF8EC"/>
+  <line x1="20" y1="60" x2="500" y2="60" stroke="#1F2A44" stroke-width="3"/>
+  <path d="M500 60 l-12 -7 v14 z" fill="#1F2A44"/>
+  <line class="tick" x1="30" y1="50" x2="30" y2="70" stroke="#1F2A44" stroke-width="2"/>
+  <text x="30" y="102" font-size="20" font-weight="700" fill="#5B6478" text-anchor="middle">240</text>
+  <line class="tick" x1="120" y1="50" x2="120" y2="70" stroke="#1F2A44" stroke-width="2"/>
+  <rect class="blank" x="94" y="80" width="52" height="30" rx="6" fill="#fff" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4"/>
+  <line class="tick" x1="210" y1="50" x2="210" y2="70" stroke="#1F2A44" stroke-width="2"/>
+  <text x="210" y="102" font-size="20" font-weight="700" fill="#5B6478" text-anchor="middle">260</text>
+  <line class="tick" x1="300" y1="50" x2="300" y2="70" stroke="#1F2A44" stroke-width="2"/>
+  <text x="300" y="102" font-size="20" font-weight="700" fill="#5B6478" text-anchor="middle">270</text>
+  <line class="tick" x1="390" y1="50" x2="390" y2="70" stroke="#1F2A44" stroke-width="2"/>
+  <text x="390" y="102" font-size="20" font-weight="700" fill="#5B6478" text-anchor="middle">280</text>
+  <line class="tick" x1="480" y1="50" x2="480" y2="70" stroke="#1F2A44" stroke-width="2"/>
+  <text x="480" y="102" font-size="20" font-weight="700" fill="#5B6478" text-anchor="middle">290</text>
+</svg>

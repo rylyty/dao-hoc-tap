@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "kind": "exam",
+  "id": "g2-math-mid2-de03",
+  "subject": "math",
+  "grade": 2,
+  "title": "Đề kiểm tra giữa học kì 2 – Toán 2 – Đề 3",
+  "duration_min": 40,
+  "total_points": 10.0,
+  "seed": "g2-math-mid2-3",
+  "template": "exams/mid2/template.json",
+  "image_root": "data/grade2/math/",
+  "scope": {
+    "lessons": [
+      "g2-math-b37",
+      "g2-math-b38",
+      "g2-math-b39",
+      "g2-math-b40",
+      "g2-math-b41",
+      "g2-math-b42",
+      "g2-math-b43",
+      "g2-math-b44",
+      "g2-math-b45",
+      "g2-math-b46",
+      "g2-math-b47",
+      "g2-math-b48",
+      "g2-math-b49",
+      "g2-math-b50",
+      "g2-math-b51",
+      "g2-math-b52",
+      "g2-math-b53",
+      "g2-math-b54"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "mcq",
+      "title": "I. Trắc nghiệm",
+      "questions": [
+        {
+          "id": "g2-math-mid2-de03-q01",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b39",
+          "skills": [
+            "times-table-2"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "2 × 9 = ?",
+            "images": []
+          },
+          "choices": [
+            "16",
+            "20",
+            "11",
+            "18"
+          ],
+          "answer": 3,
+          "solution": {
+            "text": "2 × 9 = 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 18.",
+            "steps": [
+              "2 × 9 = 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 18."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid2-de03-q02",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b43",
+          "skills": [
+            "division-table-2"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "8 : 2 = ?",
+            "images": []
+          },
+          "choices": [
+            "4",
+            "5",
+            "6",
+            "3"
+          ],
+          "answer": 0,
+          "solution": {
+            "text": "Vậy 8 : 2 = 4.",
+            "steps": [
+              "Nhẩm: 2 × 4 = 8.",
+              "Vậy 8 : 2 = 4."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid2-de03-q03",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b42",
+          "skills": [
+            "division-terms"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Trong phép chia 18 : 2 = 9, số 18 gọi là gì?",
+            "images": []
+          },
+          "choices": [
+            "số bị chia",
+            "số chia",
+            "thương"
+          ],
+          "answer": 0,
+          "solution": {
+            "text": "Số 18 là số bị chia.",
+            "steps": [
+              "Trong 18 : 2 = 9: 18 là số bị chia, 2 là số chia, 9 là thương.",
+              "Số 18 là số bị chia."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid2-de03-q04",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b47",
+          "skills": [
+            "solids-cylinder-sphere"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Hình nào là khối cầu?",
+            "images": [
+              {
+                "src": "img/g2-math-mid2-de03-q04-prompt.svg",
+                "alt": "4 hình khối được đánh số từ 1 đến 4.",
+                "width": 640,
+                "height": 180
+              }
+            ]
+          },
+          "choices": [
+            "Hình 1",
+            "Hình 2",
+            "Hình 3",
+            "Hình 4"
+          ],
+          "answer": 2,
+          "solution": {
+            "text": "Hình 3 là khối cầu.",
+            "steps": [
+              "Khối cầu tròn đều mọi phía, lăn được về mọi hướng.",
+              "Hình 3 là khối cầu."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid2-de03-q05",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b51",
+          "skills": [
+            "numbers-to-1000"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Số 833 đọc là:",
+            "images": []
+          },
+          "choices": [
+            "tám trăm bốn mươi ba",
+            "tám trăm ba mươi ba",
+            "tám trăm ba mươi",
+            "tám trăm linh ba"
+          ],
+          "answer": 1,
+          "solution": {
+            "text": "Đọc là: tám trăm ba mươi ba.",
+            "steps": [
+              "833 gồm 8 trăm, 3 chục, 3 đơn vị.",
+              "Đọc là: tám trăm ba mươi ba."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-mid2-de03-q06",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b53",
+          "skills": [
+            "compare-numbers-to-1000"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Số bé nhất là:",
+            "images": []
+          },
+          "choices": [
+            "811",
+            "122",
+            "387",
+            "821"
+          ],
+          "answer": 1,
+          "solution": {
+            "text": "Đáp án: 122.",
+            "steps": [
+              "So sánh hàng trăm, rồi hàng chục, rồi hàng đơn vị.",
+              "Đáp án: 122."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "written",
+      "title": "II. Tự luận",
+      "questions": [
+        {
+          "id": "g2-math-mid2-de03-q07",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b45",
+          "skills": [
+            "times-table-2",
+            "times-table-5",
+            "division-table-2",
+            "division-table-5"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Tính nhẩm: a) 2 × 7 = [ ]; b) 5 × 9 = [ ]; c) 6 : 2 = [ ]; d) 40 : 5 = [ ]",
+            "images": []
+          },
+          "answer": [
+            "14",
+            "45",
+            "3",
+            "8"
+          ],
+          "solution": {
+            "text": "d) 40 : 5 = 8 (vì 5 × 8 = 40).",
+            "steps": [
+              "a) 2 × 7 = 14.",
+              "b) 5 × 9 = 45.",
+              "c) 6 : 2 = 3 (vì 2 × 3 = 6).",
+              "d) 40 : 5 = 8 (vì 5 × 8 = 40)."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 2.0
+        },
+        {
+          "id": "g2-math-mid2-de03-q08",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b52",
+          "skills": [
+            "expanded-form"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Viết số thành tổng các trăm, chục, đơn vị: 292 = [ ] + [ ] + [ ]",
+            "images": [
+              {
+                "src": "img/g2-math-mid2-de03-q08-prompt.svg",
+                "alt": "Các tấm một trăm, thanh một chục và khối một đơn vị.",
+                "width": 404,
+                "height": 120
+              }
+            ]
+          },
+          "answer": [
+            "200",
+            "90",
+            "2"
+          ],
+          "solution": {
+            "text": "292 = 200 + 90 + 2.",
+            "steps": [
+              "292 gồm 2 trăm, 9 chục, 2 đơn vị.",
+              "292 = 200 + 90 + 2."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-mid2-de03-q08-solution.svg",
+                "alt": "Các tấm một trăm, thanh một chục và khối một đơn vị.",
+                "width": 404,
+                "height": 160
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-mid2-de03-q09",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b53",
+          "skills": [
+            "compare-numbers-to-1000"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Điền dấu >, <, = : 562 [ ] 542",
+            "images": []
+          },
+          "answer": [
+            ">"
+          ],
+          "solution": {
+            "text": "Vậy 562 > 542.",
+            "steps": [
+              "Hai số có cùng chữ số hàng trăm, so sánh hàng chục: 6 > 4.",
+              "Vậy 562 > 542."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-mid2-de03-q10",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b49",
+          "skills": [
+            "round-hundreds-tens"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Viết số thích hợp vào chỗ trống trên tia số: [ ]",
+            "images": [
+              {
+                "src": "img/g2-math-mid2-de03-q10-prompt.svg",
+                "alt": "Tia số bắt đầu từ 790, hai vạch liền nhau cách nhau 10; một vạch còn trống.",
+                "width": 510,
+                "height": 130
+              }
+            ]
+          },
+          "answer": [
+            "830"
+          ],
+          "solution": {
+            "text": "Số cần điền là 830.",
+            "steps": [
+              "Hai vạch liền nhau hơn kém nhau 10.",
+              "Số cần điền là 830."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-mid2-de03-q10-solution.svg",
+                "alt": "Tia số bắt đầu từ 790, hai vạch liền nhau cách nhau 10; một vạch còn trống.",
+                "width": 510,
+                "height": 130
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-mid2-de03-q11",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b41",
+          "skills": [
+            "division-concept"
+          ],
+          "difficulty": 3,
+          "prompt": {
+            "text": "Có 4 viên bi, xếp mỗi túi 2 viên bi. Hỏi xếp được bao nhiêu túi? Trả lời: [ ] túi.",
+            "images": []
+          },
+          "answer": [
+            "2"
+          ],
+          "solution": {
+            "text": "Đáp số: 2 túi.",
+            "steps": [
+              "Mỗi túi 2 viên bi.",
+              "4 : 2 = 2.",
+              "Đáp số: 2 túi."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "word",
+          "points": 1.5
+        },
+        {
+          "id": "g2-math-mid2-de03-q12",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b51",
+          "skills": [
+            "numbers-to-1000"
+          ],
+          "difficulty": 3,
+          "prompt": {
+            "text": "Số liền sau của 480 là [ ].",
+            "images": []
+          },
+          "answer": [
+            "481"
+          ],
+          "solution": {
+            "text": "480 + 1 = 481.",
+            "steps": [
+              "Số liền sau hơn số đã cho 1 đơn vị.",
+              "480 + 1 = 481."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 0.5
+        }
+      ]
+    }
+  ],
+  "status": "draft"
+}

@@ -9,7 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-import build_papers_end1 as end1  # noqa: E402
+import build_papers as bp  # noqa: E402
 
 TYPEABLE = re.compile(r"^(\d{1,3}|[<>=])$")
 
@@ -17,7 +17,7 @@ TYPEABLE = re.compile(r"^(\d{1,3}|[<>=])$")
 @pytest.fixture(scope="module")
 def papers() -> list[dict]:
     written: dict[str, str] = {}
-    return [end1.build_paper(n, written) for n in (1, 2, 3)]
+    return [bp.build_paper(bp.SETS["end1"], n, written) for n in (1, 2, 3)]
 
 
 def questions(paper: dict) -> list[dict]:
@@ -25,7 +25,7 @@ def questions(paper: dict) -> list[dict]:
 
 
 def test_papers_pass_the_paper_checks(papers: list[dict]) -> None:
-    assert end1.validate(papers) == []
+    assert bp.validate(papers) == []
 
 
 def test_ten_points_with_six_multiple_choice_first(papers: list[dict]) -> None:

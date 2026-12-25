@@ -33,6 +33,8 @@ EXAMS_DIR = DATA / "grade2" / "math" / "exams"
 CHALLENGES = [
     {"id": "mid1", "title": "Thử thách giữa kì 1", "gate_topics": 3, "badge": "badge-mid1"},
     {"id": "end1", "title": "Thử thách cuối kì 1", "gate_topics": 7, "badge": "badge-end1"},
+    {"id": "mid2", "title": "Thử thách giữa kì 2", "gate_topics": 10, "badge": "badge-mid2"},
+    {"id": "end2", "title": "Thử thách cuối năm", "gate_topics": 14, "badge": "badge-end2"},
 ]
 SOURCE_IMG = DATA / "grade2" / "math"
 SOURCE_REF = "Learning Island – original question, aligned to Toán 2 (Kết nối tri thức)"

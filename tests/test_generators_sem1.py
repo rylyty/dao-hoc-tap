@@ -102,10 +102,10 @@ def test_review_lessons_draw_only_from_reviewed_lessons(lesson: str, sources: se
 
 
 # ── Package scope ───────────────────────────────────────────────────────────
-def test_app_scope_is_all_of_semester_1_with_generators() -> None:
+def test_app_scope_is_the_whole_year_with_generators() -> None:
     import build_content_package as pkg
     scope = [les["id"] for t in pkg.scope_topics() for les in t["lessons"]]
-    assert scope == [f"g2-math-b{n:02d}" for n in range(1, 37)]
+    assert scope == [f"g2-math-b{n:02d}" for n in range(1, 76)]
     assert [les for les in scope if les not in GENERATORS] == []
 
 

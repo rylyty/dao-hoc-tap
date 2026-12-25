@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 256" width="420" height="256" role="img" aria-labelledby="g2-math-end2-de02-q09-prompt-title g2-math-end2-de02-q09-prompt-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-end2-de02-q09-prompt-title">Bảng kiểm đếm</title>
+  <desc id="g2-math-end2-de02-q09-prompt-desc">Bảng kiểm đếm các loại: Xoài, Cam, Nho, Táo.</desc>
+  <rect width="420" height="256" rx="16" fill="#FFF8EC"/>
+  <rect x="20" y="16" width="380" height="224" rx="8" fill="#fff" stroke="#C9B99A" stroke-width="2"/>
+  <text x="90" y="42" font-size="18" font-weight="800" fill="#5B6478" text-anchor="middle">Loại</text>
+  <text x="270" y="42" font-size="18" font-weight="800" fill="#5B6478" text-anchor="middle">Kiểm đếm</text>
+  <line x1="20" y1="52" x2="400" y2="52" stroke="#C9B99A"/>
+  <text x="90" y="79.0" font-size="20" font-weight="700" fill="#1F2A44" text-anchor="middle">Xoài</text>
+  <line class="mark" x1="170" y1="59.0" x2="170" y2="87.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="179" y1="59.0" x2="179" y2="87.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="188" y1="59.0" x2="188" y2="87.0" stroke="#1F2A44" stroke-width="3"/>
+  <line x1="20" y1="98" x2="400" y2="98" stroke="#C9B99A"/>
+  <text x="90" y="125.0" font-size="20" font-weight="700" fill="#1F2A44" text-anchor="middle">Cam</text>
+  <line class="mark" x1="170" y1="105.0" x2="170" y2="133.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="179" y1="105.0" x2="179" y2="133.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="188" y1="105.0" x2="188" y2="133.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="197" y1="105.0" x2="197" y2="133.0" stroke="#1F2A44" stroke-width="3"/>
+  <g class="five"><line class="mark" x1="165" y1="129.0" x2="203" y2="109.0" stroke="#E5484D" stroke-width="3"/></g>
+  <line class="mark" x1="222" y1="105.0" x2="222" y2="133.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="231" y1="105.0" x2="231" y2="133.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="240" y1="105.0" x2="240" y2="133.0" stroke="#1F2A44" stroke-width="3"/>
+  <line x1="20" y1="144" x2="400" y2="144" stroke="#C9B99A"/>
+  <text x="90" y="171.0" font-size="20" font-weight="700" fill="#1F2A44" text-anchor="middle">Nho</text>
+  <line class="mark" x1="170" y1="151.0" x2="170" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="179" y1="151.0" x2="179" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="188" y1="151.0" x2="188" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="197" y1="151.0" x2="197" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <g class="five"><line class="mark" x1="165" y1="175.0" x2="203" y2="155.0" stroke="#E5484D" stroke-width="3"/></g>
+  <line class="mark" x1="222" y1="151.0" x2="222" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="231" y1="151.0" x2="231" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="240" y1="151.0" x2="240" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="249" y1="151.0" x2="249" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <g class="five"><line class="mark" x1="217" y1="175.0" x2="255" y2="155.0" stroke="#E5484D" stroke-width="3"/></g>
+  <line class="mark" x1="274" y1="151.0" x2="274" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="283" y1="151.0" x2="283" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="292" y1="151.0" x2="292" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="301" y1="151.0" x2="301" y2="179.0" stroke="#1F2A44" stroke-width="3"/>
+  <g class="five"><line class="mark" x1="269" y1="175.0" x2="307" y2="155.0" stroke="#E5484D" stroke-width="3"/></g>
+  <line x1="20" y1="190" x2="400" y2="190" stroke="#C9B99A"/>
+  <text x="90" y="217.0" font-size="20" font-weight="700" fill="#1F2A44" text-anchor="middle">Táo</text>
+  <line class="mark" x1="170" y1="197.0" x2="170" y2="225.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="179" y1="197.0" x2="179" y2="225.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="188" y1="197.0" x2="188" y2="225.0" stroke="#1F2A44" stroke-width="3"/>
+  <line class="mark" x1="197" y1="197.0" x2="197" y2="225.0" stroke="#1F2A44" stroke-width="3"/>
+  <line x1="160" y1="16" x2="160" y2="240" stroke="#C9B99A"/>
+</svg>

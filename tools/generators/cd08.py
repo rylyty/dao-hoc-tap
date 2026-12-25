@@ -124,7 +124,7 @@ def d_fact(rng: random.Random, table: int | None) -> tuple[int, int, int]:
     if table:
         q = rng.randint(1, 10)
         return table * q, table, q
-    b, q = rng.randint(2, 5), rng.randint(1, 5)
+    b, q = rng.randint(2, 5), rng.randint(2, 5)  # q is also a group size in the grouping story, never 1
     return b * q, b, q
 
 

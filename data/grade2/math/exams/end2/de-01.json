@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "kind": "exam",
+  "id": "g2-math-end2-de01",
+  "subject": "math",
+  "grade": 2,
+  "title": "Đề kiểm tra cuối năm – Toán 2 – Đề 1",
+  "duration_min": 40,
+  "total_points": 10.0,
+  "seed": "g2-math-end2-1",
+  "template": "exams/end2/template.json",
+  "image_root": "data/grade2/math/",
+  "scope": {
+    "lessons": [
+      "g2-math-b01",
+      "g2-math-b02",
+      "g2-math-b03",
+      "g2-math-b04",
+      "g2-math-b05",
+      "g2-math-b06",
+      "g2-math-b07",
+      "g2-math-b08",
+      "g2-math-b09",
+      "g2-math-b10",
+      "g2-math-b11",
+      "g2-math-b12",
+      "g2-math-b13",
+      "g2-math-b14",
+      "g2-math-b15",
+      "g2-math-b16",
+      "g2-math-b17",
+      "g2-math-b18",
+      "g2-math-b19",
+      "g2-math-b20",
+      "g2-math-b21",
+      "g2-math-b22",
+      "g2-math-b23",
+      "g2-math-b24",
+      "g2-math-b25",
+      "g2-math-b26",
+      "g2-math-b27",
+      "g2-math-b28",
+      "g2-math-b29",
+      "g2-math-b30",
+      "g2-math-b31",
+      "g2-math-b32",
+      "g2-math-b33",
+      "g2-math-b34",
+      "g2-math-b35",
+      "g2-math-b36",
+      "g2-math-b37",
+      "g2-math-b38",
+      "g2-math-b39",
+      "g2-math-b40",
+      "g2-math-b41",
+      "g2-math-b42",
+      "g2-math-b43",
+      "g2-math-b44",
+      "g2-math-b45",
+      "g2-math-b46",
+      "g2-math-b47",
+      "g2-math-b48",
+      "g2-math-b49",
+      "g2-math-b50",
+      "g2-math-b51",
+      "g2-math-b52",
+      "g2-math-b53",
+      "g2-math-b54",
+      "g2-math-b55",
+      "g2-math-b56",
+      "g2-math-b57",
+      "g2-math-b58",
+      "g2-math-b59",
+      "g2-math-b60",
+      "g2-math-b61",
+      "g2-math-b62",
+      "g2-math-b63",
+      "g2-math-b64",
+      "g2-math-b65",
+      "g2-math-b66",
+      "g2-math-b67",
+      "g2-math-b68",
+      "g2-math-b69",
+      "g2-math-b70",
+      "g2-math-b71",
+      "g2-math-b72",
+      "g2-math-b73",
+      "g2-math-b74",
+      "g2-math-b75"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "mcq",
+      "title": "I. Trắc nghiệm",
+      "questions": [
+        {
+          "id": "g2-math-end2-de01-q01",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b53",
+          "skills": [
+            "compare-numbers-to-1000"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Số bé nhất là:",
+            "images": []
+          },
+          "choices": [
+            "756",
+            "644",
+            "647",
+            "463"
+          ],
+          "answer": 3,
+          "solution": {
+            "text": "Đáp án: 463.",
+            "steps": [
+              "So sánh hàng trăm, rồi hàng chục, rồi hàng đơn vị.",
+              "Đáp án: 463."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end2-de01-q02",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b62",
+          "skills": [
+            "add-sub-within-1000-with-carry"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Đặt tính rồi tính: 297 − 58 = ?",
+            "images": [
+              {
+                "src": "img/g2-math-end2-de01-q02-prompt.svg",
+                "alt": "Đặt tính theo cột: 297 - 58; kết quả còn trống.",
+                "width": 200,
+                "height": 196
+              }
+            ]
+          },
+          "choices": [
+            "339",
+            "139",
+            "239",
+            "249"
+          ],
+          "answer": 2,
+          "solution": {
+            "text": "Vậy 297 − 58 = 239.",
+            "steps": [
+              "Đặt tính thẳng cột, trừ từ phải sang trái.",
+              "Hàng đơn vị: 7 không trừ được 8, lấy 17 trừ 8 bằng 9, viết 9, nhớ 1.",
+              "Hàng chục: 5 thêm 1 bằng 6, 9 trừ 6 bằng 3, viết 3.",
+              "Hàng trăm: hạ 2.",
+              "Vậy 297 − 58 = 239."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end2-de01-q02-solution.svg",
+                "alt": "Đặt tính theo cột: 297 - 58 = 239.",
+                "width": 200,
+                "height": 196
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end2-de01-q03",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b44",
+          "skills": [
+            "division-table-5"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "30 : 5 = ?",
+            "images": []
+          },
+          "choices": [
+            "6",
+            "5",
+            "25",
+            "7"
+          ],
+          "answer": 0,
+          "solution": {
+            "text": "Vậy 30 : 5 = 6.",
+            "steps": [
+              "Nhẩm: 5 × 6 = 30.",
+              "Vậy 30 : 5 = 6."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end2-de01-q04",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b57",
+          "skills": [
+            "length-dm-m-km"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Gang tay của em dài khoảng 12 … Chọn đơn vị thích hợp.",
+            "images": []
+          },
+          "choices": [
+            "cm",
+            "dm",
+            "m",
+            "km"
+          ],
+          "answer": 0,
+          "solution": {
+            "text": "Gang tay của em dài khoảng 12 cm.",
+            "steps": [
+              "Nghĩ xem vật đó dài hay ngắn: cm nhỏ nhất, rồi dm, m, km.",
+              "Gang tay của em dài khoảng 12 cm."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end2-de01-q05",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b66",
+          "skills": [
+            "certain-possible-impossible"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Lấy ra 1 quả bóng trong túi ở hình bên. Lấy được quả bóng vàng là …",
+            "images": [
+              {
+                "src": "img/g2-math-end2-de01-q05-prompt.svg",
+                "alt": "Một túi đựng các quả bóng.",
+                "width": 300,
+                "height": 250
+              }
+            ]
+          },
+          "choices": [
+            "chắc chắn",
+            "có thể",
+            "không thể"
+          ],
+          "answer": 1,
+          "solution": {
+            "text": "Vậy lấy được quả bóng vàng là có thể.",
+            "steps": [
+              "Trong túi có bóng vàng và bóng màu khác.",
+              "Vậy lấy được quả bóng vàng là có thể."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end2-de01-q06",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b29",
+          "skills": [
+            "time-hour-minute"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Đồng hồ chỉ mấy giờ?",
+            "images": [
+              {
+                "src": "img/g2-math-end2-de01-q06-prompt.svg",
+                "alt": "Mặt đồng hồ. Kim ngắn chỉ đúng số 7, kim dài chỉ số 12.",
+                "width": 260,
+                "height": 260
+              }
+            ]
+          },
+          "choices": [
+            "7 giờ 30 phút",
+            "7 giờ",
+            "7 giờ 15 phút",
+            "8 giờ"
+          ],
+          "answer": 1,
+          "solution": {
+            "text": "Đồng hồ chỉ 7 giờ.",
+            "steps": [
+              "Kim ngắn chỉ đúng số 7, vậy là 7 giờ.",
+              "Kim dài chỉ số 12 là giờ đúng.",
+              "Đồng hồ chỉ 7 giờ."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end2-de01-q06-solution.svg",
+                "alt": "Mặt đồng hồ. Kim ngắn chỉ đúng số 7, kim dài chỉ số 12. Đồng hồ chỉ 7 giờ.",
+                "width": 260,
+                "height": 316
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "written",
+      "title": "II. Tự luận",
+      "questions": [
+        {
+          "id": "g2-math-end2-de01-q07",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b63",
+          "skills": [
+            "add-sub-within-1000-no-carry",
+            "add-sub-within-1000-with-carry"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Đặt tính rồi tính: a) 653 + 323 = [ ]; b) 819 − 652 = [ ]; c) 787 − 776 = [ ]; d) 293 + 571 = [ ]",
+            "images": [
+              {
+                "src": "img/g2-math-end2-de01-q07-prompt.svg",
+                "alt": "Đặt tính theo cột: 653 + 323; 819 - 652; 787 - 776; 293 + 571; kết quả còn trống.",
+                "width": 650,
+                "height": 196
+              }
+            ]
+          },
+          "answer": [
+            "976",
+            "167",
+            "11",
+            "864"
+          ],
+          "solution": {
+            "text": "d) Hàng đơn vị: 3 + 1 = 4, viết 4. Hàng chục: 9 + 7 = 16, viết 6, nhớ 1. Hàng trăm: 2 + 5 = 7, thêm 1 bằng 8, viết 8. 293 + 571 = 864.",
+            "steps": [
+              "a) Hàng đơn vị: 3 + 3 = 6, viết 6. Hàng chục: 5 + 2 = 7, viết 7. Hàng trăm: 6 + 3 = 9, viết 9. 653 + 323 = 976.",
+              "b) Hàng đơn vị: 9 trừ 2 bằng 7, viết 7. Hàng chục: 1 không trừ được 5, lấy 11 trừ 5 bằng 6, viết 6, nhớ 1. Hàng trăm: 6 thêm 1 bằng 7, 8 trừ 7 bằng 1, viết 1. 819 − 652 = 167.",
+              "c) Hàng đơn vị: 7 trừ 6 bằng 1, viết 1. Hàng chục: 8 trừ 7 bằng 1, viết 1. Hàng trăm: 7 trừ 7 bằng 0, không viết. 787 − 776 = 11.",
+              "d) Hàng đơn vị: 3 + 1 = 4, viết 4. Hàng chục: 9 + 7 = 16, viết 6, nhớ 1. Hàng trăm: 2 + 5 = 7, thêm 1 bằng 8, viết 8. 293 + 571 = 864."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end2-de01-q07-solution.svg",
+                "alt": "Đặt tính theo cột: 653 + 323 = 976; 819 - 652 = 167; 787 - 776 = 11; 293 + 571 = 864.",
+                "width": 650,
+                "height": 196
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "column",
+          "points": 2.0
+        },
+        {
+          "id": "g2-math-end2-de01-q08",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b56",
+          "skills": [
+            "vietnamese-money"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Điền dấu >, <, = : 200 đồng + 100 đồng [ ] 500 đồng",
+            "images": []
+          },
+          "answer": [
+            "<"
+          ],
+          "solution": {
+            "text": "Vậy 300 đồng < 500 đồng.",
+            "steps": [
+              "200 đồng + 100 đồng = 300 đồng.",
+              "Vậy 300 đồng < 500 đồng."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-end2-de01-q09",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b64",
+          "skills": [
+            "collect-classify-count-data"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Bảng kiểm đếm các loại quả. Có [ ] quả chuối.",
+            "images": [
+              {
+                "src": "img/g2-math-end2-de01-q09-prompt.svg",
+                "alt": "Bảng kiểm đếm các loại: Nho, Xoài, Cam, Chuối.",
+                "width": 420,
+                "height": 256
+              }
+            ]
+          },
+          "answer": [
+            "3"
+          ],
+          "solution": {
+            "text": "Có 3 quả chuối.",
+            "steps": [
+              "Đếm quả chuối.",
+              "Có 3 quả chuối."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-end2-de01-q10",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b23",
+          "skills": [
+            "subtraction-within-100-with-borrow"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Tính: 42 − 26 = [ ]",
+            "images": []
+          },
+          "answer": [
+            "16"
+          ],
+          "solution": {
+            "text": "Vậy 42 − 26 = 16.",
+            "steps": [
+              "Đặt tính thẳng cột, trừ từ phải sang trái.",
+              "Hàng đơn vị: 2 không trừ được 6, lấy 12 trừ 6 bằng 6, viết 6, nhớ 1.",
+              "Hàng chục: 2 thêm 1 bằng 3, 4 trừ 3 bằng 1, viết 1.",
+              "Vậy 42 − 26 = 16."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-end2-de01-q11",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b60",
+          "skills": [
+            "add-sub-within-1000-with-carry"
+          ],
+          "difficulty": 3,
+          "prompt": {
+            "text": "Trường em có 133 bạn nam và 658 bạn nữ. Trường em có tất cả [ ] bạn.",
+            "images": []
+          },
+          "answer": [
+            "791"
+          ],
+          "solution": {
+            "text": "Đáp số: 791 bạn.",
+            "steps": [
+              "Làm phép cộng: 133 + 658.",
+              "Hàng đơn vị: 3 + 8 = 11, viết 1, nhớ 1.",
+              "Hàng chục: 3 + 5 = 8, thêm 1 bằng 9, viết 9.",
+              "Hàng trăm: 1 + 6 = 7, viết 7.",
+              "Vậy 133 + 658 = 791.",
+              "Đáp số: 791 bạn."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "word",
+          "points": 1.5
+        },
+        {
+          "id": "g2-math-end2-de01-q12",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b26",
+          "skills": [
+            "polyline-length"
+          ],
+          "difficulty": 3,
+          "prompt": {
+            "text": "Đường gấp khúc ABC gồm hai đoạn dài 36 cm và 19 cm. Đường gấp khúc MNPQ gồm ba đoạn dài 21 cm, 26 cm và 29 cm. Đường gấp khúc dài hơn thì dài hơn bao nhiêu xăng-ti-mét? Trả lời: [ ] cm.",
+            "images": []
+          },
+          "answer": [
+            "21"
+          ],
+          "solution": {
+            "text": "MNPQ dài hơn: 76 − 55 = 21 (cm).",
+            "steps": [
+              "ABC dài: 36 + 19 = 55 (cm).",
+              "MNPQ dài: 21 + 26 + 29 = 76 (cm).",
+              "MNPQ dài hơn: 76 − 55 = 21 (cm)."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 0.5
+        }
+      ]
+    }
+  ],
+  "status": "draft"
+}
