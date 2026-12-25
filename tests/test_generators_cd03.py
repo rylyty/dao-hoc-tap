@@ -26,10 +26,9 @@ def test_pool_is_big_enough_and_level1_has_pictures(lesson: str, level: int) -> 
     check_pool(lesson, level)
 
 
-def test_every_lesson_in_scope_has_a_generator() -> None:
+def test_topic3_lessons_are_in_scope_with_generators() -> None:
     scope = [les["id"] for t in pkg.scope_topics() for les in t["lessons"]]
-    assert len(scope) == 18
-    assert [les for les in scope if les not in GENERATORS] == []
+    assert set(LESSONS) <= set(scope) and all(les in GENERATORS for les in LESSONS)
 
 
 def test_scale_figure_shows_each_weight_and_the_total() -> None:

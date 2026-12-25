@@ -98,3 +98,11 @@ def test_b29_clock_answers_match_the_hands() -> None:
 def test_review_lessons_draw_only_from_reviewed_lessons(lesson: str, sources: set[str]) -> None:
     seen = {spec["from"] for level in LEVELS for spec in specs(lesson, level, 60)}
     assert seen <= sources and len(seen) >= 3, seen
+
+
+# ── Package scope ───────────────────────────────────────────────────────────
+def test_app_scope_is_all_of_semester_1_with_generators() -> None:
+    import build_content_package as pkg
+    scope = [les["id"] for t in pkg.scope_topics() for les in t["lessons"]]
+    assert scope == [f"g2-math-b{n:02d}" for n in range(1, 37)]
+    assert [les for les in scope if les not in GENERATORS] == []

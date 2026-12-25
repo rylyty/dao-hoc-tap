@@ -16,7 +16,6 @@ import shutil
 import sys
 from pathlib import Path
 
-from build_papers_mid1 import SCOPE_LAST_LESSON
 from content_common import DATA, ROOT, display_path, load_json, write_json
 from generators import GENERATORS, LessonGenerator
 from question_kit import question
@@ -24,6 +23,7 @@ from validate_content import check_answer, check_package
 
 PACKAGE = ROOT / "app" / "public" / "content" / "grade2" / "math"
 REVIEW_LEDGER = DATA / "review.json"
+APP_LAST_LESSON = 36   # the app teaches all of semester 1 (topics 1–7); semester 2 comes later
 POOL_SIZE = 50
 MIN_POOL = 20          # a pool may come out smaller than asked when its question space is small
 MAX_REROLLS = 60
@@ -40,9 +40,14 @@ BLOCK_TYPES = [
     {"id": "stone", "name": "Đá", "color": "#9AA5B1"},
     {"id": "glass", "name": "Kính", "color": "#A8E0F0"},
     {"id": "brick", "name": "Gạch", "color": "#C8553D"},
+    {"id": "sand", "name": "Cát", "color": "#E8D27A"},
+    {"id": "leaf", "name": "Lá", "color": "#3F9E4D"},
+    {"id": "snow", "name": "Tuyết", "color": "#EEF4FA"},
+    {"id": "flower", "name": "Hoa", "color": "#E86FA6"},
     {"id": "gold", "name": "Vàng", "color": "#F2C230"},
 ]
-TOPIC_BLOCKS = {"g2-math-cd01": "stone", "g2-math-cd02": "glass", "g2-math-cd03": "brick"}
+TOPIC_BLOCKS = {"g2-math-cd01": "stone", "g2-math-cd02": "glass", "g2-math-cd03": "brick", "g2-math-cd04": "sand",
+                "g2-math-cd05": "leaf", "g2-math-cd06": "snow", "g2-math-cd07": "flower"}
 RARE_BLOCK = "gold"
 CREATURES = [  # original, generic animals; assigned to skills in textbook order
     ("tho", "Thỏ Bông", "#F4A6C0"), ("cu", "Cú Tròn", "#B08968"), ("ech", "Ếch Xanh", "#7BC950"),
@@ -50,6 +55,10 @@ CREATURES = [  # original, generic animals; assigned to skills in textbook order
     ("nhim", "Nhím Nhỏ", "#8D6E63"), ("soc", "Sóc Nâu", "#C77D4A"), ("cavoi", "Cá Voi Xanh", "#5B9BD5"),
     ("canhcut", "Cánh Cụt", "#4A5568"), ("cao", "Cáo Lửa", "#E8743B"), ("gau", "Gấu Mật", "#A0522D"),
     ("voi", "Voi Con", "#9AA5B1"), ("huou", "Hươu Sao", "#D9A066"), ("khi", "Khỉ Lém", "#B5651D"),
+    ("ga", "Gà Con", "#F7D36B"), ("heo", "Heo Hồng", "#F2A7B5"), ("cua", "Cua Đỏ", "#E0533D"),
+    ("ong", "Ong Mật", "#F2B705"), ("sutu", "Sư Tử Con", "#D99A3D"), ("haicau", "Hải Cẩu", "#7B8794"),
+    ("bachtuoc", "Bạch Tuộc", "#B07CC6"), ("nguavan", "Ngựa Vằn", "#5A5A5A"), ("chimse", "Chim Sẻ", "#A47551"),
+    ("bo", "Bò Sữa", "#3D3D3D"), ("chuon", "Chuồn Chuồn", "#4FB3BF"),
 ]
 
 
@@ -96,7 +105,7 @@ def scope_topics() -> list[dict]:
     names = {s["id"]: s["name"] for s in topic["skills"]}
     out = []
     for t in topic["topics"]:
-        lessons = [les for les in t["lessons"] if les["number"] <= SCOPE_LAST_LESSON]
+        lessons = [les for les in t["lessons"] if les["number"] <= APP_LAST_LESSON]
         if lessons:
             out.append({**t, "lessons": lessons, "skill_names": names})
     return out

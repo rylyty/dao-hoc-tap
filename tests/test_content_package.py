@@ -200,3 +200,20 @@ def test_a_picture_variant_keeps_same_worded_questions_apart() -> None:
     def plain(rng: random.Random) -> dict:
         return {k: v for k, v in ask(rng).items() if k != "variant"}
     assert len(pkg.build_pool(LevelGenerator("g2-math-b01", 1, {1: plain, 2: plain, 3: plain}), 1, 25, {})) == 1
+
+
+def test_each_topic_unlocks_its_own_block_type(built: tuple[Path, dict]) -> None:
+    _, manifest = built
+    known = {b["id"] for b in manifest["block_types"]}
+    blocks = [t["block_type"] for t in manifest["topics"]]
+    assert len(manifest["topics"]) == 7
+    assert len(set(blocks)) == len(blocks) and set(blocks) <= known
+    assert manifest["rare_block"] not in blocks and not set(manifest["starter_blocks"]) & set(blocks)
+
+
+def test_every_skill_has_its_own_friend(built: tuple[Path, dict]) -> None:
+    _, manifest = built
+    used = {s for t in manifest["topics"] for les in t["lessons"] for s in les["skills"]}
+    friends = [s["creature"]["id"] for s in manifest["skills"]]
+    assert {s["id"] for s in manifest["skills"]} == used
+    assert len(set(friends)) == len(friends) == len(used)
