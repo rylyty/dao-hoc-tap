@@ -29,6 +29,10 @@ The iPad needs **HTTPS** to install the app and to keep it offline. Any of these
   Free; you get an `https://…pages.dev` / `https://…netlify.app` address.
 - **GitHub Pages**: push `app/dist` to a `gh-pages` branch (build with `BASE_PATH=/<repo>/`).
 
+**Current site:** https://dao-hoc-tap.netlify.app (Netlify site `dao-hoc-tap`). To publish a new version, run
+`npm run content && npm run build` in `app/`, then drag `app/dist` onto the site's **Deploys** page in Netlify.
+Deploy only `app/dist`, never the whole repository: that would upload the textbook PDFs in `assets/`.
+
 No special server settings are needed. If the host offers "single-page app" redirects, they are not
 required either (the app has one page).
 

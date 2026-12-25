@@ -39,6 +39,6 @@ Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` · Design: `docs/su
 | # | Item | Status |
 |---|---|---|
 | P1 | Vietnamese voice check on his iPad | todo |
-| P2 | Deploy to an HTTPS host and install on his iPad | todo |
+| P2 | Deploy to an HTTPS host and install on his iPad | deployed to https://dao-hoc-tap.netlify.app; install on the iPad: todo |
 | P3 | Playtest with him and tune rewards | todo |
 | P4 | Review question generators (sample pages) | todo |

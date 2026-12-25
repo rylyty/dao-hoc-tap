@@ -61,8 +61,10 @@ All 15 plan tasks are built and tested. Every feature row in `feature_list.md` f
 ## Blockers / needs you
 - **P1 Voice check:** on his iPad, tap 🔊 on a word problem. Is the Vietnamese voice clear? (The text is always on
   screen, so this only affects read-aloud.)
-- **P2 Deploy:** choose a static HTTPS host (Cloudflare Pages, Netlify or GitHub Pages) and upload `app/dist`, then
-  add it to his home screen from Safari (`docs/deploy.md`). I did not publish anything: that needs your account.
+- **P2 Install:** the app is live at https://dao-hoc-tap.netlify.app (Netlify site `dao-hoc-tap`, deployed
+  2026-12-25 from `main` d619d4e, at your request). Open it in Safari on his iPad, wait about a minute, then add it
+  to the home screen (`docs/deploy.md` step 3) and set the parent PIN. The live site was checked in iPad-sized
+  WebKit: the island loads, a lesson opens with its picture, and the offline worker installs.
 - **P3 Playtest:** play a session with him and note what you see in `docs/playtest.md` → `app/src/engine/tuning.ts`.
 - **P4 Question review:** run `python tools/review_samples.py`, open `data/review/index.html`, and mark lessons with
   `python tools/review_samples.py mark <lesson> reviewed|needs-fix`. All questions are still marked `draft`.
