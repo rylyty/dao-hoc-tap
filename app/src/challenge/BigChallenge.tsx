@@ -9,7 +9,7 @@ import { SignButtons } from "../lesson/SignButtons";
 import { speak } from "../lesson/speech";
 import { useGame, useGameStore } from "../store/GameContext";
 import {
-  CHALLENGE_PASS, formatElapsed, formatPoints, loadPaper, nextPaper, paperQuestions, questionPoints,
+  CHALLENGE_PASS, challengeSets, formatElapsed, formatPoints, loadPaper, nextPaper, paperQuestions, questionPoints,
   isUntouched, recordChallenge, scorePaper, unanswered, type Paper, type PaperQuestion,
 } from "./challenge";
 import "../lesson/lesson.css";
@@ -91,12 +91,13 @@ function Review({ paper, responses }: { paper: Paper; responses: Response[] }) {
   );
 }
 
-/** A mid-term paper as the Big Challenge: no time limit, elapsed time shown, scored out of 10. */
-export function BigChallenge({ onExit }: { onExit(): void }) {
+/** A paper of one challenge set (mid-term, end of semester): no time limit, elapsed time shown, scored out of 10. */
+export function BigChallenge({ setId, onExit }: { setId: string; onExit(): void }) {
   const store = useGameStore();
   const manifest = useGame((s) => s.manifest)!;
   const stage = useGame((s) => s.save!.profile.mascotStage);
-  const [ref] = useState(() => nextPaper(manifest, store.getState().save!.challenges));
+  const set = challengeSets(manifest).find((c) => c.id === setId);
+  const [ref] = useState(() => (set ? nextPaper(manifest, store.getState().save!.challenges, set) : undefined));
   const [paper, setPaper] = useState<Paper | null>(null);
   const [responses, setResponses] = useState<Response[]>([]);
   const [phase, setPhase] = useState<Phase>({ name: "loading" });
@@ -112,14 +113,14 @@ export function BigChallenge({ onExit }: { onExit(): void }) {
       .catch((e: unknown) => setPhase({ name: "error", message: e instanceof Error ? e.message : "Không tải được đề thi." }));
   }, [ref]);
 
-  if (!ref) return <p className="screen-message">Chưa có đề thử thách.</p>;
+  if (!ref || !set) return <p className="screen-message">Chưa có đề thử thách.</p>;
   const questions = paper ? paperQuestions(paper) : [];
 
   const submit = async () => {
     if (!paper || submitting.current) return;
     submitting.current = true;
     const score = scorePaper(paper, responses);
-    const outcome = recordChallenge(store.getState().save!, manifest, paper.id, score);
+    const outcome = recordChallenge(store.getState().save!, manifest, set, paper.id, score);
     await store.getState().commit(outcome.save);
     setPhase({ name: "result", score, earned: outcome.earned, seconds });
   };
@@ -128,7 +129,7 @@ export function BigChallenge({ onExit }: { onExit(): void }) {
     <main className="lesson challenge" data-paper-id={ref.id}>
       <header className="lesson-bar">
         <button type="button" className="block home" onClick={onExit} aria-label="Về nhà">⌂</button>
-        <div className="lesson-title"><span>Thử thách lớn</span></div>
+        <div className="lesson-title"><span>{set.title}</span></div>
         {phase.name === "paper" && (
           <span className="elapsed" aria-label={`Đã làm ${formatElapsed(seconds)}`}>⏱ {formatElapsed(seconds)}</span>
         )}
@@ -142,7 +143,7 @@ export function BigChallenge({ onExit }: { onExit(): void }) {
           <Mascot stage={stage} size={120} />
           <h1>{paper.title}</h1>
           <p>{questions.length} câu, 10 điểm. Không giới hạn thời gian, con cứ làm thong thả.</p>
-          <p>Đạt từ {CHALLENGE_PASS} điểm để nhận huy hiệu Thử thách lớn và một khối Vàng.</p>
+          <p>Đạt từ {CHALLENGE_PASS} điểm để nhận huy hiệu {set.title} và một khối Vàng.</p>
           <button type="button" className="block go" onClick={() => setPhase({ name: "paper", index: 0 })}>Bắt đầu</button>
         </section>
       )}
@@ -189,7 +190,7 @@ export function BigChallenge({ onExit }: { onExit(): void }) {
           <Mascot stage={stage} size={120} mood={phase.score >= CHALLENGE_PASS ? "happy" : "kind"} />
           <h1>{formatPoints(phase.score)} điểm</h1>
           <p>
-            {phase.earned ? "Giỏi quá! Con nhận huy hiệu Thử thách lớn và 1 khối Vàng."
+            {phase.earned ? `Giỏi quá! Con nhận huy hiệu ${set.title} và 1 khối Vàng.`
               : phase.score >= CHALLENGE_PASS ? "Giỏi quá! Con lại đạt từ 8 điểm."
               : `Con cần ${CHALLENGE_PASS} điểm để nhận huy hiệu. Ôn thêm rồi thử lại nhé!`}
           </p>

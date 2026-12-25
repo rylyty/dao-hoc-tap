@@ -1,12 +1,13 @@
-import { CONTENT_BASE, type Manifest, type Question } from "../content/manifest";
+import { CONTENT_BASE, type ChallengeSet, type Manifest, type PaperRef, type Question } from "../content/manifest";
 import type { ProgressMap } from "../engine/types";
 import { isTopicMastered } from "../engine/unlock";
 import { checkAnswer, type Response } from "../lesson/answer";
 import type { SaveState } from "../store/schema";
 
-export const CHALLENGE_TOPICS = 3;
+export type { ChallengeSet };
 export const CHALLENGE_PASS = 8;
-export const CHALLENGE_BADGE = "badge-mid1";
+/** How a package without a challenges list is read: every paper in one mid-term set. */
+const LEGACY_SET: ChallengeSet = { id: "mid1", title: "Thử thách lớn", gate_topics: 3, badge: "badge-mid1" };
 const RARE_BLOCKS_WON = 1;
 const POINTS_EPSILON = 1e-6;
 
@@ -51,28 +52,39 @@ export function scorePaper(p: Paper, responses: Response[]): number {
   return round2(paperQuestions(p).reduce((acc, q, i) => acc + questionPoints(q, responses[i] ?? null), 0));
 }
 
-/** Open once the first three topics are mastered (and the content has papers). */
-export function isChallengeUnlocked(m: Manifest, progress: ProgressMap): boolean {
-  const topics = m.topics.slice(0, CHALLENGE_TOPICS);
-  return m.papers.length > 0 && topics.length > 0 && topics.every((t) => isTopicMastered(t.id, m, progress));
+export function papersOf(m: Manifest, set: ChallengeSet): PaperRef[] {
+  return m.papers.filter((p) => (p.set ?? LEGACY_SET.id) === set.id);
 }
 
-/** A paper he has not tried yet, otherwise the one with his lowest best score. */
-export function nextPaper(m: Manifest, best: Record<string, number>) {
-  const untried = m.papers.find((p) => best[p.id] === undefined);
+/** The challenge sets that have papers, in package order. */
+export function challengeSets(m: Manifest): ChallengeSet[] {
+  const sets = m.challenges ?? [LEGACY_SET];
+  return sets.filter((c) => papersOf(m, c).length > 0);
+}
+
+/** Open once the set's first topics are mastered (and it has papers). */
+export function isChallengeUnlocked(m: Manifest, progress: ProgressMap, set: ChallengeSet): boolean {
+  const topics = m.topics.slice(0, set.gate_topics);
+  return papersOf(m, set).length > 0 && topics.length > 0 && topics.every((t) => isTopicMastered(t.id, m, progress));
+}
+
+/** A paper of the set he has not tried yet, otherwise the one with his lowest best score. */
+export function nextPaper(m: Manifest, best: Record<string, number>, set: ChallengeSet): PaperRef | undefined {
+  const papers = papersOf(m, set);
+  const untried = papers.find((p) => best[p.id] === undefined);
   if (untried) return untried;
-  return [...m.papers].sort((a, b) => best[a.id] - best[b.id])[0];
+  return [...papers].sort((a, b) => best[a.id] - best[b.id])[0];
 }
 
-/** Keep the best score; 8 points or more wins the badge and a rare block, once. */
-export function recordChallenge(save: SaveState, m: Manifest, paperId: string, score: number): { save: SaveState; earned: boolean } {
+/** Keep the best score; 8 points or more wins the set's badge and a rare block, once per set. */
+export function recordChallenge(save: SaveState, m: Manifest, set: ChallengeSet, paperId: string, score: number): { save: SaveState; earned: boolean } {
   const challenges = { ...save.challenges, [paperId]: Math.max(score, save.challenges[paperId] ?? 0) };
-  const earned = score >= CHALLENGE_PASS && !save.badges.includes(CHALLENGE_BADGE);
+  const earned = score >= CHALLENGE_PASS && !save.badges.includes(set.badge);
   if (!earned) return { save: { ...save, challenges }, earned };
   return {
     earned,
     save: {
-      ...save, challenges, badges: [...save.badges, CHALLENGE_BADGE],
+      ...save, challenges, badges: [...save.badges, set.badge],
       inventory: { ...save.inventory, [m.rare_block]: (save.inventory[m.rare_block] ?? 0) + RARE_BLOCKS_WON },
     },
   };

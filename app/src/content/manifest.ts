@@ -11,11 +11,15 @@ export interface LessonEntry {
   generator_version: number; status: string; pools: Record<PoolLevel, string>;
 }
 export interface TopicEntry { id: string; number: number; title: string; block_type: string; lessons: LessonEntry[] }
-export interface PaperRef { id: string; title: string; path: string }
+export interface PaperRef { id: string; title: string; path: string; set?: string }
+/** A Big Challenge set: its papers open once the first `gate_topics` topics are mastered; 8 points earns `badge`. */
+export interface ChallengeSet { id: string; title: string; gate_topics: number; badge: string }
 export interface Manifest {
   schema_version: number; content_version: string; subject: string; grade: number; title: string;
   starter_blocks: string[]; rare_block: string; block_types: BlockType[]; skills: SkillEntry[];
   topics: TopicEntry[]; papers: PaperRef[]; missing_lessons: string[];
+  /** Absent in packages built before end-of-semester papers: then all papers form one mid-term set. */
+  challenges?: ChallengeSet[];
 }
 export interface QuestionImage { src: string; alt: string; width: number; height: number }
 export type QuestionType = "multiple_choice" | "multiple_response" | "gapfill";

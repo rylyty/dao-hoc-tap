@@ -57,4 +57,16 @@ describe("Big Challenge badge", () => {
     expect(b).toMatchObject({ title: "Thử thách lớn", big: true, earned: true });
     expect(badgeShelf(manifestFixture(), []).some((x) => x.id === "badge-mid1")).toBe(false);
   });
+
+  it("has one badge per challenge set, after the topics", () => {
+    const m = {
+      ...manifestFixture(),
+      challenges: [{ id: "mid1", title: "Thử thách giữa kì 1", gate_topics: 1, badge: "badge-mid1" },
+                   { id: "end1", title: "Thử thách cuối kì 1", gate_topics: 2, badge: "badge-end1" }],
+      papers: [{ id: "p1", title: "Đề 1", path: "a", set: "mid1" }, { id: "e1", title: "Đề 1", path: "b", set: "end1" }],
+    };
+    const tail = badgeShelf(m, ["badge-end1"]).slice(-2);
+    expect(tail.map((b) => [b.id, b.title, b.earned])).toEqual([
+      ["badge-mid1", "Thử thách giữa kì 1", false], ["badge-end1", "Thử thách cuối kì 1", true]]);
+  });
 });

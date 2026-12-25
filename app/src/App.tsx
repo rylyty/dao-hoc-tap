@@ -18,7 +18,7 @@ import { loadSave, requestPersistence, saveState } from "./store/db";
 import { createGame } from "./store/game";
 import { GameProvider, useGame, useGameStore, type GameStore } from "./store/GameContext";
 
-type Screen = { name: "home" } | { name: Page } | { name: "parent-gate"; changePin?: boolean } | { name: "parent" } | { name: "challenge" }
+type Screen = { name: "home" } | { name: Page } | { name: "parent-gate"; changePin?: boolean } | { name: "parent" } | { name: "challenge"; set: string }
   | { name: "lesson"; lessonId: string; warmups: WarmupRef[] };
 
 const MINUTE_MS = 60_000;
@@ -84,13 +84,13 @@ function Game() {
       return <LessonPlayer key={screen.lessonId} lessonId={screen.lessonId} warmups={screen.warmups} onExit={home}
                            timeUp={limit === "over"} />;
     case "challenge":
-      return <BigChallenge onExit={home} />;
+      return <BigChallenge key={screen.set} setId={screen.set} onExit={home} />;
     case "parent-gate":
       return <ParentGate key={String(screen.changePin)} forceCreate={screen.changePin} onOpen={() => setScreen({ name: "parent" })} onHome={home} />;
     case "parent":
       return <ParentScreen onHome={home} onChangePin={() => setScreen({ name: "parent-gate", changePin: true })} />;
     case "map":
-      return <TopicMap onPlay={learn} onHome={home} onChallenge={() => setScreen({ name: "challenge" })} />;
+      return <TopicMap onPlay={learn} onHome={home} onChallenge={(set) => setScreen({ name: "challenge", set })} />;
     case "collection":
       return <CollectionBook onHome={home} />;
     case "trophies":

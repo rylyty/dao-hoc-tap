@@ -33,9 +33,9 @@ test("mastering a lesson shows a badge toast, fills the trophy hall and brings i
 test("the topic map shows locked lessons with a lock and opens an unlocked one", async ({ page }) => {
   await openFresh(page);
   await page.getByRole("button", { name: "Bản đồ" }).click();
-  await expect(page.getByRole("button", { name: /Bài 3.*đang khoá/ })).toBeDisabled();
-  await expect(page.getByRole("button", { name: /Bài 1.*chưa học/ })).toBeEnabled();
-  await page.getByRole("button", { name: /Bài 1.*chưa học/ }).click();
+  await expect(page.getByRole("button", { name: /^Bài 3:.*đang khoá/ })).toBeDisabled();
+  await expect(page.getByRole("button", { name: /^Bài 1:.*chưa học/ })).toBeEnabled();
+  await page.getByRole("button", { name: /^Bài 1:.*chưa học/ }).click();
   expect((await currentQuestion(page)).id).toMatch(/^g2m-b01-L1-/);
 });
 

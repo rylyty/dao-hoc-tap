@@ -1,4 +1,4 @@
-import { isChallengeUnlocked } from "../challenge/challenge";
+import { challengeSets, isChallengeUnlocked } from "../challenge/challenge";
 import "../challenge/challenge.css";
 import { useGame } from "../store/GameContext";
 import { PageFrame } from "./PageFrame";
@@ -22,13 +22,17 @@ function mark(s: LessonState): string {
 interface TopicMapProps {
   onPlay(lessonId: string): void;
   onHome(): void;
-  onChallenge(): void;
+  onChallenge(setId: string): void;
+}
+
+/** "Chủ đề 1, 2, 3" for a few topics, "Chủ đề 1 đến 7" for more. */
+export function gateWords(n: number): string {
+  return n <= 3 ? `Chủ đề ${Array.from({ length: n }, (_, i) => i + 1).join(", ")}` : `Chủ đề 1 đến ${n}`;
 }
 
 export function TopicMap({ onPlay, onHome, onChallenge }: TopicMapProps) {
   const manifest = useGame((s) => s.manifest)!;
   const progress = useGame((s) => s.save!.progress);
-  const challengeOpen = isChallengeUnlocked(manifest, progress);
   return (
     <PageFrame title="Bản đồ bài học" onHome={onHome}>
       {manifest.topics.map((t) => (
@@ -51,12 +55,15 @@ export function TopicMap({ onPlay, onHome, onChallenge }: TopicMapProps) {
           </ol>
         </section>
       ))}
-      {manifest.papers.length > 0 && (
-        <section className="challenge-gate" aria-label="Thử thách lớn">
-          <button type="button" className="block warm" disabled={!challengeOpen} onClick={onChallenge}>Thử thách lớn</button>
-          <p>{challengeOpen ? "Làm một đề kiểm tra giữa kì, không giới hạn thời gian." : "Giỏi hết Chủ đề 1, 2, 3 để mở."}</p>
-        </section>
-      )}
+      {challengeSets(manifest).map((c) => {
+        const open = isChallengeUnlocked(manifest, progress, c);
+        return (
+          <section key={c.id} className="challenge-gate" aria-label={c.title}>
+            <button type="button" className="block warm" disabled={!open} onClick={() => onChallenge(c.id)}>{c.title}</button>
+            <p>{open ? "Làm một đề kiểm tra 10 điểm, không giới hạn thời gian." : `Giỏi hết ${gateWords(c.gate_topics)} để mở.`}</p>
+          </section>
+        );
+      })}
     </PageFrame>
   );
 }

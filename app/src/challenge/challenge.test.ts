@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  CHALLENGE_BADGE, formatElapsed, formatPoints, isChallengeUnlocked, nextPaper, paperQuestions,
-  parsePaper, questionPoints, recordChallenge, scorePaper, unanswered, type Paper,
+  challengeSets, formatElapsed, formatPoints, isChallengeUnlocked, nextPaper, paperQuestions,
+  parsePaper, questionPoints, recordChallenge, scorePaper, unanswered, type ChallengeSet, type Paper,
 } from "./challenge";
 import { freshState } from "../store/schema";
 import { manifestFixture, mastered } from "../test/fixtures";
@@ -21,14 +21,39 @@ const paper: Paper = parsePaper({
   ],
 });
 const m = { ...manifestFixture(), papers: [{ id: "p1", title: "Đề 1", path: "papers/de-01.json" }, { id: "p2", title: "Đề 2", path: "papers/de-02.json" }] };
+const [mid1] = challengeSets(m);
+const MID: ChallengeSet = { id: "mid1", title: "Thử thách giữa kì 1", gate_topics: 1, badge: "badge-mid1" };
+const END: ChallengeSet = { id: "end1", title: "Thử thách cuối kì 1", gate_topics: 2, badge: "badge-end1" };
+const sets = {
+  ...manifestFixture(), challenges: [MID, END],
+  papers: [{ id: "p1", title: "Đề 1", path: "papers/de-01.json", set: "mid1" }, { id: "p2", title: "Đề 2", path: "papers/de-02.json", set: "mid1" },
+           { id: "e1", title: "Đề cuối kì 1", path: "papers/end1-de-01.json", set: "end1" }],
+};
 const NOW = new Date(2026, 11, 25);
 const allMastered = { L1: mastered(), L2: mastered(), L3: mastered(), L4: mastered() };
 
 describe("Big Challenge", () => {
+  it("reads an older package with papers but no sets as the single mid-term set", () => {
+    expect(challengeSets(m)).toEqual([{ id: "mid1", title: "Thử thách lớn", gate_topics: 3, badge: "badge-mid1" }]);
+    expect(challengeSets({ ...m, papers: [] })).toEqual([]);
+  });
+
+  it("lists only the sets that have papers", () => {
+    expect(challengeSets(sets).map((c) => c.id)).toEqual(["mid1", "end1"]);
+    expect(challengeSets({ ...sets, papers: sets.papers.filter((p) => p.set === "mid1") }).map((c) => c.id)).toEqual(["mid1"]);
+  });
+
   it("unlocks only when the first three topics (all topics here) are mastered and papers exist", () => {
-    expect(isChallengeUnlocked(m, allMastered)).toBe(true);
-    expect(isChallengeUnlocked(m, { ...allMastered, L4: undefined! })).toBe(false);
-    expect(isChallengeUnlocked({ ...m, papers: [] }, allMastered)).toBe(false);
+    expect(isChallengeUnlocked(m, allMastered, mid1)).toBe(true);
+    expect(isChallengeUnlocked(m, { ...allMastered, L4: undefined! }, mid1)).toBe(false);
+    expect(isChallengeUnlocked({ ...m, papers: [] }, allMastered, mid1)).toBe(false);
+  });
+
+  it("opens each set once its own first topics are mastered", () => {
+    const firstTopic = { L1: mastered(), L2: mastered(), L3: mastered() };
+    expect(isChallengeUnlocked(sets, firstTopic, MID)).toBe(true);
+    expect(isChallengeUnlocked(sets, firstTopic, END)).toBe(false);
+    expect(isChallengeUnlocked(sets, allMastered, END)).toBe(true);
   });
 
   it("scores a paper out of its points: choices all-or-nothing, blanks share the question's points", () => {
@@ -46,22 +71,35 @@ describe("Big Challenge", () => {
 
   it("8 points or more earns the badge and one rare block, only the first time; best score is kept", () => {
     const save = freshState(m, NOW);
-    const first = recordChallenge(save, m, "p1", 8.5);
+    const first = recordChallenge(save, m, mid1, "p1", 8.5);
     expect(first.earned).toBe(true);
-    expect(first.save.badges).toContain(CHALLENGE_BADGE);
+    expect(first.save.badges).toContain("badge-mid1");
     expect(first.save.inventory.gold).toBe(1);
     expect(first.save.challenges).toEqual({ p1: 8.5 });
-    const again = recordChallenge(first.save, m, "p1", 7);
+    const again = recordChallenge(first.save, m, mid1, "p1", 7);
     expect(again.earned).toBe(false);
     expect(again.save.inventory.gold).toBe(1);
     expect(again.save.challenges).toEqual({ p1: 8.5 });
-    expect(recordChallenge(save, m, "p1", 7.75).save.badges).not.toContain(CHALLENGE_BADGE);
+    expect(recordChallenge(save, m, mid1, "p1", 7.75).save.badges).not.toContain("badge-mid1");
+  });
+
+  it("each set has its own badge and its own rare block", () => {
+    const won = recordChallenge(freshState(sets, NOW), sets, MID, "p1", 9).save;
+    const both = recordChallenge(won, sets, END, "e1", 8);
+    expect(both.earned).toBe(true);
+    expect(both.save.badges).toEqual(expect.arrayContaining(["badge-mid1", "badge-end1"]));
+    expect(both.save.inventory.gold).toBe(2);
   });
 
   it("offers a paper he has not tried, then the one with his lowest best score", () => {
-    expect(nextPaper(m, {})?.id).toBe("p1");
-    expect(nextPaper(m, { p1: 6 })?.id).toBe("p2");
-    expect(nextPaper(m, { p1: 6, p2: 9 })?.id).toBe("p1");
+    expect(nextPaper(m, {}, mid1)?.id).toBe("p1");
+    expect(nextPaper(m, { p1: 6 }, mid1)?.id).toBe("p2");
+    expect(nextPaper(m, { p1: 6, p2: 9 }, mid1)?.id).toBe("p1");
+  });
+
+  it("offers only papers of the chosen set", () => {
+    expect(nextPaper(sets, {}, END)?.id).toBe("e1");
+    expect(nextPaper(sets, { p1: 3, p2: 4 }, MID)?.id).toBe("p1");
   });
 
   it("shows points with a Vietnamese decimal comma and time as minutes:seconds", () => {
