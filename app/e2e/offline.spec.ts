@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 const PREVIEW = "http://localhost:4174/";
-/** Installing precaches the whole content package (~1600 files) before the worker takes over. */
-const INSTALL_TIMEOUT_MS = 240_000;
+/** Installing precaches the whole content package (~8,600 files for all 75 lessons) before the worker takes over;
+ * headless WebKit caches about 35 files a second from the preview server, so this takes about 4½ minutes. */
+const INSTALL_TIMEOUT_MS = 420_000;
 
 test("after one visit the app opens the island and a lesson with no network", async ({ page, context }) => {
   test.setTimeout(INSTALL_TIMEOUT_MS);

@@ -23,8 +23,8 @@ test("mastering a lesson shows a badge toast, fills the trophy hall and brings i
   await page.getByRole("button", { name: "Về nhà" }).click();
   await expect(page.getByRole("list", { name: "Bạn trên đảo" })).toContainText("Vịt Vàng");
   await page.getByRole("button", { name: "Phòng cúp" }).click();
-  await expect(page.getByRole("listitem").filter({ hasText: "Bài 4" })).toHaveAttribute("data-earned", "true");
-  await expect(page.getByRole("listitem").filter({ hasText: "Bài 5" })).toHaveAttribute("data-earned", "false");
+  await expect(page.getByRole("listitem").filter({ hasText: /Bài 4(?!\d)/ })).toHaveAttribute("data-earned", "true");
+  await expect(page.getByRole("listitem").filter({ hasText: /Bài 5(?!\d)/ })).toHaveAttribute("data-earned", "false");
   await page.getByRole("button", { name: "Về nhà" }).click();
   await page.getByRole("button", { name: "Bộ sưu tập" }).click();
   await expect(page.getByRole("listitem").filter({ hasText: "Vịt Vàng" })).toHaveAttribute("data-found", "true");
