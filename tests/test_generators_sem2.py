@@ -16,7 +16,8 @@ TOPIC10 = [f"g2-math-b{n}" for n in range(48, 55)]
 TOPIC11 = [f"g2-math-b{n}" for n in range(55, 59)]
 TOPIC12 = [f"g2-math-b{n}" for n in range(59, 64)]
 TOPIC13_ = [f"g2-math-b{n}" for n in range(64, 68)]
-SEM2 = TOPIC8 + TOPIC9 + TOPIC10 + TOPIC11 + TOPIC12 + TOPIC13_
+TOPIC14 = [f"g2-math-b{n}" for n in range(68, 76)]
+SEM2 = TOPIC8 + TOPIC9 + TOPIC10 + TOPIC11 + TOPIC12 + TOPIC13_ + TOPIC14
 TYPEABLE = re.compile(r"^(\d{1,3}|[<>=])$")
 
 
@@ -292,3 +293,25 @@ def test_topic13_answers_are_right(lesson: str, level: int) -> None:
         got = spec["answer"] if spec["type"] == "gapfill" else [spec["choices"][spec["answer"]]]
         assert got == [want], (spec["prompt"], got, want)
         assert spec.get("prompt_fig") or spec["check"][0] == "chance", spec["prompt"]  # data questions show the data
+
+
+# ── Topic 14: year-end review lessons draw only from what they review ───────
+TOPIC14_SOURCES = {
+    "g2-math-b68": {49, 50, 51, 52, 53}, "g2-math-b69": {13, 14, 19, 20, 21, 22, 23, 24},
+    "g2-math-b70": {59, 60, 61, 62}, "g2-math-b71": {38, 39, 40, 42, 43, 44},
+    "g2-math-b72": {26, 28, 46, 47}, "g2-math-b73": {15, 16, 17, 18, 29, 30, 31, 32, 55, 56, 57},
+    "g2-math-b74": {64, 65, 66}, "g2-math-b75": {26, 40, 51, 55, 60, 62}}
+
+
+@pytest.mark.parametrize("lesson", sorted(TOPIC14_SOURCES))
+@pytest.mark.parametrize("level", LEVELS)
+def test_year_end_review_draws_from_reviewed_lessons_and_skills(lesson: str, level: int) -> None:
+    from content_common import DATA, load_json
+    topic = load_json(DATA / "grade2" / "math" / "topic.json")
+    allowed = next(set(les["skills"]) for t in topic["topics"] for les in t["lessons"] if les["id"] == lesson)
+    seen = set()
+    for spec in specs(lesson, level, 80):
+        src = int(spec["from"][1:])
+        assert src in TOPIC14_SOURCES[lesson] and set(spec["skills"]) <= allowed, (lesson, spec["from"], spec["skills"])
+        seen.add(src)
+    assert len(seen) >= 2, (lesson, seen)

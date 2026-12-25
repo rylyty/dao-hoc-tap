@@ -50,4 +50,4 @@ def register(lesson: str, version: int, levels: dict[int, LevelFn]) -> LevelGene
 
 
 # Importing the topic modules registers their generators.
-from generators import cd01, cd02, cd03, cd04, cd05, cd06, cd07, cd08, cd09, cd10, cd11, cd12, cd13  # noqa: E402,F401
+from generators import cd01, cd02, cd03, cd04, cd05, cd06, cd07, cd08, cd09, cd10, cd11, cd12, cd13, cd14  # noqa: E402,F401
