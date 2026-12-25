@@ -4,6 +4,7 @@ import { pickWarmups, type WarmupRef } from "./engine/picker";
 import { nextLesson } from "./engine/unlock";
 import { dateKey, limitState, minutesUsed } from "./engine/dailyLimit";
 import { LIMIT_WARNING_MIN } from "./engine/tuning";
+import { BigChallenge } from "./challenge/BigChallenge";
 import { CollectionBook } from "./home/CollectionBook";
 import { Goodbye } from "./home/Goodbye";
 import { Home, type Page } from "./home/Home";
@@ -18,7 +19,7 @@ import { createGame } from "./store/game";
 import { GameProvider, useGame, useGameStore, type GameStore } from "./store/GameContext";
 import { migrate } from "./store/schema";
 
-type Screen = { name: "home" } | { name: Page } | { name: "parent-gate"; changePin?: boolean } | { name: "parent" }
+type Screen = { name: "home" } | { name: Page } | { name: "parent-gate"; changePin?: boolean } | { name: "parent" } | { name: "challenge" }
   | { name: "lesson"; lessonId: string; warmups: WarmupRef[] };
 
 const MINUTE_MS = 60_000;
@@ -73,7 +74,7 @@ function Game() {
     ? <p className="limit-banner" role="status">Còn {Math.min(left, LIMIT_WARNING_MIN)} phút nữa là hết giờ hôm nay.</p>
     : null;
   const parentDoor = () => setScreen({ name: "parent-gate" });
-  if (limit === "over" && !parentScreens && screen.name !== "lesson") return <Goodbye onParent={parentDoor} />;
+  if (limit === "over" && !parentScreens && screen.name !== "lesson" && screen.name !== "challenge") return <Goodbye onParent={parentDoor} />;
   return <>{banner}{renderScreen()}</>;
 
   function renderScreen() {
@@ -81,12 +82,14 @@ function Game() {
     case "lesson":
       return <LessonPlayer key={screen.lessonId} lessonId={screen.lessonId} warmups={screen.warmups} onExit={home}
                            timeUp={limit === "over"} />;
+    case "challenge":
+      return <BigChallenge onExit={home} />;
     case "parent-gate":
       return <ParentGate key={String(screen.changePin)} forceCreate={screen.changePin} onOpen={() => setScreen({ name: "parent" })} onHome={home} />;
     case "parent":
       return <ParentScreen onHome={home} onChangePin={() => setScreen({ name: "parent-gate", changePin: true })} />;
     case "map":
-      return <TopicMap onPlay={learn} onHome={home} />;
+      return <TopicMap onPlay={learn} onHome={home} onChallenge={() => setScreen({ name: "challenge" })} />;
     case "collection":
       return <CollectionBook onHome={home} />;
     case "trophies":

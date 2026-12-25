@@ -1,3 +1,5 @@
+import { isChallengeUnlocked } from "../challenge/challenge";
+import "../challenge/challenge.css";
 import { useGame } from "../store/GameContext";
 import { PageFrame } from "./PageFrame";
 import { lessonState, type LessonState } from "./progressView";
@@ -17,9 +19,16 @@ function mark(s: LessonState): string {
 }
 
 /** The textbook as a path of stepping stones, topic by topic. */
-export function TopicMap({ onPlay, onHome }: { onPlay(lessonId: string): void; onHome(): void }) {
+interface TopicMapProps {
+  onPlay(lessonId: string): void;
+  onHome(): void;
+  onChallenge(): void;
+}
+
+export function TopicMap({ onPlay, onHome, onChallenge }: TopicMapProps) {
   const manifest = useGame((s) => s.manifest)!;
   const progress = useGame((s) => s.save!.progress);
+  const challengeOpen = isChallengeUnlocked(manifest, progress);
   return (
     <PageFrame title="Bản đồ bài học" onHome={onHome}>
       {manifest.topics.map((t) => (
@@ -42,6 +51,12 @@ export function TopicMap({ onPlay, onHome }: { onPlay(lessonId: string): void; o
           </ol>
         </section>
       ))}
+      {manifest.papers.length > 0 && (
+        <section className="challenge-gate" aria-label="Thử thách lớn">
+          <button type="button" className="block warm" disabled={!challengeOpen} onClick={onChallenge}>Thử thách lớn</button>
+          <p>{challengeOpen ? "Làm một đề kiểm tra giữa kì, không giới hạn thời gian." : "Giỏi hết Chủ đề 1, 2, 3 để mở."}</p>
+        </section>
+      )}
     </PageFrame>
   );
 }

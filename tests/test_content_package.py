@@ -163,3 +163,18 @@ def test_mark_rejects_unknown_status_and_lesson(tmp_path: Path) -> None:
         review_samples.mark(tmp_path / "r.json", "g2-math-b07", "great", "")
     with pytest.raises(ValueError):
         review_samples.mark(tmp_path / "r.json", "g2-math-b99", "reviewed", "")
+
+
+def test_package_carries_mid_term_papers_with_their_images(built: tuple[Path, dict]) -> None:
+    out, manifest = built
+    assert [p["id"] for p in manifest["papers"]] == ["g2-math-mid1-de01", "g2-math-mid1-de02", "g2-math-mid1-de03"]
+    for ref in manifest["papers"]:
+        paper = json.loads((out / ref["path"]).read_text(encoding="utf-8"))
+        assert paper["image_root"] == ""
+        assert ref["title"] == paper["title"] and ref["total_points"] == 10.0
+        points = sum(q["points"] for s in paper["sections"] for q in s["questions"])
+        assert points == pytest.approx(10.0)
+        for s in paper["sections"]:
+            for q in s["questions"]:
+                for img in q["prompt"]["images"] + q["solution"]["images"]:
+                    assert (out / img["src"]).is_file(), img["src"]

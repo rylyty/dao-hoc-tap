@@ -1,0 +1,20 @@
+.challenge .elapsed { font-weight: 800; font-size: var(--text-s); background: var(--cloud); padding: 0.4rem 0.9rem; border-radius: 999px; }
+.challenge-intro, .challenge-result { display: grid; justify-items: center; gap: 0.6rem; text-align: center; }
+.challenge-intro p, .challenge-result > p { margin: 0; max-width: 32rem; font-size: var(--text-m); }
+.paper-dots { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0 0 1rem; padding: 0; }
+.paper-dots button {
+  width: 44px; height: 44px; border-radius: 12px; border: 3px solid var(--ink); background: var(--cloud);
+  font: inherit; font-weight: 800; color: var(--ink); cursor: pointer;
+}
+.paper-dots button[aria-current="step"] { background: var(--honey); }
+.paper-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.paper-review { list-style: none; margin: 1rem 0; padding: 0; width: 100%; max-width: 40rem; text-align: left; display: grid; gap: 0.5rem; }
+.paper-review > li { padding: 0.6rem 0.9rem; border-radius: 14px; background: #eaf7e4; }
+.paper-review > li.missed { background: #fff6dc; }
+.paper-review p { margin: 0; font-size: 1.05rem; }
+.paper-review summary { cursor: pointer; font-weight: 800; }
+.challenge-gate { margin-top: 2rem; display: grid; justify-items: center; gap: 0.5rem; text-align: center; }
+.challenge-gate .block { min-height: 72px; font-size: var(--text-l); padding: 0 2rem; }
+.challenge-gate p { margin: 0; font-size: var(--text-s); }
+.paper-confirm { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: 18px; background: var(--cloud); text-align: center; }
+.paper-confirm p { margin: 0 0 0.75rem; font-size: var(--text-m); font-weight: 700; }

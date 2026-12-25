@@ -49,3 +49,12 @@ describe("progress views", () => {
     expect(mascotLine(m, { ...save(), recoveredFromError: true }).text).toMatch(/bắt đầu lại/);
   });
 });
+
+describe("Big Challenge badge", () => {
+  it("is on the trophy shelf when the content has papers", () => {
+    const m = { ...manifestFixture(), papers: [{ id: "p1", title: "Đề 1", path: "papers/de-01.json" }] };
+    const b = badgeShelf(m, ["badge-mid1"]).find((x) => x.id === "badge-mid1");
+    expect(b).toMatchObject({ title: "Thử thách lớn", big: true, earned: true });
+    expect(badgeShelf(manifestFixture(), []).some((x) => x.id === "badge-mid1")).toBe(false);
+  });
+});

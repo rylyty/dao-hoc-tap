@@ -39,6 +39,8 @@ export interface SaveState {
   /** Extra minutes granted by the parent, per local date. */
   extraMinutes: Record<string, number>;
   reported: string[];
+  /** Big Challenge: best score per paper id. */
+  challenges: Record<string, number>;
   contentVersion: string;
   persistRequested: boolean;
   /** Not saved meaningfully: true when the stored record was unreadable and a fresh state replaced it. */
@@ -53,7 +55,7 @@ export function freshState(m: Manifest, now: Date): SaveState {
     inventory: Object.fromEntries(m.starter_blocks.map((b) => [b, STARTER_BLOCKS_EACH])),
     stars: 0, badges: [], creatures: [], landPatches: ["start"], island: {},
     settings: { dailyLimitMin: null, pinHash: null, pinSalt: null, readAloud: true, sound: true },
-    usage: {}, extraMinutes: {}, reported: [], contentVersion: m.content_version,
+    usage: {}, extraMinutes: {}, reported: [], challenges: {}, contentVersion: m.content_version,
     persistRequested: false, recoveredFromError: false,
   };
 }

@@ -22,7 +22,9 @@ export function badgeShelf(m: Manifest, earned: string[]): BadgeItem[] {
   return m.topics.flatMap((t) => [
     { id: `badge-${t.id}`, title: `Chủ đề ${t.number}`, detail: t.title, big: true, earned: has.has(`badge-${t.id}`), topic: t.number },
     ...t.lessons.map((l) => ({ id: `badge-${l.id}`, title: `Bài ${l.number}`, detail: l.title, big: false, earned: has.has(`badge-${l.id}`), topic: t.number })),
-  ]);
+  ]).concat(m.papers.length > 0
+    ? [{ id: "badge-mid1", title: "Thử thách lớn", detail: "Đạt 8 điểm trở lên", big: true, earned: has.has("badge-mid1"), topic: m.topics.length + 1 }]
+    : []);
 }
 
 export interface CreatureItem { id: string; name: string; color: string; skill: string; found: boolean }

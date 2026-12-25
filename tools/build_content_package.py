@@ -28,6 +28,8 @@ POOL_SIZE = 50
 MIN_POOL = 20          # a pool may come out smaller than asked when its question space is small
 MAX_REROLLS = 60
 REVIEW_STATUSES = ("reviewed", "needs-fix", "draft")
+PAPERS_DIR = DATA / "grade2" / "math" / "exams" / "mid1"
+SOURCE_IMG = DATA / "grade2" / "math"
 SOURCE_REF = "Learning Island – original question, aligned to Toán 2 (Kết nối tri thức)"
 
 STARTER_BLOCKS = ["grass", "dirt", "wood"]
@@ -114,6 +116,19 @@ def skills_with_creatures(topics: list[dict], used: set[str]) -> list[dict]:
     return out
 
 
+def package_papers() -> tuple[list[dict], dict[str, dict], set[str]]:
+    """The mid-term papers for the Big Challenge: manifest refs, files by package path, image paths they use."""
+    refs, files, images = [], {}, set()
+    for src in sorted(PAPERS_DIR.glob("de-*.json")):
+        paper = {**load_json(src), "image_root": ""}
+        path = f"papers/{src.name}"
+        refs.append({"id": paper["id"], "title": paper["title"], "path": path, "total_points": paper["total_points"]})
+        files[path] = paper
+        images |= {img["src"] for s in paper["sections"] for q in s["questions"]
+                   for img in q["prompt"]["images"] + q["solution"]["images"]}
+    return refs, files, images
+
+
 def build_package(out: Path, size: int = POOL_SIZE, ledger: dict | None = None,
                   generators: dict[str, LessonGenerator] | None = None) -> tuple[dict, list[str]]:
     """Generate, validate and (if valid) write the package to `out`. Returns (manifest, errors)."""
@@ -157,10 +172,11 @@ def build_package(out: Path, size: int = POOL_SIZE, ledger: dict | None = None,
             topics_out.append({"id": t["id"], "number": t["number"], "title": t["title"],
                                "block_type": TOPIC_BLOCKS.get(t["id"], RARE_BLOCK), "lessons": lessons_out})
     skills = skills_with_creatures(topics, used_skills)
+    paper_refs, paper_files, paper_images = package_papers()
     digest = hashlib.sha256(json.dumps(pools, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
     manifest = {"schema_version": 1, "content_version": digest, "subject": "math", "grade": 2,
                 "title": "Toán 2", "starter_blocks": STARTER_BLOCKS, "rare_block": RARE_BLOCK,
-                "block_types": BLOCK_TYPES, "skills": skills, "topics": topics_out, "papers": [],
+                "block_types": BLOCK_TYPES, "skills": skills, "topics": topics_out, "papers": paper_refs,
                 "missing_lessons": missing}
     lesson_skills = {les["id"]: set(les["skills"]) for t in topics_out for les in t["lessons"]}
     for pool in pools.values():
@@ -171,13 +187,15 @@ def build_package(out: Path, size: int = POOL_SIZE, ledger: dict | None = None,
     if errors:
         return manifest, errors
     if out.exists():
-        for sub in ("pools", "img"):
+        for sub in ("pools", "img", "papers"):
             shutil.rmtree(out / sub, ignore_errors=True)
     (out / "img").mkdir(parents=True, exist_ok=True)
     for name, doc in written.items():
         (out / "img" / name).write_text(doc, encoding="utf-8")
-    for path, pool in pools.items():
-        write_json(out / path, pool)
+    for src in paper_images:
+        shutil.copyfile(SOURCE_IMG / src, out / src)
+    for path, doc in {**pools, **paper_files}.items():
+        write_json(out / path, doc)
     write_json(out / "manifest.json", manifest)
     check_package(out, set(), errors)  # images and references, now that files exist
     return manifest, errors

@@ -258,6 +258,16 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   change PIN. The app counts a minute every 60 s while on screen; at ≤ 5 min left a banner warns; at the limit the
   question on screen is finished, then `Goodbye` (Mây: "Hẹn con ngày mai nhé!") stays until the next local day or
   extra minutes.
+- `app/src/challenge/` (Big Challenge): the content package copies `exams/mid1/de-*.json` to `papers/` (image root
+  "", their SVGs into `img/`) and lists them in `manifest.papers` with `total_points`. The map shows a
+  "Thử thách lớn" stone, disabled ("Giỏi hết Chủ đề 1, 2, 3 để mở.") until the first three topics are mastered.
+  It offers an untried paper, else the one with the lowest best score. Questions go one at a time with numbered
+  dots to jump between them; no time limit, only elapsed time is shown. Choices score all-or-nothing; a gap-fill
+  question's points are shared equally among its blanks. Handing in with untouched questions asks first ("Làm
+  tiếp" jumps to the first one). The result shows the score out of 10 (decimal comma), the time, and each
+  question's points with its worked steps when points were lost. ≥ 8 points the first time → `badge-mid1` (on the
+  trophy shelf as "Thử thách lớn") and 1 rare gold block; the best score per paper is saved (`challenges`). A
+  daily limit reached mid-paper lets him hand it in first.
 - `app/src/content/manifest.ts`: package types (JSON keys kept snake_case), `parseManifest`/`parsePool` shape checks,
   `loadManifest`/`loadPool` from `CONTENT_BASE`.
 
