@@ -23,5 +23,9 @@ test("after one visit the app opens the island and a lesson with no network", as
   await expect(page.locator(".island-canvas[data-ready='true']")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Học ▶" }).click();
   await expect(page.getByTestId("question")).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(".prompt-image").first().or(page.locator(".prompt-text"))).toBeVisible();
+  await expect(page.locator(".prompt-text")).toBeVisible();
+  // level-1 questions always have a picture: it must come from the offline cache too
+  const picture = page.locator(".prompt-image").first();
+  await expect(picture).toBeVisible();
+  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
 });

@@ -72,6 +72,7 @@ export function LessonPlayer({ lessonId, warmups, onExit, fetchPool = loadPool, 
       setCurrent({ target, question, imageRoot: pool.image_root });
       setResponse(emptyResponse(question));
       setActive(0);
+      checking.current = false; // a new question on screen: "Kiểm tra" works again
       setPhase({ name: "question" });
     } catch {
       setPhase({ name: "error", message: "Không tải được câu hỏi. Kiểm tra mạng rồi thử lại." });
@@ -94,7 +95,7 @@ export function LessonPlayer({ lessonId, warmups, onExit, fetchPool = loadPool, 
     const { target, question } = current;
     const outcome = await store.getState().answer({
       lessonId: target.lesson, questionId: question.id, correct, hint: target.hint, warmup: target.warmup,
-    }).finally(() => { checking.current = false; });
+    }).catch((e: unknown) => { checking.current = false; throw e; });
     if (!target.warmup) setResults((r) => [...r, correct]);
     setSession((s) => afterAnswer(s, target.warmup));
     setPhase({ name: "feedback", correct, outcome });

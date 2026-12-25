@@ -217,18 +217,24 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   left) | over.
 - `app/src/store/`: `schema.ts` (`SaveState` v1: profile, progress, mistakes, review, seen, inventory, stars,
   badges, creatures, landPatches, island voxels, settings {dailyLimitMin, pinHash, pinSalt, readAloud, sound},
-  usage, extraMinutes, reported; `migrate` never throws: unreadable record → fresh state + `recoveredFromError`,
-  missing fields → defaults, question ids of lessons no longer in the content dropped); `db.ts` (IndexedDB
-  `learning-island/state/save`, `requestPersistence` once); `game.ts` (zustand vanilla store: `answer` applies
+  usage, extraMinutes, reported, challenges, lessonVersions; `migrate` never throws: unreadable record → fresh
+  state + `recoveredFromError`, missing or malformed fields → defaults (bad progress entries, non-number counts,
+  non-string ids are dropped), question ids of lessons no longer in the content dropped, and a lesson whose
+  generator version changed loses its seen/mistake/reported ids, since ids are reused across versions); `db.ts`
+  (IndexedDB `learning-island/state/save`; `loadSave` keeps an unreadable record under `unreadable-<time>` before
+  the fresh state replaces it; `requestPersistence` once); `game.ts` (zustand vanilla store: `answer` applies
   mastery + rewards + mistakes + seen and saves before resolving; warm-ups never change progress, a wrong one marks
-  the lesson for review; `tick` counts a minute; `commit` saves any change).
+  the lesson for review, and warm-ups draw from review lessons first; a correct answer in a mastered lesson
+  clears its review mark; `tick` counts a minute; `commit` saves any change).
 - `app/src/lesson/` (screens): `LessonPlayer` runs a session = warm-ups (2, from mastered lessons, first visit
   of the session only) then rounds of 5 lesson questions; after each round "Học tiếp" or "Đi xây đảo". Gap-fill
   blanks `[ ]` render inline: digit blanks are inputs fed by an on-screen `NumberPad` (iPad keyboard suppressed,
   digits only, ≤ 3), sign blanks take `SignButtons` (>, <, =); multiple choice = `ChoiceInput`. Answers are
   checked by `answer.ts` (`checkAnswer`, leading zeros/spaces ignored). Wrong → worked steps + solution picture,
-  then always a new question (no retry). Step-back shows the level-1 picture; when a level-1 prompt has no
-  picture, its solution picture is the hint. `speech.ts` reads the prompt in vi-VN (rate 0.85, device voice
+  then always a new question (no retry). "Kiểm tra" ignores a second tap while the answer is saved. Every
+  level-1 question has a prompt picture that hides the answer (rods without counts, "?" on the number line, a
+  blank result box, the asked term circled); the step-back hint is that picture. The solution picture appears only
+  after answering. `speech.ts` reads the prompt in vi-VN (rate 0.85, device voice
   preferred; signs/blanks read as words), automatically when `settings.readAloud`, and via the 🔊 button.
 - Look: sky gradient, white cloud card, chunky "block" buttons that press down (Baloo 2, self-hosted via
   @fontsource, Vietnamese subset); round progress = 5 block slots (green = right, honey = tried).
@@ -251,11 +257,13 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   blocks there). Mây also appears in answer feedback (happy / kind).
 - `app/src/parent/` + daily limit: "Bố mẹ" (home and goodbye) opens `ParentGate`: first visit creates a 4-digit
   PIN (typed twice), stored only as salted SHA-256 (SubtleCrypto, 16-byte random salt); a wrong PIN is refused;
-  "Quên mã PIN?" explains and erases all data only after "Xoá toàn bộ dữ liệu". `ParentScreen`: daily limit (off /
+  "Quên mã PIN?" explains and erases all data only after an adult check (a × b with both factors 6–9, typed
+  on the keyboard) and "Xoá toàn bộ dữ liệu". `ParentScreen`: daily limit (off /
   15–60 min) and "+10 phút hôm nay"; every lesson's state with its wrong questions (prompt + worked steps) and
   "Báo câu này sai" (reported questions never appear again); minutes for the last 14 days; bonus blocks of any
-  unlocked type; backup to a JSON file (`dao-hoc-tap-YYYY-MM-DD.json`) and restore (validated, replaces all);
-  change PIN. The app counts a minute every 60 s while on screen; at ≤ 5 min left a banner warns; at the limit the
+  unlocked type; backup to a JSON file (`dao-hoc-tap-YYYY-MM-DD.json`) and restore (validated, replaces all but
+  keeps the PIN in use now); change PIN. The app counts a minute every 60 s while a child screen is visible (not
+  the parent area, not the goodbye screen); at ≤ 5 min left a banner warns; at the limit the
   question on screen is finished, then `Goodbye` (Mây: "Hẹn con ngày mai nhé!") stays until the next local day or
   extra minutes.
 - `app/src/challenge/` (Big Challenge): the content package copies `exams/mid1/de-*.json` to `papers/` (image root

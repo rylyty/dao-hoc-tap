@@ -30,9 +30,9 @@ All 15 plan tasks are built and tested. Every feature row in `feature_list.md` f
   - Works offline after the first visit (it precaches about 8 MB). It has a home-screen icon and installs from
     Safari.
 - **Tests at the end:**
-  - pytest: 1909 passed.
-  - Vitest: 106 passed.
-  - Playwright (WebKit, iPad 820×1180): 20 passed, including the offline launch.
+  - pytest: 1913 passed.
+  - Vitest: 120 passed.
+  - Playwright (WebKit, iPad 820×1180): 21 passed, including the offline launch.
 
 ## How to run
 - `cd app && npm install && npm run content`, then `npm run dev` and open the printed address.
@@ -40,8 +40,20 @@ All 15 plan tasks are built and tested. Every feature row in `feature_list.md` f
 - Deploy and install on the iPad: `docs/deploy.md`. Playtest checklist: `docs/playtest.md`.
 
 ## Remaining
-- Final whole-branch review by a fresh reviewer, then one fix pass (in progress at the time of writing; the
-  result is reported in the final message).
+- Final whole-branch review: done. No critical findings. All 9 important findings are fixed, each with a test
+  that failed first:
+  1. Erasing everything after a forgotten PIN now needs an adult sum.
+  2. Restoring a backup keeps the current PIN.
+  3. Goodbye and parent-screen minutes no longer count as play.
+  4. A double tap on "Kiểm tra" counts once.
+  5. Every level-1 question has an answer-hidden picture, and the hint never shows the solution.
+  6. The review mark now picks the warm-ups.
+  7. An unreadable save is kept aside instead of being overwritten.
+  8. A generator version bump clears that lesson's old question ids.
+  9. Malformed saves and backups are repaired instead of crashing the app.
+
+  12 minor findings are deferred. The full list, with every ruling made on your behalf, is in
+  `docs/superpowers/plans/2026-12-24-learning-island-rulings.md`.
 - Merge or PR: waiting for your review; nothing has been pushed.
 - Later versions: topics 4+ (new generators), blueprints, sound effects, spaced review beyond warm-ups, more than
   one child per iPad.
@@ -59,10 +71,10 @@ All 15 plan tasks are built and tested. Every feature row in `feature_list.md` f
 - Progress stays on the iPad (IndexedDB) with backup/restore files; no backend in v1 (your choice).
 - He starts at topic 1 as revision before the exam (your choice).
 - Claude built everything in one session; you review later (your choice).
-- The implementer's rulings on the plan are listed in `.superpowers/sdd/2026-12-24-learning-island/progress.md`
-  (lines with "Ruling:"), and are summarised in the final message. Examples:
+- The implementer's rulings on the plan are in `docs/superpowers/plans/2026-12-24-learning-island-rulings.md`. Examples:
   - The home screen is the island.
   - A slow press on the ground still places a block.
+  - Generators b01–b06, b08, b10, b12 and b14 are now version 2, so their questions were regenerated.
   - Gap-fill points are shared per blank.
   - The Big Challenge reward is given once.
   - "Báo câu này sai" lives in the parent area.
