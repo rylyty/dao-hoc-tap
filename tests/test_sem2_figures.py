@@ -151,3 +151,30 @@ def test_ball_bag_holds_the_given_balls() -> None:
     doc, _, _ = D.ball_bag("b", {"đỏ": 3, "xanh": 2})
     parses(doc)
     assert doc.count('class="ball"') == 5 and doc.count('data-colour="đỏ"') == 3
+
+
+# ── Lengths on a ruler (topic 11) ───────────────────────────────────────────
+import svg_length as L  # noqa: E402
+
+
+def test_ruler_marks_every_unit_and_hides_the_length() -> None:
+    doc, w, h = L.measure("r", 7, "dm", "băng giấy")
+    parses(doc)
+    assert doc.count('class="tick"') == 11  # 0 to 10, one past the ribbon at least
+    assert 'class="ribbon"' in doc and "băng giấy" in desc(doc).lower() and "7" not in desc(doc)
+    assert w > 0 and h > 0
+    solved, _, _ = L.measure("r", 7, "dm", "băng giấy", solved=True)
+    assert "7 dm" in solved
+
+
+def test_ruler_ribbon_ends_at_the_length_mark() -> None:
+    doc, _, _ = L.measure("r", 4, "cm", "bút chì")
+    ticks = [float(x) for x in re.findall(r'class="tick" x1="([\d.]+)"', doc)]
+    ribbon = re.search(r'class="ribbon" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', doc)
+    assert float(ribbon.group(1)) == ticks[0] and float(ribbon.group(1)) + float(ribbon.group(2)) == ticks[4]
+
+
+@pytest.mark.parametrize("length, unit", [(0, "dm"), (11, "dm"), (3, "mm")])
+def test_ruler_refuses_lengths_and_units_it_cannot_draw(length: int, unit: str) -> None:
+    with pytest.raises(ValueError):
+        L.measure("r", length, unit, "băng giấy")

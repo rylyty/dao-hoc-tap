@@ -13,7 +13,8 @@ from generators import GENERATORS  # noqa: E402  (path set by generator_checks)
 TOPIC8 = [f"g2-math-b{n}" for n in range(37, 46)]
 TOPIC9 = ["g2-math-b46", "g2-math-b47"]
 TOPIC10 = [f"g2-math-b{n}" for n in range(48, 55)]
-SEM2 = TOPIC8 + TOPIC9 + TOPIC10
+TOPIC11 = [f"g2-math-b{n}" for n in range(55, 59)]
+SEM2 = TOPIC8 + TOPIC9 + TOPIC10 + TOPIC11
 TYPEABLE = re.compile(r"^(\d{1,3}|[<>=])$")
 
 
@@ -137,3 +138,58 @@ def test_topic10_answers_are_right(lesson: str, level: int) -> None:
         if spec["check"][0] == "pick" and spec["check"][2] not in ("max", "min"):
             step = 100 if spec["check"][2] == "round-hundred" else 10
             assert sum(int(c) % step == 0 for c in spec["choices"]) == 1, spec["choices"]
+
+
+# ── Topic 11: lengths and money, recomputed from the question ──────────────
+CM = {"cm": 1, "dm": 10, "m": 100, "km": 100_000}
+NOTES = (100, 200, 500, 1000)
+
+
+def topic11_expected(check: tuple) -> str:
+    kind, *a = check
+    if kind == "measure":
+        return str(a[0])
+    if kind == "convert":
+        amount, frm, to = a
+        assert amount * CM[frm] % CM[to] == 0
+        return str(amount * CM[frm] // CM[to])
+    if kind == "sign":
+        x, ux, y, uy = a
+        x, y = x * CM.get(ux, 1), y * CM.get(uy, 1)
+        return ">" if x > y else "<" if x < y else "="
+    if kind == "calc":
+        x, op, y = a
+        assert op in "+-"
+        return str(x + y if op == "+" else x - y)
+    if kind == "sum":
+        assert all(v in NOTES for v in a[0])
+        return str(sum(a[0]))
+    if kind == "count":
+        total, note = a
+        assert note in NOTES and total % note == 0
+        return str(total // note)
+    if kind == "unit":
+        return a[0]
+    if kind == "max_note":
+        return f"{max(a[0])} đồng"
+    raise AssertionError(check)
+
+
+@pytest.mark.parametrize("lesson", TOPIC11)
+@pytest.mark.parametrize("level", LEVELS)
+def test_topic11_answers_are_right(lesson: str, level: int) -> None:
+    for spec in specs(lesson, level, 60):
+        want = topic11_expected(spec["check"])
+        if spec["type"] == "gapfill":
+            assert spec["answer"] == [want], (spec["prompt"], spec["answer"], want)
+        else:
+            assert spec["choices"][spec["answer"]] == want, (spec["prompt"], spec["choices"], want)
+            assert spec["choices"].count(want) == 1
+
+
+def test_topic11_unit_questions_offer_every_unit_once() -> None:
+    for lesson in ("g2-math-b57", "g2-math-b58"):
+        for level in LEVELS:
+            for spec in specs(lesson, level, 80):
+                if spec["check"][0] == "unit":
+                    assert sorted(spec["choices"]) == sorted(CM), spec["choices"]
