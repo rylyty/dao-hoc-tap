@@ -1,6 +1,6 @@
 # Session handoff — Learning Island
 
-Last updated: 2026-12-25 · Branch: `feat/semester-1` (from `main` 7b638d5) · Not pushed, not merged, not deployed.
+Last updated: 2026-12-25 · Merged into `main` locally (fast-forward; `feat/semester-1` deleted) · Not pushed, not deployed.
 
 ## Round 2: all of semester 1 (topics 4–7)
 
@@ -41,9 +41,10 @@ topics 4–7 (Bài 19–36) and end-of-semester-1 practice papers. Semester 2 (t
   visit after the update.
 
 ### Remaining
-- Your review of the branch, then merge or PR: I need your OK before merging or pushing.
+- Merged into `main` locally at your request; the full suite passed on `main` (pytest 3646, Vitest 128, Playwright
+  22). A read-aloud browser test failed twice in full runs: it gave up when a round had no typed blank. Fixed
+  in the test. Pushing `main` to GitHub (now 14 commits ahead): needs your OK.
 - Deploy semester 1 to https://dao-hoc-tap.netlify.app: I need your OK. The live site still has topics 1–3.
-- Pushing `main` commit 7b638d5 (the deploy record) to GitHub: still waiting for your answer.
 - Semester 2 (topics 8–14, Bài 37–75) and its papers.
 - 8 minor review findings are deferred; they are listed in the rulings file.
 
