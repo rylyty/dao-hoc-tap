@@ -15,7 +15,7 @@ import { SignButtons } from "./SignButtons";
 import { speak } from "./speech";
 import "./lesson.css";
 
-export type ExitReason = "home" | "build";
+export type ExitReason = "home" | "build" | "time-up";
 
 interface LessonPlayerProps {
   lessonId: string;
@@ -23,6 +23,8 @@ interface LessonPlayerProps {
   onExit(reason: ExitReason): void;
   fetchPool?: (path: string) => Promise<Pool>;
   rng?: () => number;
+  /** Today's time is used up: the question on screen is finished, then the player leaves instead of going on. */
+  timeUp?: boolean;
 }
 
 interface Current { target: Target; question: Question; imageRoot: string }
@@ -42,7 +44,7 @@ function pictures({ question, target }: Current) {
 
 const emptyResponse = (q: Question): Response => (q.type === "gapfill" ? (q.answer as string[]).map(() => "") : null);
 
-export function LessonPlayer({ lessonId, warmups, onExit, fetchPool = loadPool, rng = Math.random }: LessonPlayerProps) {
+export function LessonPlayer({ lessonId, warmups, onExit, fetchPool = loadPool, rng = Math.random, timeUp = false }: LessonPlayerProps) {
   const store = useGameStore();
   const manifest = useGame((s) => s.manifest)!;
   const readAloud = useGame((s) => s.save?.settings.readAloud ?? true);
@@ -99,8 +101,13 @@ export function LessonPlayer({ lessonId, warmups, onExit, fetchPool = loadPool, 
     setPhase({ name: "feedback", correct, outcome });
   };
 
-  const goNext = () => { setPhase({ name: "loading" }); void loadNext(session); };
+  const goNext = () => {
+    if (timeUp) return onExit("time-up");
+    setPhase({ name: "loading" });
+    void loadNext(session);
+  };
   const again = () => {
+    if (timeUp) return onExit("time-up");
     const s = nextRound(session);
     setSession(s);
     setResults([]);

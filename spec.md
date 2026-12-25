@@ -249,6 +249,15 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   `TrophyHall` (topic big badge + lesson badges, outlines until earned); stars count. `Toasts` announce new badges
   and creatures on any screen. Found creatures hop on the island on a cell picked from their id (on top of his
   blocks there). Mây also appears in answer feedback (happy / kind).
+- `app/src/parent/` + daily limit: "Bố mẹ" (home and goodbye) opens `ParentGate`: first visit creates a 4-digit
+  PIN (typed twice), stored only as salted SHA-256 (SubtleCrypto, 16-byte random salt); a wrong PIN is refused;
+  "Quên mã PIN?" explains and erases all data only after "Xoá toàn bộ dữ liệu". `ParentScreen`: daily limit (off /
+  15–60 min) and "+10 phút hôm nay"; every lesson's state with its wrong questions (prompt + worked steps) and
+  "Báo câu này sai" (reported questions never appear again); minutes for the last 14 days; bonus blocks of any
+  unlocked type; backup to a JSON file (`dao-hoc-tap-YYYY-MM-DD.json`) and restore (validated, replaces all);
+  change PIN. The app counts a minute every 60 s while on screen; at ≤ 5 min left a banner warns; at the limit the
+  question on screen is finished, then `Goodbye` (Mây: "Hẹn con ngày mai nhé!") stays until the next local day or
+  extra minutes.
 - `app/src/content/manifest.ts`: package types (JSON keys kept snake_case), `parseManifest`/`parsePool` shape checks,
   `loadManifest`/`loadPool` from `CONTENT_BASE`.
 

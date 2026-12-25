@@ -76,3 +76,15 @@
   font-size: var(--text-m); font-weight: 800; animation: drop 300ms ease-out;
 }
 @keyframes drop { from { translate: 0 -20px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+
+/* Goodbye for today */
+.goodbye { min-height: 100%; display: grid; place-content: center; justify-items: center; gap: 0.75rem; text-align: center; padding: 2rem; }
+.goodbye h1 { margin: 0; font-size: var(--text-xl); font-weight: 800; }
+.goodbye p { margin: 0; max-width: 28rem; font-size: var(--text-m); }
+.parent-door { margin-top: 2rem; min-height: 52px; font-size: var(--text-s); }
+.home-nav .parent-door { margin-top: 0; }
+.limit-banner {
+  position: fixed; bottom: 7.5rem; left: 50%; translate: -50% 0; z-index: 9; margin: 0;
+  padding: 0.6rem 1.25rem; border-radius: 999px; background: var(--cloud);
+  box-shadow: 0 6px 0 rgba(30, 58, 95, 0.15); font-size: var(--text-s); font-weight: 800; white-space: nowrap;
+}
