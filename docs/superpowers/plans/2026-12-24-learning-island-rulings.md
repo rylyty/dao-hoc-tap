@@ -95,3 +95,4 @@ fixes, and the minor findings left for later. Copied from the build ledger, in t
 - Task 13: complete (commits e1ddbad..bea90ea, tests: bash -c 'cd app && npx vitest run && npx tsc -b && npx playwright test' →   15 passed (1.9m))
 - Task 14: complete (commits bea90ea..b535abf, tests: bash -c 'python -m pytest tests -q && cd app && npx vitest run && npx tsc -b && npx playwright test' →   19 passed (2.4m))
 - Task 15: complete (commits b535abf..db8acc1, tests: bash -c 'python -m pytest tests -q && cd app && npx vitest run && npx tsc -b && npx playwright test' →   20 passed (2.6m))
+- review #4 follow-up — the guard is now held until the next question shows (it was released when the save finished, before the second tap arrived); lesson.spec x3 15/15; full suite pytest 1913, vitest 120, e2e 21/21
