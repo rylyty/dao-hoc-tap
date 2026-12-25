@@ -23,7 +23,7 @@ from validate_content import check_answer, check_package
 
 PACKAGE = ROOT / "app" / "public" / "content" / "grade2" / "math"
 REVIEW_LEDGER = DATA / "review.json"
-APP_LAST_LESSON = 36   # the app teaches all of semester 1 (topics 1–7); semester 2 comes later
+APP_LAST_LESSON = 75   # the app teaches all of Toán 2 (topics 1–14)
 POOL_SIZE = 50
 MIN_POOL = 20          # a pool may come out smaller than asked when its question space is small
 MAX_REROLLS = 60
@@ -49,10 +49,19 @@ BLOCK_TYPES = [
     {"id": "leaf", "name": "Lá", "color": "#3F9E4D"},
     {"id": "snow", "name": "Tuyết", "color": "#EEF4FA"},
     {"id": "flower", "name": "Hoa", "color": "#E86FA6"},
+    {"id": "amethyst", "name": "Thạch anh tím", "color": "#9B6FD1"},
+    {"id": "water", "name": "Nước", "color": "#3D8FD9"},
+    {"id": "coral", "name": "San hô", "color": "#FF7F6E"},
+    {"id": "moss", "name": "Rêu", "color": "#6B7F3A"},
+    {"id": "marble", "name": "Cẩm thạch", "color": "#D8D2C8"},
+    {"id": "coal", "name": "Than", "color": "#3C3C46"},
+    {"id": "crystal", "name": "Pha lê", "color": "#5ED1BF"},
     {"id": "gold", "name": "Vàng", "color": "#F2C230"},
 ]
 TOPIC_BLOCKS = {"g2-math-cd01": "stone", "g2-math-cd02": "glass", "g2-math-cd03": "brick", "g2-math-cd04": "sand",
-                "g2-math-cd05": "leaf", "g2-math-cd06": "snow", "g2-math-cd07": "flower"}
+                "g2-math-cd05": "leaf", "g2-math-cd06": "snow", "g2-math-cd07": "flower", "g2-math-cd08": "amethyst",
+                "g2-math-cd09": "water", "g2-math-cd10": "coral", "g2-math-cd11": "moss", "g2-math-cd12": "marble",
+                "g2-math-cd13": "coal", "g2-math-cd14": "crystal"}
 RARE_BLOCK = "gold"
 CREATURES = [  # original, generic animals; assigned to skills in textbook order
     ("tho", "Thỏ Bông", "#F4A6C0"), ("cu", "Cú Tròn", "#B08968"), ("ech", "Ếch Xanh", "#7BC950"),
@@ -63,7 +72,14 @@ CREATURES = [  # original, generic animals; assigned to skills in textbook order
     ("ga", "Gà Con", "#F7D36B"), ("heo", "Heo Hồng", "#F2A7B5"), ("cua", "Cua Đỏ", "#E0533D"),
     ("ong", "Ong Mật", "#F2B705"), ("sutu", "Sư Tử Con", "#D99A3D"), ("haicau", "Hải Cẩu", "#7B8794"),
     ("bachtuoc", "Bạch Tuộc", "#B07CC6"), ("nguavan", "Ngựa Vằn", "#5A5A5A"), ("chimse", "Chim Sẻ", "#A47551"),
-    ("bo", "Bò Sữa", "#3D3D3D"), ("chuon", "Chuồn Chuồn", "#4FB3BF"),
+    ("bo", "Bò Sữa", "#3D3D3D"), ("chuon", "Chuồn Chuồn", "#4FB3BF"), ("ngua", "Ngựa Non", "#B5835A"),
+    ("de", "Dê Râu", "#E0D6C2"), ("cuu", "Cừu Mây", "#F2EEE6"), ("lacda", "Lạc Đà", "#D2A86A"),
+    ("hama", "Hà Mã", "#8E7F9E"), ("tegiac", "Tê Giác", "#8C8C8C"), ("casau", "Cá Sấu", "#5E8C4A"),
+    ("chuot", "Chuột Nhắt", "#A9A9A9"), ("domdom", "Đom Đóm", "#D4E157"), ("buom", "Bướm Xinh", "#F48FB1"),
+    ("ocsen", "Ốc Sên", "#C59D5F"), ("saobien", "Sao Biển", "#FF8A65"), ("cangua", "Cá Ngựa", "#FFB74D"),
+    ("ho", "Hổ Con", "#F57C00"), ("cong", "Chim Công", "#2E86AB"), ("vet", "Vẹt Xanh", "#43A047"),
+    ("gautruc", "Gấu Trúc", "#2F2F2F"), ("chuottui", "Chuột Túi", "#C49A6C"), ("honghac", "Hồng Hạc", "#F06292"),
+    ("caheo", "Cá Heo", "#64B5F6"), ("kinhong", "Kì Nhông", "#9CCC65"),
 ]
 
 

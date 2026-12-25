@@ -217,7 +217,8 @@ def test_each_topic_unlocks_its_own_block_type(built: tuple[Path, dict]) -> None
     _, manifest = built
     known = {b["id"] for b in manifest["block_types"]}
     blocks = [t["block_type"] for t in manifest["topics"]]
-    assert len(manifest["topics"]) == 7
+    assert len(manifest["topics"]) == 14
+    assert [les["number"] for t in manifest["topics"] for les in t["lessons"]] == list(range(1, 76))
     assert len(set(blocks)) == len(blocks) and set(blocks) <= known
     assert manifest["rare_block"] not in blocks and not set(manifest["starter_blocks"]) & set(blocks)
 

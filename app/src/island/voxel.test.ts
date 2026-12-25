@@ -88,3 +88,17 @@ describe("land for all of semester 1", () => {
     expect(diagonal * ISLAND_MIN_ZOOM).toBeLessThanOrEqual(IPAD_PORTRAIT_WIDTH);
   });
 });
+
+describe("land for the whole year", () => {
+  const patches = (topics: number) => ["start", ...Array.from({ length: topics }, (_, i) => `cd${String(i + 1).padStart(2, "0")}`)];
+
+  it("grows one cell a side for topics 8 and 9, then stops at 32×32", () => {
+    expect([8, 9, 10, 11, 12, 13, 14].map((n) => landHalf(patches(n)))).toEqual([15, 16, 16, 16, 16, 16, 16]);
+    expect(landCells(patches(14)).size).toBe(32 * 32);
+  });
+
+  it("still fits across an iPad in portrait at the widest zoom with all 14 topics", () => {
+    const IPAD_PORTRAIT_WIDTH = 820;
+    expect(2 * landHalf(patches(14)) * Math.SQRT2 * ISLAND_MIN_ZOOM).toBeLessThanOrEqual(IPAD_PORTRAIT_WIDTH);
+  });
+});

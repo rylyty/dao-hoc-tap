@@ -15,11 +15,13 @@ export type Result = { ok: true; state: IslandState } | { ok: false; reason: Ref
 
 /** Half-width of the starting 8×8 patch, and how much each topic patch widens it on every side: the first
  * WIDE_RINGS topics (the land the app shipped with) by RING_PER_PATCH, later ones by LATE_RING so that a fully grown
- * island still fits the screen at ISLAND_MIN_ZOOM. Land only ever grows, so blocks already built stay on it. */
+ * island still fits the screen at ISLAND_MIN_ZOOM. It stops at MAX_HALF (32×32, reached with topic 9) because a wider
+ * square no longer fits an iPad in portrait. Land only ever grows, so blocks already built stay on it. */
 export const START_HALF = 4;
 export const RING_PER_PATCH = 2;
 export const WIDE_RINGS = 3;
 export const LATE_RING = 1;
+export const MAX_HALF = 16;
 /** The widest the camera zooms out (pixels per block). */
 export const ISLAND_MIN_ZOOM = 18;
 
@@ -33,7 +35,8 @@ export function parseKey(key: string): Pos {
 /** Land cells "x,z": the start patch plus one ring per extra land patch (one per mastered topic). */
 export function landHalf(patches: string[]): number {
   const rings = Math.max(0, patches.length - 1);
-  return START_HALF + RING_PER_PATCH * Math.min(rings, WIDE_RINGS) + LATE_RING * Math.max(0, rings - WIDE_RINGS);
+  const grown = START_HALF + RING_PER_PATCH * Math.min(rings, WIDE_RINGS) + LATE_RING * Math.max(0, rings - WIDE_RINGS);
+  return Math.min(grown, MAX_HALF);
 }
 
 export function landCells(patches: string[]): Set<string> {
