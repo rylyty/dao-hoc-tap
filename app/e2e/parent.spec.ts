@@ -41,7 +41,14 @@ test("a forgotten PIN erases everything only after the parent confirms", async (
   await expect(page.getByLabel("9 ngôi sao")).toBeVisible();
   await page.getByRole("button", { name: "Bố mẹ" }).click();
   await page.getByRole("button", { name: "Quên mã PIN?" }).click();
-  await page.getByRole("button", { name: "Xoá toàn bộ dữ liệu" }).click();
+  const erase = page.getByRole("button", { name: "Xoá toàn bộ dữ liệu" });
+  await expect(erase).toBeDisabled();
+  const check = page.getByRole("textbox", { name: /Bố mẹ trả lời/ });
+  const [, a, b] = (await check.getAttribute("aria-label"))!.match(/(\d+) nhân (\d+)/)!;
+  await check.fill("12");
+  await expect(erase).toBeDisabled();
+  await check.fill(String(Number(a) * Number(b)));
+  await erase.click();
   await expect(page.getByLabel("0 ngôi sao")).toBeVisible();
 });
 
@@ -91,8 +98,10 @@ test("progress, bonus blocks, reporting a question, and backup → restore", asy
   await expect(progress.getByRole("row", { name: /Bài 2 .*chưa học/ })).toBeVisible();
   await expect(progress.getByRole("row", { name: /Bài 3 .*đang khoá/ })).toBeVisible();
   await progress.getByText("1 câu sai").click();
-  await expect(progress.getByText("Số 55 gồm [ ] chục và [ ] đơn vị.")).toBeVisible();
-  await expect(progress.getByText("50 và 5 đơn vị là 55.")).toBeVisible();
+  const pool = await (await page.request.get("/content/grade2/math/pools/b01-L1.json")).json();
+  const wrong = pool.questions.find((q: { id: string }) => q.id === "g2m-b01-L1-001");
+  await expect(progress.getByText(wrong.prompt.text, { exact: true })).toBeVisible();
+  await expect(progress.getByText(wrong.solution.steps[0], { exact: true }).first()).toBeVisible();
   await progress.getByRole("button", { name: "Báo câu này sai" }).click();
   await expect(progress.getByText("Đã báo, câu này sẽ không hiện nữa")).toBeVisible();
   await expect(page.getByRole("region", { name: "Phút chơi 14 ngày qua" }).getByRole("listitem")).toHaveCount(14);

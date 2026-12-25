@@ -36,3 +36,6 @@
 
 .file-pick { display: inline-flex; flex-direction: column; gap: 0.25rem; font-size: var(--text-s); font-weight: 700; }
 .progress-table td:nth-child(3), .progress-table summary { white-space: nowrap; }
+.adult-check { display: grid; gap: 0.4rem; margin: 0 0 1rem; font-size: var(--text-s); font-weight: 700; }
+.adult-check input { width: 8rem; min-height: 52px; font: inherit; font-size: var(--text-m); padding: 0 0.75rem; border: 3px solid var(--ink); border-radius: 12px; }
+.block.danger:disabled { opacity: 0.45; }

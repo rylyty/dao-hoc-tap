@@ -3,6 +3,7 @@ import { PageFrame } from "../home/PageFrame";
 import { eraseAll } from "../store/db";
 import { useGame, useGameStore } from "../store/GameContext";
 import { freshState } from "../store/schema";
+import { adultQuestion, isAdultAnswer } from "./adultCheck";
 import { checkPin, withPin } from "./pin";
 import { PinPad } from "./PinPad";
 import "./parent.css";
@@ -22,6 +23,8 @@ export function ParentGate({ onOpen, onHome, forceCreate = false }: ParentGatePr
   const hasPin = useGame((s) => !!s.save?.settings.pinHash);
   const [mode, setMode] = useState<Mode>(hasPin && !forceCreate ? { name: "enter" } : { name: "create" });
   const [error, setError] = useState<string | null>(null);
+  const [adult] = useState(() => adultQuestion());
+  const [adultText, setAdultText] = useState("");
 
   const create = async (pin: string) => {
     if (mode.name !== "create") return;
@@ -49,9 +52,17 @@ export function ParentGate({ onOpen, onHome, forceCreate = false }: ParentGatePr
       <PageFrame title="Quên mã PIN" onHome={onHome}>
         <p className="parent-warning">Không có cách lấy lại mã PIN. Muốn đặt mã mới thì phải xoá toàn bộ dữ liệu trên máy này:
           tiến độ, khối, hòn đảo và huy hiệu. Nếu có bản sao lưu, bố mẹ có thể khôi phục sau.</p>
+        <label className="adult-check">
+          <span>Để chắc là bố mẹ: {adult.a} × {adult.b} = ?</span>
+          <input type="text" inputMode="numeric" autoComplete="off" value={adultText}
+                 aria-label={`Bố mẹ trả lời: ${adult.a} nhân ${adult.b} bằng bao nhiêu?`}
+                 onChange={(e) => setAdultText(e.target.value)} />
+        </label>
         <div className="parent-actions">
           <button type="button" className="block go" onClick={() => setMode({ name: "enter" })}>Không xoá</button>
-          <button type="button" className="block danger" onClick={eraseEverything}>Xoá toàn bộ dữ liệu</button>
+          <button type="button" className="block danger" disabled={!isAdultAnswer(adult, adultText)} onClick={eraseEverything}>
+            Xoá toàn bộ dữ liệu
+          </button>
         </div>
       </PageFrame>
     );
