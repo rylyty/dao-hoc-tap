@@ -178,3 +178,12 @@ def test_ruler_ribbon_ends_at_the_length_mark() -> None:
 def test_ruler_refuses_lengths_and_units_it_cannot_draw(length: int, unit: str) -> None:
     with pytest.raises(ValueError):
         L.measure("r", length, unit, "băng giấy")
+
+
+def test_ruler_unit_label_stands_clear_of_the_last_number() -> None:
+    for unit in L.UNITS:
+        doc, w, _ = L.measure("r", 3, unit, "băng giấy")
+        ten = float(re.search(r'<text x="([\d.]+)"[^>]*>10</text>', doc).group(1))
+        label = re.search(rf'<text x="([\d.]+)"[^>]*text-anchor="start"[^>]*>{unit}</text>', doc)
+        assert label and float(label.group(1)) >= ten + 24, unit  # "10" is about 18 px wide at 15 px
+        assert float(label.group(1)) + 12 * len(unit) <= w, unit

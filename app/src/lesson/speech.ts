@@ -2,7 +2,11 @@
 
 export const SPEECH_RATE = 0.85;
 const WORDS: [RegExp, string][] = [
+  // ":" divides only between a number or blank and another ("10 : 2", "[ ] : 5"), not after "Điền dấu … =" or "đọc là"
+  [/(\d|\]) : (?=\d|\[)/g, "$1 chia "],
   [/\[ \]/g, "chỗ trống"],
+  [/×/g, "nhân"],
+  [/ − /g, " trừ "],
   [/>/g, "lớn hơn"],
   [/</g, "bé hơn"],
   [/=/g, "bằng"],

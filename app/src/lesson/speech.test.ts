@@ -9,6 +9,14 @@ describe("read aloud", () => {
     expect(speakableText("6 + 6 - 2 = [ ]")).toBe("6 cộng 6 trừ 2 bằng chỗ trống");
   });
 
+  it("reads multiplying, dividing and the textbook minus sign as words, but not a colon in a sentence", () => {
+    expect(speakableText("4 × [ ] = 20")).toBe("4 nhân chỗ trống bằng 20");
+    expect(speakableText("[ ] : 2 = 7")).toBe("chỗ trống chia 2 bằng 7");
+    expect(speakableText("Điền dấu >, <, = : 10 : 2 [ ] 4")).toBe("Điền dấu lớn hơn, bé hơn, bằng : 10 chia 2 chỗ trống 4");
+    expect(speakableText("56 − 36 = [ ]")).toBe("56 trừ 36 bằng chỗ trống");
+    expect(speakableText("Số 687 đọc là:")).toBe("Số 687 đọc là:");
+  });
+
   it("prefers a Vietnamese voice installed on the device", () => {
     const voices = [voice("en-US", "Samantha"), voice("vi-VN", "Online", false), voice("vi-VN", "Linh")];
     expect(pickVietnameseVoice(voices)?.name).toBe("Linh");

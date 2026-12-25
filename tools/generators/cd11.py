@@ -20,9 +20,12 @@ from question_kit import sign_of
 LENGTH, MONEY = "length-dm-m-km", "vietnamese-money"
 CM = {"cm": 1, "dm": 10, "m": 100, "km": 100_000}
 UNIT_ORDER = ("cm", "dm", "m", "km")
-RIBBONS = {"dm": ("băng giấy", "thanh gỗ", "dải ruy băng"), "m": ("sợi dây", "tấm vải", "đoạn ống nước")}
-OBJECTS = {"cm": ("cục tẩy", "cái kẹp giấy", "chiếc lá"), "dm": ("quyển sách", "tấm bảng con", "cái hộp bút"),
-           "m": ("sợi dây thừng", "tấm vải", "cái thang")}
+# (thing, shortest, longest) in the unit: real things keep a believable size, since Bài 57 builds a sense of length
+RIBBONS = {"dm": (("băng giấy", 2, 9), ("thanh gỗ", 2, 9), ("dải ruy băng", 2, 9)),
+           "m": (("sợi dây", 2, 9), ("tấm vải", 2, 9), ("đoạn ống nước", 2, 9))}
+OBJECTS = {"cm": (("cục tẩy", 3, 5), ("cái kẹp giấy", 3, 5), ("chiếc lá", 4, 9)),
+           "dm": (("quyển sách", 2, 3), ("tấm bảng con", 2, 4), ("cái hộp bút", 2, 3)),
+           "m": (("sợi dây thừng", 2, 9), ("tấm vải", 2, 9), ("cái thang", 2, 4))}
 # Things whose usual size makes exactly one unit sensible with the number given.
 SENSE = [("Chiếc bút chì dài khoảng 15", "cm"), ("Cục tẩy dài khoảng 4", "cm"), ("Chiếc lá bàng dài khoảng 20", "cm"),
          ("Gang tay của em dài khoảng 12", "cm"), ("Quyển vở dài khoảng 2", "dm"), ("Cái bàn học dài khoảng 10", "dm"),
@@ -49,10 +52,10 @@ def sign_q(skill: str, a: int, ua: str, b: int, ub: str, steps_first: str) -> di
 
 
 # ── Lengths ─────────────────────────────────────────────────────────────────
-def measure_q(rng: random.Random, units: tuple[str, ...], items: dict[str, tuple[str, ...]]) -> dict:
+def measure_q(rng: random.Random, units: tuple[str, ...], items: dict[str, tuple[tuple[str, int, int], ...]]) -> dict:
     unit = rng.choice(units)
-    item = rng.choice(items[unit])
-    n = rng.randint(2, 9)
+    item, shortest, longest = rng.choice(items[unit])
+    n = rng.randint(shortest, longest)
     return value_q(LENGTH, f"{item.capitalize()} dài [ ] {unit}.", n, ("measure", n),
                    [f"Một đầu {item} đặt ở vạch 0.", f"Đầu kia ở vạch {n}: {item} dài {n} {unit}."],
                    variant=f"{item}{n}{unit}", prompt_fig=lambda s: L.measure(s, n, unit, item),

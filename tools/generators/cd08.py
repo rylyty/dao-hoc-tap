@@ -66,8 +66,10 @@ def x_practice(rng: random.Random, table: int | None, skill: str) -> dict:
         return dict(skills=[skill], type="gapfill", prompt=f"{repeated(a, b)} = [ ] × [ ]", answer=[str(a), str(b)],
                     steps=[f"{a} được lấy {b} lần.", f"{repeated(a, b)} = {a} × {b}."], facts=facts)
     if roll == 1:
+        # Only Bài 39–40 teach tables (of 2 and 5); before that the child counts the repeated sum.
+        hint = f"Nhẩm bảng nhân {a}: {a} × {b} = {r}." if table else f"{repeated(a, b)} = {r}: có {b} số {a}."
         return dict(skills=[skill], type="gapfill", prompt=f"{a} × [ ] = {r}", answer=[str(b)],
-                    steps=[f"Nhẩm bảng nhân {a}: {a} × {b} = {r}.", f"Số cần điền là {b}."], facts=facts)
+                    steps=[hint, f"Số cần điền là {b}."], facts=facts)
     if roll == 2:
         other = r + rng.choice([-3, -2, -1, 1, 2, 3])
         if other <= 0:
@@ -105,8 +107,10 @@ def x_terms(rng: random.Random, level: int) -> dict:
         return dict(skills=[TERMS_X], type="gapfill", prompt=f"Viết phép nhân theo hình: [ ] × [ ] = [ ]. Tích là [ ].",
                     answer=[str(a), str(b), str(r), str(r)], facts=[(a, "×", b, r)], steps=steps, **groups_fig(a, b))
     if level == 2 and rng.random() < .5:
-        ask = rng.choice(["first", "second", "product"])
-        word = {"first": (str(a), "thừa số"), "second": (str(b), "thừa số"), "product": (str(r), "tích")}[ask]
+        # only a number with one role: in 5 × 1 = 5 the 5 is both a factor and the product
+        roles = [(n, w) for n, w in ((a, "thừa số"), (b, "thừa số"), (r, "tích")) if [a, b, r].count(n) == 1]
+        number, role = rng.choice(roles)
+        word = (str(number), role)
         choices = ["thừa số", "tích"]
         return dict(skills=[TERMS_X], type="multiple_choice", prompt=f"Trong phép nhân {a} × {b} = {r}, số {word[0]} gọi là gì?",
                     choices=choices, answer=choices.index(word[1]), facts=facts,

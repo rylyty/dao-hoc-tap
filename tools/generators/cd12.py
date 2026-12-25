@@ -72,7 +72,7 @@ def column_steps(a: int, op: str, b: int) -> list[str]:
         da, db, out = digit(a, place), digit(b, place), digit(r, place)
         has_b = b >= 10 ** place
         head = f"Hàng {PLACES[place]}: "
-        written = "không viết" if place == top and out == 0 and r < 10 ** place else f"viết {out}"
+        written = "không viết" if out == 0 and r < 10 ** place else f"viết {out}"  # 599 − 594 = 5, not 05
         if op == "+":
             if not has_b:
                 line = f"hạ {da}." if not carry else f"{da} thêm 1 bằng {da + 1}, {written}."

@@ -316,3 +316,44 @@ def test_year_end_review_draws_from_reviewed_lessons_and_skills(lesson: str, lev
         assert src in TOPIC14_SOURCES[lesson] and set(spec["skills"]) <= allowed, (lesson, spec["from"], spec["skills"])
         seen.add(src)
     assert len(seen) >= 2, (lesson, seen)
+
+
+# ── Final-review fixes ──────────────────────────────────────────────────────
+def test_term_questions_ask_about_a_number_with_one_role() -> None:
+    """In 5 × 1 = 5 the 5 is both a factor and the product: never ask "what is 5 called?" there."""
+    for lesson in ("g2-math-b38", "g2-math-b42"):
+        for spec in specs(lesson, 2, 300):
+            if spec["type"] == "multiple_choice":
+                a, _, b, r = spec["facts"][0]
+                asked = int(re.search(r"số (\d+) gọi là gì", spec["prompt"]).group(1))
+                assert [a, b, r].count(asked) == 1, spec["prompt"]
+
+
+@pytest.mark.parametrize("lesson", ["g2-math-b37", "g2-math-b38", "g2-math-b41", "g2-math-b42", "g2-math-b45"])
+def test_hints_only_name_the_tables_toan_2_teaches(lesson: str) -> None:
+    for level in LEVELS:
+        for spec in specs(lesson, level, 300):
+            text = " ".join(spec["steps"])
+            assert not re.search(r"bảng (nhân|chia) [^25]", text), text
+            if lesson == "g2-math-b37":  # Bài 37 comes before the tables (Bài 39)
+                assert "bảng nhân" not in text, text
+
+
+PLAUSIBLE_CM = {"cục tẩy": (2, 6), "cái kẹp giấy": (2, 5), "chiếc lá": (3, 9), "quyển sách": (20, 30),
+                "tấm bảng con": (20, 40), "cái hộp bút": (20, 30), "sợi dây thừng": (200, 900),
+                "tấm vải": (200, 900), "cái thang": (200, 400)}
+
+
+def test_measured_objects_have_a_believable_size() -> None:
+    cm = {"cm": 1, "dm": 10, "m": 100}
+    for level in (1,):
+        for spec in specs("g2-math-b57", level, 400):
+            m = re.match(r"(.+) dài \[ \] (cm|dm|m)\.", spec["prompt"])
+            lo, hi = PLAUSIBLE_CM[m.group(1).lower()]
+            assert lo <= int(spec["answer"][0]) * cm[m.group(2)] <= hi, spec["prompt"] + spec["answer"][0]
+
+
+def test_column_steps_never_write_a_leading_zero() -> None:
+    from generators.cd12 import column_steps
+    steps = column_steps(599, "-", 594)
+    assert "Hàng chục: 9 trừ 9 bằng 0, không viết." in steps and "Hàng trăm: 5 trừ 5 bằng 0, không viết." in steps
