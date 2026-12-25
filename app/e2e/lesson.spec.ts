@@ -61,17 +61,16 @@ test("blanks are inputs that take digits only, and the speaker reads the questio
   const card = page.getByTestId("question");
   await expect(card).toBeVisible();
   await expect(card).not.toContainText("[ ]");
-  // b01 level 1 starts with gap-fill questions; find a digit blank (skip multiple-choice ones by answering them)
-  for (let i = 0; i < 5; i++) {
-    const box = page.getByRole("textbox", { name: "Chỗ trống 1" });
-    if (await box.count()) {
-      await box.fill("4a2b");
-      await expect(box).toHaveValue("42");
-      break;
-    }
-    await answer(page, true);
-    await next(page);
+  // find a digit blank: answer other questions, and start another round if a round of 5 has none
+  const box = page.getByRole("textbox", { name: "Chỗ trống 1" });
+  const moreRounds = page.getByRole("button", { name: "Học tiếp" });
+  for (let i = 0; i < 20 && !(await box.count()); i++) {
+    if (await moreRounds.count()) await moreRounds.click();
+    else { await answer(page, true); await next(page); }
+    await expect(page.getByTestId("question").or(moreRounds)).toBeVisible();
   }
+  await box.fill("4a2b");
+  await expect(box).toHaveValue("42");
   const before = await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.length);
   await page.getByRole("button", { name: "Đọc to" }).click();
   const spoken = await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken);
