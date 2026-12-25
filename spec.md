@@ -268,14 +268,18 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   question's points with its worked steps when points were lost. ≥ 8 points the first time → `badge-mid1` (on the
   trophy shelf as "Thử thách lớn") and 1 rare gold block; the best score per paper is saved (`challenges`). A
   daily limit reached mid-paper lets him hand it in first.
+- Offline install (`vite.config.ts`, vite-plugin-pwa): the service worker precaches the app and the whole
+  content package (about 1,600 files, 8.4 MB) on the first visit; afterwards it opens with no network. Web app
+  manifest "Đảo Học Tập" (standalone, original Mây-and-island icon 180/192/512 px, apple-touch-icon). Updates
+  install in the background and apply on the next launch; the IndexedDB save is untouched. `BASE_PATH` sets the
+  base for sub-folder hosting. Deploy and install steps: `docs/deploy.md`; playtest checklist: `docs/playtest.md`.
 - `app/src/content/manifest.ts`: package types (JSON keys kept snake_case), `parseManifest`/`parsePool` shape checks,
   `loadManifest`/`loadPool` from `CONTENT_BASE`.
 
 ## 4. What does not exist yet
 
-- A learner-facing app (screens, playing questions, feedback, sound, animation).
-- Any game layer: rewards, progression, mini-games, characters.
-- Learner profiles, progress tracking, spaced review, parent view.
-- Content beyond grade 2 maths topic 2 and mid-term papers.
-
-These are the subject of the design work that follows.
+- Lessons beyond grade 2 maths topics 1–3 (topics 4+ need generators), other grades and subjects.
+- More than one learner profile per iPad; any sync between devices (backup files are the only transfer).
+- Blueprints, sound effects and the spaced-review schedule beyond warm-ups (planned for a later version).
+- A hosted copy: the app is built and tested, but deploying and installing on his iPad is a parent step
+  (`docs/deploy.md`).

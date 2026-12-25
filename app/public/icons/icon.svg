@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc3f5"/><stop offset="1" stop-color="#9fdcff"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <!-- floating island: grass top, dirt sides -->
+  <path d="M96 318 L256 238 L416 318 L256 398 Z" fill="#5bbf4a"/>
+  <path d="M96 318 L256 398 L256 448 L96 368 Z" fill="#a8744f"/>
+  <path d="M416 318 L256 398 L256 448 L416 368 Z" fill="#8a5d3d"/>
+  <path d="M176 410 L256 448 L336 410 L256 492 Z" fill="#6e4a30"/>
+  <!-- honey block -->
+  <path d="M286 270 L326 250 L366 270 L326 290 Z" fill="#ffd45e"/>
+  <path d="M286 270 L326 290 L326 330 L286 310 Z" fill="#ffc233"/>
+  <path d="M366 270 L326 290 L326 330 L366 310 Z" fill="#d99a00"/>
+  <!-- Mây, the cloud -->
+  <g transform="translate(118 92)">
+    <path d="M40 150 C8 150 0 112 26 98 C22 60 66 44 88 66 C100 30 156 26 170 66 C204 56 230 90 212 118 C236 130 226 150 200 150 Z"
+          fill="#ffffff" stroke="#1e3a5f" stroke-width="12" stroke-linejoin="round"/>
+    <ellipse cx="96" cy="108" rx="10" ry="13" fill="#1e3a5f"/>
+    <ellipse cx="150" cy="108" rx="10" ry="13" fill="#1e3a5f"/>
+    <circle cx="74" cy="126" r="10" fill="#ffb3c7"/>
+    <circle cx="172" cy="126" r="10" fill="#ffb3c7"/>
+    <path d="M110 128 Q123 140 136 128" fill="none" stroke="#1e3a5f" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

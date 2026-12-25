@@ -1,4 +1,5 @@
-/** Every tunable number in the game, with the spec's defaults. Change here after watching him play. */
+/** Every tunable number in the game, with the spec's defaults. Change here after watching him play:
+ * docs/playtest.md lists what to watch for and which number each observation moves. Playtest notes: (none yet). */
 
 /** A level passes when this many of the last PASS_WINDOW answers are correct. */
 export const PASS_CORRECT = 4;

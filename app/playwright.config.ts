@@ -14,10 +14,19 @@ export default defineConfig({
     browserName: "webkit",
     trace: "retain-on-failure",
   },
-  webServer: {
-    command: "npx vite --port 4173 --strictPort",
-    url: "http://localhost:4173",
-    reuseExistingServer: true,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: "npx vite --port 4173 --strictPort",
+      url: "http://localhost:4173",
+      reuseExistingServer: true,
+      timeout: 60_000,
+    },
+    {
+      // the offline test needs the production build: the service worker only exists there
+      command: "npx vite build && npx vite preview --port 4174 --strictPort",
+      url: "http://localhost:4174",
+      reuseExistingServer: true,
+      timeout: 180_000,
+    },
+  ],
 });

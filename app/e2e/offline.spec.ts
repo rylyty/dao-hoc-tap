@@ -1,0 +1,27 @@
+import { expect, test } from "@playwright/test";
+
+const PREVIEW = "http://localhost:4174/";
+/** Installing precaches the whole content package (~1600 files) before the worker takes over. */
+const INSTALL_TIMEOUT_MS = 240_000;
+
+test("after one visit the app opens the island and a lesson with no network", async ({ page, context }) => {
+  test.setTimeout(INSTALL_TIMEOUT_MS);
+  await page.goto(PREVIEW);
+  await expect(page.getByRole("button", { name: /Học/ })).toBeVisible();
+  // the service worker installs in the background and precaches every file
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await page.waitForFunction(async () => {
+    for (const key of await caches.keys()) {
+      const cache = await caches.open(key);
+      if (await cache.match(new URL("content/grade2/math/pools/b01-L1.json", location.href).href, { ignoreSearch: true })) return true;
+    }
+    return false;
+  }, null, { timeout: 120_000 });
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator(".island-canvas[data-ready='true']")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Học ▶" }).click();
+  await expect(page.getByTestId("question")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".prompt-image").first().or(page.locator(".prompt-text"))).toBeVisible();
+});

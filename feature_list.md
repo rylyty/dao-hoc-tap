@@ -32,7 +32,7 @@ Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` · Design: `docs/su
 | C3 | Home, mascot, collection book, trophy hall, topic map | 12 | done | `progressView.test.ts` (7), `e2e/progress.spec.ts` (3) |
 | C4 | Parent screen (PIN, limit, progress, bonus, backup) + goodbye screen | 13 | done | `pin.test.ts` (4), `backup.test.ts` (4), `actions.test.ts` (4), `e2e/parent.spec.ts` (5) |
 | C5 | Big Challenge (mid-term papers) | 14 | done | `test_content_package.py::test_package_carries_mid_term_papers_with_their_images`, `challenge.test.ts` (7), `progressView.test.ts` (badge), `e2e/challenge.spec.ts` (4) |
-| C6 | Offline install (PWA) + deploy guide | 15 | todo | |
+| C6 | Offline install (PWA) + deploy guide | 15 | done | `e2e/offline.spec.ts` (second load with network off opens island + lesson); guide `docs/deploy.md`, `docs/playtest.md` |
 
 ## Needs the parent / the iPad
 
