@@ -69,9 +69,14 @@ def column_steps(f: Fact) -> list[str]:
     tens = at - bt - 1
     return ["Đặt tính thẳng cột, trừ từ phải sang trái.",
             f"Hàng đơn vị: {au} không trừ được {bu}, lấy {au + 10} trừ {bu} bằng {au + 10 - bu}, viết {au + 10 - bu}, nhớ 1.",
-            f"Hàng chục: {bt} thêm 1 bằng {bt + 1}, {at} trừ {bt + 1} bằng {tens}, viết {tens}." if bt else
-            f"Hàng chục: {at} trừ 1 bằng {tens}, viết {tens}.",
+            f"Hàng chục: {bt} thêm 1 bằng {bt + 1}, {at} trừ {bt + 1} bằng {tens}, {write(tens)}." if bt else
+            f"Hàng chục: {at} trừ 1 bằng {tens}, {write(tens)}.",
             f"Vậy {show(f)} = {result(f)}."]
+
+
+def write(tens: int) -> str:
+    """A 0 in the tens column of the result is not written (53 − 45 = 8, not 08)."""
+    return f"viết {tens}" if tens else "không viết"
 
 
 def column_figs(f: Fact) -> dict:

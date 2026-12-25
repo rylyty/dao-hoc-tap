@@ -1,6 +1,7 @@
 """Generators for semester 1, topics 4–7 (Bài 19–36)."""
 from __future__ import annotations
 
+import itertools
 import random
 import re
 
@@ -106,3 +107,47 @@ def test_app_scope_is_all_of_semester_1_with_generators() -> None:
     scope = [les["id"] for t in pkg.scope_topics() for les in t["lessons"]]
     assert scope == [f"g2-math-b{n:02d}" for n in range(1, 37)]
     assert [les for les in scope if les not in GENERATORS] == []
+
+
+# ── Final-review fixes ──────────────────────────────────────────────────────
+def test_counted_segments_never_join_into_one_straight_line() -> None:
+    """Two drawn segments that share an end and point the same way look like one longer line, whose
+    textbook count is 3 (AB, BC, AC); the generator must not draw them, so its count of 2 stays right."""
+    import ast
+
+    from generators import cd05
+    for seed in range(600):
+        spec = cd05.count_segments(random.Random(seed))
+        pts, chosen = ast.literal_eval(spec["variant"])
+        for (i, j), (k, l) in itertools.combinations(chosen, 2):
+            shared = {i, j} & {k, l}
+            if shared:
+                (s,) = shared
+                a, b = ({i, j} - shared).pop(), ({k, l} - shared).pop()
+                assert cd05.cross(pts[s], pts[a], pts[b]) != 0, (seed, spec["variant"])
+
+
+def test_day_parts_follow_the_textbook() -> None:
+    """Toán 2 Bài 29: 13–18 giờ is chiều, 19–21 giờ is tối, 22–24 giờ is đêm (SGK p. 114–116)."""
+    from generators import cd06
+    expected = {h: "chiều" if h <= 18 else "tối" if h <= 21 else "đêm" for h in range(13, 25)}
+    assert {h: cd06.part_of_day(h) for h in range(13, 25)} == expected
+    for seed in range(400):
+        rng = random.Random(seed)
+        for spec in (cd06.day_parts(rng), cd06.afternoon_clock(rng), cd06.who_earlier(rng)):
+            text = " ".join([spec["prompt"], *spec["steps"]])
+            for n, part in re.findall(r"(\d+) giờ (chiều|tối|đêm)", text):
+                assert expected[int(n) + 12] == part, (seed, text)
+            if "time" in spec and (m := re.search(r"Buổi (chiều|tối|đêm)", spec["prompt"])):
+                assert expected[spec["time"][0] + 12] == m.group(1), (seed, spec["prompt"])
+
+
+def test_column_steps_write_nothing_for_a_zero_tens_digit() -> None:
+    """53 − 45 = 8: the tens column gives 0, and the textbook writes nothing there (not "08")."""
+    from generators.cd04 import column_steps
+    for a in range(10, 100):
+        for b in range(1, a):
+            if a % 10 < b % 10:
+                text = " ".join(column_steps((a, "-", b)))
+                assert "viết 0" not in text, (a, b, text)
+                assert ("không viết" in text) == (a - b < 10), (a, b, text)

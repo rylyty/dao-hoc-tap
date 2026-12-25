@@ -576,18 +576,18 @@
           ],
           "difficulty": 3,
           "prompt": {
-            "text": "Một bộ phim bắt đầu lúc 10 giờ và kéo dài 4 giờ. Bộ phim kết thúc lúc [ ] giờ.",
+            "text": "Một buổi dã ngoại khởi hành lúc 8 giờ và kéo dài 4 giờ. Buổi dã ngoại kết thúc lúc [ ] giờ.",
             "images": []
           },
           "answer": [
-            "14"
+            "12"
           ],
           "solution": {
-            "text": "Bộ phim kết thúc lúc 14 giờ.",
+            "text": "Buổi dã ngoại kết thúc lúc 12 giờ.",
             "steps": [
               "Lấy giờ bắt đầu cộng với thời gian kéo dài.",
-              "10 + 4 = 14.",
-              "Bộ phim kết thúc lúc 14 giờ."
+              "8 + 4 = 12.",
+              "Buổi dã ngoại kết thúc lúc 12 giờ."
             ],
             "images": []
           },

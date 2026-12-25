@@ -46,6 +46,11 @@ def read_clock(rng: random.Random) -> dict:
     return dict(type="gapfill", prompt="Đồng hồ chỉ mấy giờ? Trả lời: [ ] giờ [ ] phút.", answer=[str(h), str(m)], **base)
 
 
+def part_of_day(h: int) -> str:
+    """Toán 2 Bài 29: 13–18 giờ chiều, 19–21 giờ tối, 22–24 giờ đêm."""
+    return "chiều" if h <= 18 else "tối" if h <= 21 else "đêm"
+
+
 def day_parts(rng: random.Random) -> dict:
     roll = rng.randrange(4)
     if roll == 0:
@@ -55,17 +60,17 @@ def day_parts(rng: random.Random) -> dict:
         return dict(skills=[TIME], type="gapfill", prompt="1 giờ = [ ] phút.", answer=["60"],
                     steps=["Kim dài đi hết một vòng là 1 giờ.", "1 giờ = 60 phút."])
     h = rng.randint(13, 23)
-    part = "chiều" if h <= 18 else "tối"
+    part = part_of_day(h)
     if roll == 2:
         return dict(skills=[TIME], type="gapfill", prompt=f"{h} giờ còn gọi là [ ] giờ {part}.", answer=[str(h - 12)],
-                    steps=["Buổi chiều và buổi tối, lấy số giờ trừ đi 12.", f"{h} − 12 = {h - 12}.", f"{h} giờ là {h - 12} giờ {part}."])
+                    steps=[f"Buổi {part}, lấy số giờ trừ đi 12.", f"{h} − 12 = {h - 12}.", f"{h} giờ là {h - 12} giờ {part}."])
     return dict(skills=[TIME], type="gapfill", prompt=f"{h - 12} giờ {part} còn gọi là [ ] giờ.", answer=[str(h)],
-                steps=["Buổi chiều và buổi tối, cộng thêm 12 vào số giờ.", f"{h - 12} + 12 = {h}.", f"{h - 12} giờ {part} là {h} giờ."])
+                steps=[f"Buổi {part}, cộng thêm 12 vào số giờ.", f"{h - 12} + 12 = {h}.", f"{h - 12} giờ {part} là {h} giờ."])
 
 
 def afternoon_clock(rng: random.Random) -> dict:
     h = rng.randint(1, 10)
-    part = "chiều" if h <= 6 else "tối"
+    part = part_of_day(h + 12)
     return dict(skills=[TIME], type="gapfill", prompt=f"Buổi {part}, đồng hồ chỉ như hình. Lúc đó là [ ] giờ.",
                 answer=[str(h + 12)], time=(h, 0), variant=f"{h}",
                 steps=[f"Đồng hồ chỉ {h} giờ.", f"Buổi {part} thì cộng thêm 12: {h} + 12 = {h + 12}.", f"Lúc đó là {h + 12} giờ."],
@@ -89,9 +94,9 @@ def elapsed_hours(rng: random.Random) -> dict:
 
 def who_earlier(rng: random.Random) -> dict:
     a, b = rng.sample(NAMES, 2)
-    ha = rng.randint(19, 22)
-    hb = ha + rng.choice([-1, 1]) - 12
-    hb24 = hb + 12
+    hb24 = rng.randint(19, 21)  # said as "7–9 giờ tối"
+    ha = rng.choice([h for h in (hb24 - 1, hb24 + 1) if 19 <= h <= 22])
+    hb = hb24 - 12
     earlier = a if ha < hb24 else b
     choices = [a, b]
     return dict(skills=[TIME], type="multiple_choice",

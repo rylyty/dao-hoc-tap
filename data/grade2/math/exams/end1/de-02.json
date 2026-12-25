@@ -514,7 +514,7 @@
           "solution": {
             "text": "4 giờ chiều là 16 giờ.",
             "steps": [
-              "Buổi chiều và buổi tối, cộng thêm 12 vào số giờ.",
+              "Buổi chiều, cộng thêm 12 vào số giờ.",
               "4 + 12 = 16.",
               "4 giờ chiều là 16 giờ."
             ],

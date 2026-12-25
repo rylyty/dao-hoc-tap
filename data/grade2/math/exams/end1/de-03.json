@@ -139,7 +139,7 @@
             "steps": [
               "Đặt tính thẳng cột, trừ từ phải sang trái.",
               "Hàng đơn vị: 3 không trừ được 5, lấy 13 trừ 5 bằng 8, viết 8, nhớ 1.",
-              "Hàng chục: 4 thêm 1 bằng 5, 5 trừ 5 bằng 0, viết 0.",
+              "Hàng chục: 4 thêm 1 bằng 5, 5 trừ 5 bằng 0, không viết.",
               "Vậy 53 − 45 = 8."
             ],
             "images": [

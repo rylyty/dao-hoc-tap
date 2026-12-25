@@ -40,6 +40,15 @@ def on_segment(p: Pt, a: Pt, b: Pt) -> bool:
         and min(a[1], b[1]) <= p[1] <= max(a[1], b[1])
 
 
+def joins_straight(pts: list[Pt], chosen: list[tuple[int, int]]) -> bool:
+    """Two segments sharing an end and pointing the same way look like one line, which the textbook counts as 3."""
+    for (i, j), (k, l) in itertools.combinations(chosen, 2):
+        shared = {i, j} & {k, l}
+        if shared and cross(pts[shared.pop()], pts[({i, j} - {k, l}).pop()], pts[({k, l} - {i, j}).pop()]) == 0:
+            return True
+    return False
+
+
 def grid_points(rng: random.Random, n: int) -> list[Pt]:
     return rng.sample([(x, y) for x in GRID_X for y in GRID_Y], n)
 
@@ -68,7 +77,7 @@ def count_segments(rng: random.Random) -> dict:
         pairs = list(itertools.combinations(range(n), 2))
         chosen = sorted(rng.sample(pairs, rng.randint(2, min(6, len(pairs)))))
         clean = all(not on_segment(pts[k], pts[i], pts[j]) for i, j in chosen for k in range(n))
-        if clean:
+        if clean and not joins_straight(pts, chosen):
             break
     names = [f"{LABELS[i]}{LABELS[j]}" for i, j in chosen]
     points = [(LABELS[i], x, y) for i, (x, y) in enumerate(pts)]
