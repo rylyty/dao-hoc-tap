@@ -21,7 +21,7 @@ def op_line(a: int, op: str, b: int) -> str:
 def b01_level1(rng: random.Random) -> dict:
     t, u = rng.randint(1, 9), rng.randint(0, 9)
     n = 10 * t + u
-    fig = dict(solution_fig=lambda s: S.place_value(s, t, u))
+    fig = dict(prompt_fig=lambda s: S.place_value(s, t, u, solved=False), solution_fig=lambda s: S.place_value(s, t, u))
     steps = [f"{t} chục là {10 * t}.", f"{10 * t} và {u} đơn vị là {n}.", f"Số {n} gồm {t} chục và {u} đơn vị."]
     if rng.random() < .5:
         wrong = [10 * u + t if u else n + 1, 10 * t, n + 10]
@@ -65,7 +65,7 @@ def b02_level1(rng: random.Random) -> dict:
     word = "liền sau" if after else "liền trước"
     steps = [f"Số {word} {'lớn hơn' if after else 'bé hơn'} số đã cho 1 đơn vị.",
              f"{n} {'+' if after else '−'} 1 = {target}.", f"Số {word} của {n} là {target}."]
-    fig = dict(solution_fig=lambda s: S.number_line(s, n, target))
+    fig = dict(prompt_fig=lambda s: S.number_line(s, n, target, solved=False), solution_fig=lambda s: S.number_line(s, n, target))
     if rng.random() < .5:
         choices, ans = mc_numbers(rng, target, [n - 1 if after else n + 1, n, n + 10 if after else n - 10])
         return dict(skills=["predecessor-successor"], type="multiple_choice", prompt=f"Số {word} của số {n} là:",
@@ -118,6 +118,7 @@ def b03_level1(rng: random.Random) -> dict:
                 choices=choices, answer=choices.index(right),
                 steps=[f"Trong phép {'cộng' if op == '+' else 'trừ'}: " + ", ".join(f"{v} là {n}" for v, n in zip(parts, names)) + ".",
                        f"Vậy {parts[pick]} là {names[pick]}."],
+                prompt_fig=lambda s: S.term_labels(s, a, op, b, ask=pick),
                 solution_fig=lambda s: S.term_labels(s, a, op, b))
 
 
@@ -154,6 +155,7 @@ def b04_level1(rng: random.Random) -> dict:
                 choices=choices, answer=ans,
                 steps=["Muốn biết nhiều hơn bao nhiêu, lấy số lớn trừ số bé.", f"{big} − {small} = {d}.",
                        f"{x} có nhiều hơn {y} {d} {thing}."],
+                prompt_fig=lambda s: S.bar_model(s, small, d, True, (y, x), thing, False),
                 solution_fig=lambda s: S.bar_model(s, small, d, True, (y, x), thing, True))
 
 
@@ -188,6 +190,7 @@ def b05_level1(rng: random.Random) -> dict:
                 prompt=f"Đặt tính rồi tính: {a} {'+' if op == '+' else '−'} {b} = [ ]", answer=[str(r)],
                 steps=["Viết các chữ số cùng hàng thẳng cột.", "Tính từ phải sang trái: hàng đơn vị trước, hàng chục sau.",
                        op_line(a, op, b) + "."],
+                prompt_fig=lambda s: S.column_arith(s, [(a, op, b)], solved=False),
                 solution_fig=lambda s: S.column_arith(s, [(a, op, b)]))
 
 
@@ -227,9 +230,9 @@ def mixed(level: int):
     return lambda rng: rng.choice(TOPIC1[level])(rng)
 
 
-register("g2-math-b01", 1, {1: b01_level1, 2: b01_level2, 3: b01_level3})
-register("g2-math-b02", 1, {1: b02_level1, 2: b02_level2, 3: b02_level3})
-register("g2-math-b03", 1, {1: b03_level1, 2: b03_level2, 3: b03_level3})
-register("g2-math-b04", 1, {1: b04_level1, 2: b04_level2, 3: b04_level3})
-register("g2-math-b05", 1, {1: b05_level1, 2: b05_level2, 3: b05_level3})
-register("g2-math-b06", 1, {1: mixed(1), 2: mixed(2), 3: mixed(3)})
+register("g2-math-b01", 2, {1: b01_level1, 2: b01_level2, 3: b01_level3})
+register("g2-math-b02", 2, {1: b02_level1, 2: b02_level2, 3: b02_level3})
+register("g2-math-b03", 2, {1: b03_level1, 2: b03_level2, 3: b03_level3})
+register("g2-math-b04", 2, {1: b04_level1, 2: b04_level2, 3: b04_level3})
+register("g2-math-b05", 2, {1: b05_level1, 2: b05_level2, 3: b05_level3})
+register("g2-math-b06", 2, {1: mixed(1), 2: mixed(2), 3: mixed(3)})

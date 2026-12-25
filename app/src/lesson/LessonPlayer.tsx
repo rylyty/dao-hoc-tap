@@ -10,6 +10,7 @@ import { ChoiceInput } from "./ChoiceInput";
 import { Feedback } from "./Feedback";
 import { NumberPad } from "./NumberPad";
 import { Prompt } from "./Prompt";
+import { questionPictures } from "./pictures";
 import { afterAnswer, newSession, nextRound, nextTarget, type SessionState, type Target } from "./session";
 import { SignButtons } from "./SignButtons";
 import { speak } from "./speech";
@@ -36,11 +37,6 @@ type Phase =
   | { name: "empty" }
   | { name: "error"; message: string };
 
-/** The prompt's picture; during a step-back with no prompt picture, the worked picture is the hint. */
-function pictures({ question, target }: Current) {
-  if (question.prompt.images.length > 0 || !target.hint) return question.prompt.images;
-  return question.solution.images;
-}
 
 const emptyResponse = (q: Question): Response => (q.type === "gapfill" ? (q.answer as string[]).map(() => "") : null);
 
@@ -188,7 +184,7 @@ export function LessonPlayer({ lessonId, warmups, onExit, fetchPool = loadPool, 
             onFocus={setActive}
             onChange={setBlank}
           />
-          {pictures(current).map((img) => (
+          {questionPictures(current.question).map((img) => (
             <img key={img.src} className="prompt-image" src={imageUrl(current.imageRoot + img.src)} alt={img.alt}
                  width={img.width} height={img.height} />
           ))}

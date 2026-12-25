@@ -48,12 +48,12 @@ def test_question_ids_are_stable_for_same_seed() -> None:
     assert first == again
 
 
-def test_level1_questions_have_prompt_or_solution_image(built: tuple[Path, dict]) -> None:
+def test_level1_questions_have_a_prompt_picture(built: tuple[Path, dict]) -> None:
+    """Level 1 is where pictures do the work, and the step-back hint shows the prompt picture (never the solution)."""
     out, manifest = built
-    for topic in manifest["topics"]:
-        for lesson in topic["lessons"]:
-            for q in load_pool(out, lesson["id"], 1)["questions"]:
-                assert q["prompt"]["images"] or q["solution"]["images"], q["id"]
+    missing = [q["id"] for topic in manifest["topics"] for lesson in topic["lessons"]
+               for q in load_pool(out, lesson["id"], 1)["questions"] if not q["prompt"]["images"]]
+    assert missing == []
 
 
 def test_question_difficulty_equals_pool_level(built: tuple[Path, dict]) -> None:

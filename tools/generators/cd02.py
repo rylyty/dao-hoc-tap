@@ -111,7 +111,8 @@ def b08_level1(rng: random.Random) -> dict:
     r = a + b
     choices, ans = mc_numbers(rng, r, [r - 1, r + 1, r - 10], limit=20)
     return dict(skills=B08_SKILLS, type="multiple_choice", prompt=f"Tính nhẩm: {a} + {b} = ?", choices=choices,
-                answer=ans, steps=make_ten_steps(a, b), solution_fig=lambda s: S.make_ten(s, max(a, b), min(a, b), True))
+                answer=ans, steps=make_ten_steps(a, b), prompt_fig=lambda s: S.make_ten(s, max(a, b), min(a, b), False),
+                solution_fig=lambda s: S.make_ten(s, max(a, b), min(a, b), True))
 
 
 def b08_level2(rng: random.Random) -> dict:
@@ -234,7 +235,8 @@ def b12_level1(rng: random.Random) -> dict:
     r = a - b
     choices, ans = mc_numbers(rng, r, [r + 1, r - 1, a - 10], limit=20)
     return dict(skills=B12_SKILLS, type="multiple_choice", prompt=f"Tính nhẩm: {a} − {b} = ?", choices=choices,
-                answer=ans, steps=take_away_steps(a, b), solution_fig=lambda s: S.take_away(s, a, b, True))
+                answer=ans, steps=take_away_steps(a, b), prompt_fig=lambda s: S.take_away(s, a, b, False),
+                solution_fig=lambda s: S.take_away(s, a, b, True))
 
 
 def b12_level2(rng: random.Random) -> dict:
@@ -329,10 +331,10 @@ B14_MIX = {1: [b07_level1, b08_level1, b09_level1, b11_level1, b12_level1, b13_l
            3: [b07_level3, b08_level3, b09_level3, b11_level3, b12_level3, b13_level3]}
 
 register("g2-math-b07", 1, {1: b07_level1, 2: b07_level2, 3: b07_level3})
-register("g2-math-b08", 1, {1: b08_level1, 2: b08_level2, 3: b08_level3})
+register("g2-math-b08", 2, {1: b08_level1, 2: b08_level2, 3: b08_level3})
 register("g2-math-b09", 1, {1: b09_level1, 2: b09_level2, 3: b09_level3})
-register("g2-math-b10", 1, mixed(B10_MIX))
+register("g2-math-b10", 2, mixed(B10_MIX))
 register("g2-math-b11", 1, {1: b11_level1, 2: b11_level2, 3: b11_level3})
-register("g2-math-b12", 1, {1: b12_level1, 2: b12_level2, 3: b12_level3})
+register("g2-math-b12", 2, {1: b12_level1, 2: b12_level2, 3: b12_level3})
 register("g2-math-b13", 1, {1: b13_level1, 2: b13_level2, 3: b13_level3})
-register("g2-math-b14", 1, mixed(B14_MIX))
+register("g2-math-b14", 2, mixed(B14_MIX))

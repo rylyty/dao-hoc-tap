@@ -160,8 +160,8 @@ def operation_chain(slug: str, start: int, ops: list[int], solved: bool) -> tupl
     return svg(slug, 600, 160, title, desc, "".join(body))
 
 
-def place_value(slug: str, tens: int, ones: int) -> tuple[str, int, int]:
-    """Tens as rods of ten squares, ones as single squares, with the number they make."""
+def place_value(slug: str, tens: int, ones: int, solved: bool = True) -> tuple[str, int, int]:
+    """Tens as rods of ten squares, ones as single squares; solved adds the counts and the number they make."""
     if not (0 < tens <= 9 and 0 <= ones <= 9):
         raise ValueError(f"place_value needs 1–9 tens and 0–9 ones, got {tens}, {ones}")
     cell, body = 14, []
@@ -170,16 +170,20 @@ def place_value(slug: str, tens: int, ones: int) -> tuple[str, int, int]:
         body += [f'  <rect x="{x}" y="{40 + k * cell}" width="{cell}" height="{cell}" fill="{BLUE}" stroke="{BLUE_D}"/>\n' for k in range(10)]
     ox = 40 + tens * 26 + 40
     body += [f'  <rect x="{ox + (k % 3) * 22}" y="{40 + (k // 3) * 22}" width="{cell}" height="{cell}" fill="{GREEN}" stroke="{GREEN_D}"/>\n' for k in range(ones)]
+    w = max(420, ox + 140)
+    if not solved:
+        return svg(slug, int(w), 220, "Đếm thanh mười và ô vuông lẻ",
+                   "Các thanh mười ô vuông màu xanh dương và các ô vuông lẻ màu xanh lá. Đếm xem có mấy thanh, mấy ô lẻ.",
+                   "".join(body))
     body.append(text(40 + tens * 13, 200, f"{tens} chục", 18, 700, BLUE_D))
     if ones:
         body.append(text(ox + 30, 200, f"{ones} đơn vị", 18, 700, GREEN_D))
-    w = max(420, ox + 140)
     body.append(pill(w / 2, 240, f"{tens} chục {ones} đơn vị: {tens * 10 + ones}", 320))
     return svg(slug, int(w), 280, f"{tens} chục và {ones} đơn vị", f"{tens} thanh mười ô vuông và {ones} ô vuông lẻ tạo thành số {tens * 10 + ones}.", "".join(body))
 
 
-def number_line(slug: str, given: int, answer: int) -> tuple[str, int, int]:
-    """A stretch of the number line around `given`, with a hop of one to `answer`."""
+def number_line(slug: str, given: int, answer: int, solved: bool = True) -> tuple[str, int, int]:
+    """A stretch of the number line around `given`, with a hop of one to `answer` (shown as ? unless solved)."""
     lo = min(given, answer) - 2
     xs = {n: 60 + (n - lo) * 86 for n in range(lo, lo + 7)}
     y = 90
@@ -191,16 +195,20 @@ def number_line(slug: str, given: int, answer: int) -> tuple[str, int, int]:
         if mark:
             color = BLUE if n == given else HI
             body.append(f'  <circle cx="{x}" cy="{y + 32}" r="18" fill="{color}"/>\n')
-        body.append(text(x, y + 39, str(n), 18, 700, "#fff" if mark else INK))
+        label = "?" if n == answer and not solved else str(n)
+        body.append(text(x, y + 39, label, 18, 700, "#fff" if mark else INK))
     a, b = xs[given], xs[answer]
     body.append(f'  <path d="M{a} {y - 14} Q{(a + b) / 2} {y - 54} {b} {y - 14}" fill="none" stroke="{HI}" stroke-width="2.5"/>\n')
     body.append(text((a + b) / 2, y - 46, "+1" if answer > given else "−1", 18, 700, HI))
     word = "liền sau" if answer > given else "liền trước"
+    if not solved:
+        return svg(slug, 640, 160, f"Tìm số {word} của {given}",
+                   f"Tia số quanh {given}; từ {given} nhảy một bước tới ô có dấu hỏi.", "".join(body))
     return svg(slug, 640, 160, f"Số {word} của {given}", f"Tia số từ {lo} đến {lo + 6}; từ {given} nhảy một bước được {answer}, là số {word}.", "".join(body))
 
 
-def column_arith(slug: str, items: list[tuple[int, str, int]]) -> tuple[str, int, int]:
-    """Column additions/subtractions of two-digit numbers, results in red."""
+def column_arith(slug: str, items: list[tuple[int, str, int]], solved: bool = True) -> tuple[str, int, int]:
+    """Column additions/subtractions of two-digit numbers, results in red (a blank box unless solved)."""
     body = []
     for i, (a, op, b) in enumerate(items):
         result = a + b if op == "+" else a - b
@@ -209,14 +217,21 @@ def column_arith(slug: str, items: list[tuple[int, str, int]]) -> tuple[str, int
             body.append(text(x + 70, 52 + row * 36, str(value), 26, 700, INK, "end"))
         body.append(text(x + 10, 70, op if op == "+" else "−", 26, 700, SUB))
         body.append(f'  <line x1="{x + 14}" y1="{100}" x2="{x + 76}" y2="{100}" stroke="{INK}" stroke-width="2"/>\n')
-        body.append(text(x + 70, 134, str(result), 26, 700, HI, "end"))
+        if solved:
+            body.append(text(x + 70, 134, str(result), 26, 700, HI, "end"))
+        else:
+            body.append(f'  <rect x="{x + 20}" y="{108}" width="{56}" height="{36}" rx="6" fill="#fff" stroke="{HI}" stroke-width="2" stroke-dasharray="5 4"/>\n')
         body.append(text(x + 40, 172, f"{chr(97 + i)})", 16, 600, SUB))
+    if not solved:
+        desc = "; ".join(f"{a} {op} {b}" for a, op, b in items)
+        return svg(slug, 50 + 150 * len(items), 196, "Đặt tính rồi tính", f"Đặt tính theo cột: {desc}; kết quả còn trống.", "".join(body))
     desc = "; ".join(f"{a} {op} {b} = {a + b if op == '+' else a - b}" for a, op, b in items)
     return svg(slug, 50 + 150 * len(items), 196, "Đặt tính rồi tính", f"Đặt tính theo cột: {desc}.", "".join(body))
 
 
-def term_labels(slug: str, a: int, op: str, b: int) -> tuple[str, int, int]:
-    """An equation with the name of each part under it (số hạng / tổng, số bị trừ / số trừ / hiệu)."""
+def term_labels(slug: str, a: int, op: str, b: int, ask: int | None = None) -> tuple[str, int, int]:
+    """An equation with the name of each part under it (số hạng / tổng, số bị trừ / số trừ / hiệu).
+    With `ask` (0, 1 or 2) the names are hidden and that part is circled with a question mark under it."""
     plus = op == "+"
     result = a + b if plus else a - b
     if result < 0:
@@ -225,11 +240,20 @@ def term_labels(slug: str, a: int, op: str, b: int) -> tuple[str, int, int]:
     colors = (BLUE_D, GREEN_D, HI)
     xs = (90, 230, 380)
     body = [text(160, 70, "+" if plus else "−", 34, 700, SUB), text(305, 70, "=", 34, 700, SUB)]
+    sign = "+" if plus else "−"
+    if ask is not None:
+        for i, (x, value, color) in enumerate(zip(xs, (a, b, result), colors)):
+            body.append(text(x, 70, str(value), 34, 700, color))
+        x = xs[ask]
+        body.append(f'  <circle cx="{x}" cy="58" r="34" fill="none" stroke="{HI}" stroke-width="3"/>\n')
+        body.append(f'  <line x1="{x}" y1="94" x2="{x}" y2="108" stroke="{HI}" stroke-width="2"/>\n')
+        body.append(text(x, 132, "?", 22, 700, HI))
+        return svg(slug, 470, 150, "Số được khoanh tên là gì?",
+                   f"Phép tính {a} {sign} {b} = {result}; số {(a, b, result)[ask]} được khoanh tròn.", "".join(body))
     for x, value, name, color in zip(xs, (a, b, result), names, colors):
         body.append(text(x, 70, str(value), 34, 700, color))
         body.append(f'  <line x1="{x}" y1="84" x2="{x}" y2="104" stroke="{color}" stroke-width="2"/>\n')
         body.append(text(x, 126, name, 17, 700, color))
-    sign = "+" if plus else "−"
     desc = f"Phép tính {a} {sign} {b} = {result}: " + ", ".join(f"{v} là {n.lower()}" for v, n in zip((a, b, result), names)) + "."
     return svg(slug, 470, 150, "Tên các thành phần của phép tính", desc, "".join(body))
 

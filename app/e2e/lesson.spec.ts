@@ -49,6 +49,10 @@ test("a wrong answer shows the steps, then a new question; two wrongs step back 
   expect(stepped.level).toBe(1);
   await expect(page.getByText("Gợi ý: nhìn hình")).toBeVisible();
   await expect(page.getByTestId("question").locator("img").first()).toBeVisible();
+  // the hint is the question's own picture (answer hidden), never the worked solution
+  const srcs = await page.getByTestId("question").locator("img.prompt-image").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")));
+  expect(srcs.length).toBeGreaterThan(0);
+  expect(srcs.every((src) => src!.includes("-prompt"))).toBe(true);
 });
 
 test("blanks are inputs that take digits only, and the speaker reads the question", async ({ page }) => {
