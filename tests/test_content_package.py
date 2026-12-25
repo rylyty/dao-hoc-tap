@@ -29,6 +29,11 @@ def load_pool(out: Path, lesson: str, level: int) -> dict:
     return json.loads((out / pkg.pool_path(lesson, level)).read_text(encoding="utf-8"))
 
 
+def picture(out: Path, qid: str, src: str) -> str:
+    """A picture's drawing, without the question id it carries in its element ids."""
+    return (out / src).read_text(encoding="utf-8").replace(qid, "")
+
+
 def test_pool_has_requested_size_and_unique_prompts(built: tuple[Path, dict]) -> None:
     out, manifest = built
     for topic in manifest["topics"]:
@@ -36,7 +41,9 @@ def test_pool_has_requested_size_and_unique_prompts(built: tuple[Path, dict]) ->
             for level in (1, 2, 3):
                 qs = load_pool(out, lesson["id"], level)["questions"]
                 assert len(qs) == SMALL
-                keys = [pkg.dedupe_key(q) for q in qs]
+                # same words may come back over a different picture (a generator's `variant`), never over the same one
+                keys = [pkg.dedupe_key(q) + "|" + "|".join(picture(out, q["id"], i["src"]) for i in q["prompt"]["images"])
+                        for q in qs]
                 assert len(set(keys)) == SMALL
 
 
@@ -178,3 +185,18 @@ def test_package_carries_mid_term_papers_with_their_images(built: tuple[Path, di
             for q in s["questions"]:
                 for img in q["prompt"]["images"] + q["solution"]["images"]:
                     assert (out / img["src"]).is_file(), img["src"]
+
+
+def test_a_picture_variant_keeps_same_worded_questions_apart() -> None:
+    """Same words over different pictures ("how many quadrilaterals?") are different questions when the generator
+    names the picture in `variant`; without it, same words are still one question."""
+    def ask(rng: random.Random) -> dict:
+        k = rng.randint(1, 30)
+        return dict(skills=["numbers-to-100"], type="gapfill", prompt="Có bao nhiêu hình?", answer=[str(k)],
+                    steps=[f"Có {k} hình."], variant=f"k{k}")
+    with_variant = LevelGenerator("g2-math-b01", 1, {1: ask, 2: ask, 3: ask})
+    assert len(pkg.build_pool(with_variant, 1, 25, {})) >= 20
+
+    def plain(rng: random.Random) -> dict:
+        return {k: v for k, v in ask(rng).items() if k != "variant"}
+    assert len(pkg.build_pool(LevelGenerator("g2-math-b01", 1, {1: plain, 2: plain, 3: plain}), 1, 25, {})) == 1

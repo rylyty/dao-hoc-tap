@@ -62,7 +62,8 @@ def pool_path(lesson: str, level: int) -> str:
 
 
 def dedupe_key(q: dict) -> str:
-    """Two questions are the same when type, prompt and the set of choices match (order ignored)."""
+    """Two questions are the same when type, prompt and the set of choices match (order ignored). A generator whose
+    same words go with different pictures names the picture in the spec's `variant`, which build_pool adds."""
     return f"{q['type']}|{q['prompt']['text']}|{'/'.join(sorted(q.get('choices', [])))}"
 
 
@@ -79,8 +80,9 @@ def build_pool(gen: LessonGenerator, level: int, size: int, written: dict[str, s
             q = question(qid, spec["type"], gen.lesson, spec["skills"], level, spec["prompt"], spec["answer"],
                          spec["steps"], scratch, choices=spec.get("choices"), prompt_fig=spec.get("prompt_fig"),
                          solution_fig=spec.get("solution_fig"), source_ref=SOURCE_REF)
-            if dedupe_key(q) not in keys:
-                keys.add(dedupe_key(q))
+            key = dedupe_key(q) + (f"|{spec['variant']}" if spec.get("variant") else "")
+            if key not in keys:
+                keys.add(key)
                 written.update(scratch)
                 pool.append(q)
                 break
