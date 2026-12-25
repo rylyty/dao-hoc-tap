@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 160" width="530" height="160" role="img" aria-labelledby="g2-math-end1-de02-q05-prompt-title g2-math-end1-de02-q05-prompt-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-end1-de02-q05-prompt-title">Các hình vẽ được đánh số</title>
+  <desc id="g2-math-end1-de02-q05-prompt-desc">3 hình vẽ được đánh số từ (1) đến (3).</desc>
+  <rect width="530" height="160" rx="16" fill="#FFF8EC"/>
+  <g class="kind"><path d="M35 95 C70 10, 130 130, 170 45" fill="none" stroke="#1F2A44" stroke-width="3"/></g>
+  <text x="100" y="140" font-size="18" font-weight="700" fill="#5B6478" text-anchor="middle">(1)</text>
+  <g class="kind"><line x1="215" y1="70" x2="325" y2="70" stroke="#1F2A44" stroke-width="3"/><circle cx="215" cy="70" r="5" fill="#1F2A44"/><circle cx="325" cy="70" r="5" fill="#1F2A44"/></g>
+  <text x="270" y="140" font-size="18" font-weight="700" fill="#5B6478" text-anchor="middle">(2)</text>
+  <g class="kind"><line x1="362" y1="90" x2="518" y2="50" stroke="#1F2A44" stroke-width="3"/></g>
+  <text x="440" y="140" font-size="18" font-weight="700" fill="#5B6478" text-anchor="middle">(3)</text>
+</svg>

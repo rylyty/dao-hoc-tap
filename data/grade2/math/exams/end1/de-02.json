@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "kind": "exam",
+  "id": "g2-math-end1-de02",
+  "subject": "math",
+  "grade": 2,
+  "title": "Đề kiểm tra cuối học kì 1 – Toán 2 – Đề 2",
+  "duration_min": 40,
+  "total_points": 10.0,
+  "seed": "g2-math-end1-2",
+  "template": "exams/end1/template.json",
+  "image_root": "data/grade2/math/",
+  "scope": {
+    "lessons": [
+      "g2-math-b01",
+      "g2-math-b02",
+      "g2-math-b03",
+      "g2-math-b04",
+      "g2-math-b05",
+      "g2-math-b06",
+      "g2-math-b07",
+      "g2-math-b08",
+      "g2-math-b09",
+      "g2-math-b10",
+      "g2-math-b11",
+      "g2-math-b12",
+      "g2-math-b13",
+      "g2-math-b14",
+      "g2-math-b15",
+      "g2-math-b16",
+      "g2-math-b17",
+      "g2-math-b18",
+      "g2-math-b19",
+      "g2-math-b20",
+      "g2-math-b21",
+      "g2-math-b22",
+      "g2-math-b23",
+      "g2-math-b24",
+      "g2-math-b25",
+      "g2-math-b26",
+      "g2-math-b27",
+      "g2-math-b28",
+      "g2-math-b29",
+      "g2-math-b30",
+      "g2-math-b31",
+      "g2-math-b32",
+      "g2-math-b33",
+      "g2-math-b34",
+      "g2-math-b35",
+      "g2-math-b36"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "mcq",
+      "title": "I. Trắc nghiệm",
+      "questions": [
+        {
+          "id": "g2-math-end1-de02-q01",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b19",
+          "skills": [
+            "addition-within-100-with-carry"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Đặt tính rồi tính: 49 + 2 = ?",
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q01-prompt.svg",
+                "alt": "Đặt tính theo cột: 49 + 2; kết quả còn trống.",
+                "width": 200,
+                "height": 196
+              }
+            ]
+          },
+          "choices": [
+            "41",
+            "50",
+            "52",
+            "51"
+          ],
+          "answer": 3,
+          "solution": {
+            "text": "Vậy 49 + 2 = 51.",
+            "steps": [
+              "Đặt tính thẳng cột, cộng từ phải sang trái.",
+              "Hàng đơn vị: 9 + 2 = 11, viết 1, nhớ 1.",
+              "Hàng chục: 4 thêm 1 bằng 5, viết 5.",
+              "Vậy 49 + 2 = 51."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q01-solution.svg",
+                "alt": "Đặt tính theo cột: 49 + 2 = 51.",
+                "width": 200,
+                "height": 196
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end1-de02-q02",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b23",
+          "skills": [
+            "subtraction-within-100-with-borrow"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Đặt tính rồi tính: 43 − 27 = ?",
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q02-prompt.svg",
+                "alt": "Đặt tính theo cột: 43 - 27; kết quả còn trống.",
+                "width": 200,
+                "height": 196
+              }
+            ]
+          },
+          "choices": [
+            "15",
+            "26",
+            "16",
+            "17"
+          ],
+          "answer": 2,
+          "solution": {
+            "text": "Vậy 43 − 27 = 16.",
+            "steps": [
+              "Đặt tính thẳng cột, trừ từ phải sang trái.",
+              "Hàng đơn vị: 3 không trừ được 7, lấy 13 trừ 7 bằng 6, viết 6, nhớ 1.",
+              "Hàng chục: 2 thêm 1 bằng 3, 4 trừ 3 bằng 1, viết 1.",
+              "Vậy 43 − 27 = 16."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q02-solution.svg",
+                "alt": "Đặt tính theo cột: 43 - 27 = 16.",
+                "width": 200,
+                "height": 196
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end1-de02-q03",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b29",
+          "skills": [
+            "time-hour-minute"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Đồng hồ chỉ mấy giờ?",
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q03-prompt.svg",
+                "alt": "Mặt đồng hồ. Kim ngắn chỉ đúng số 5, kim dài chỉ số 12.",
+                "width": 260,
+                "height": 260
+              }
+            ]
+          },
+          "choices": [
+            "5 giờ 30 phút",
+            "6 giờ",
+            "5 giờ",
+            "5 giờ 15 phút"
+          ],
+          "answer": 2,
+          "solution": {
+            "text": "Đồng hồ chỉ 5 giờ.",
+            "steps": [
+              "Kim ngắn chỉ đúng số 5, vậy là 5 giờ.",
+              "Kim dài chỉ số 12 là giờ đúng.",
+              "Đồng hồ chỉ 5 giờ."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q03-solution.svg",
+                "alt": "Mặt đồng hồ. Kim ngắn chỉ đúng số 5, kim dài chỉ số 12. Đồng hồ chỉ 5 giờ.",
+                "width": 260,
+                "height": 316
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end1-de02-q04",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b30",
+          "skills": [
+            "calendar-day-month"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Xem tờ lịch tháng 11 ở hình bên. Ngày 22 tháng 11 là thứ mấy?",
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q04-prompt.svg",
+                "alt": "Tờ lịch tháng 11 năm 2027, các cột từ Thứ Hai đến Chủ nhật.",
+                "width": 572,
+                "height": 344
+              }
+            ]
+          },
+          "choices": [
+            "Thứ Hai",
+            "Thứ Ba",
+            "Thứ Năm",
+            "Thứ Sáu"
+          ],
+          "answer": 0,
+          "solution": {
+            "text": "Ngày 22 tháng 11 là Thứ Hai.",
+            "steps": [
+              "Tìm ngày 22 trên tờ lịch.",
+              "Nhìn lên đầu cột có ngày đó.",
+              "Ngày 22 tháng 11 là Thứ Hai."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q04-solution.svg",
+                "alt": "Tờ lịch tháng 11 năm 2027, các cột từ Thứ Hai đến Chủ nhật. Ngày 22 được khoanh tròn.",
+                "width": 572,
+                "height": 344
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end1-de02-q05",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b25",
+          "skills": [
+            "point-segment-line-curve"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Hình nào là đoạn thẳng?",
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q05-prompt.svg",
+                "alt": "3 hình vẽ được đánh số từ (1) đến (3).",
+                "width": 530,
+                "height": 160
+              }
+            ]
+          },
+          "choices": [
+            "(1)",
+            "(2)",
+            "(3)"
+          ],
+          "answer": 1,
+          "solution": {
+            "text": "Vậy hình (2) là đoạn thẳng.",
+            "steps": [
+              "Đoạn thẳng có hai đầu là hai điểm.",
+              "Đường thẳng là đường thẳng kéo dài mãi về hai phía, không có hai đầu.",
+              "Đường cong là đường không thẳng.",
+              "Vậy hình (2) là đoạn thẳng."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        },
+        {
+          "id": "g2-math-end1-de02-q06",
+          "type": "multiple_choice",
+          "grade": 2,
+          "lesson": "g2-math-b02",
+          "skills": [
+            "predecessor-successor"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Số liền sau của số 49 là:",
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q06-prompt.svg",
+                "alt": "Tia số quanh 49; từ 49 nhảy một bước tới ô có dấu hỏi.",
+                "width": 640,
+                "height": 160
+              }
+            ]
+          },
+          "choices": [
+            "49",
+            "59",
+            "50",
+            "48"
+          ],
+          "answer": 2,
+          "solution": {
+            "text": "Số liền sau của 49 là 50.",
+            "steps": [
+              "Số liền sau lớn hơn số đã cho 1 đơn vị.",
+              "49 + 1 = 50.",
+              "Số liền sau của 49 là 50."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q06-solution.svg",
+                "alt": "Tia số từ 47 đến 53; từ 49 nhảy một bước được 50, là số liền sau.",
+                "width": 640,
+                "height": 160
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "choose",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "kind": "written",
+      "title": "II. Tự luận",
+      "questions": [
+        {
+          "id": "g2-math-end1-de02-q07",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b24",
+          "skills": [
+            "addition-within-100-with-carry",
+            "subtraction-within-100-with-borrow"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Đặt tính rồi tính: a) 84 − 37 = [ ]; b) 65 + 5 = [ ]; c) 74 − 8 = [ ]; d) 36 + 39 = [ ]",
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q07-prompt.svg",
+                "alt": "Đặt tính theo cột: 84 - 37; 65 + 5; 74 - 8; 36 + 39; kết quả còn trống.",
+                "width": 650,
+                "height": 196
+              }
+            ]
+          },
+          "answer": [
+            "47",
+            "70",
+            "66",
+            "75"
+          ],
+          "solution": {
+            "text": "d) Hàng đơn vị: 6 + 9 = 15, viết 5, nhớ 1. Hàng chục: 3 + 3 = 6, thêm 1 bằng 7, viết 7. 36 + 39 = 75.",
+            "steps": [
+              "a) Hàng đơn vị: 4 không trừ được 7, lấy 14 trừ 7 bằng 7, viết 7, nhớ 1. Hàng chục: 3 thêm 1 bằng 4, 8 trừ 4 bằng 4, viết 4. 84 − 37 = 47.",
+              "b) Hàng đơn vị: 5 + 5 = 10, viết 0, nhớ 1. Hàng chục: 6 thêm 1 bằng 7, viết 7. 65 + 5 = 70.",
+              "c) Hàng đơn vị: 4 không trừ được 8, lấy 14 trừ 8 bằng 6, viết 6, nhớ 1. Hàng chục: 7 trừ 1 bằng 6, viết 6. 74 − 8 = 66.",
+              "d) Hàng đơn vị: 6 + 9 = 15, viết 5, nhớ 1. Hàng chục: 3 + 3 = 6, thêm 1 bằng 7, viết 7. 36 + 39 = 75."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q07-solution.svg",
+                "alt": "Đặt tính theo cột: 84 - 37 = 47; 65 + 5 = 70; 74 - 8 = 66; 36 + 39 = 75.",
+                "width": 650,
+                "height": 196
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "column",
+          "points": 2.0
+        },
+        {
+          "id": "g2-math-end1-de02-q08",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b24",
+          "skills": [
+            "addition-within-100-with-carry"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "Tính: 29 + 48 = [ ]",
+            "images": []
+          },
+          "answer": [
+            "77"
+          ],
+          "solution": {
+            "text": "Vậy 29 + 48 = 77.",
+            "steps": [
+              "Đặt tính thẳng cột, cộng từ phải sang trái.",
+              "Hàng đơn vị: 9 + 8 = 17, viết 7, nhớ 1.",
+              "Hàng chục: 2 + 4 = 6, thêm 1 bằng 7, viết 7.",
+              "Vậy 29 + 48 = 77."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-end1-de02-q09",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b26",
+          "skills": [
+            "polyline-length"
+          ],
+          "difficulty": 1,
+          "prompt": {
+            "text": "Đường gấp khúc ABCD dài bao nhiêu xăng-ti-mét? Trả lời: [ ] cm.",
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q09-prompt.svg",
+                "alt": "Đường gấp khúc ABCD gồm các đoạn thẳng dài 7 cm, 21 cm, 22 cm.",
+                "width": 470,
+                "height": 200
+              }
+            ]
+          },
+          "answer": [
+            "50"
+          ],
+          "solution": {
+            "text": "Đường gấp khúc ABCD dài 50 cm.",
+            "steps": [
+              "Độ dài đường gấp khúc là tổng độ dài các đoạn thẳng của nó.",
+              "7 + 21 + 22 = 50 (cm).",
+              "Đường gấp khúc ABCD dài 50 cm."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q09-solution.svg",
+                "alt": "Đường gấp khúc ABCD gồm các đoạn thẳng dài 7 cm, 21 cm, 22 cm; tổng là 50 cm.",
+                "width": 470,
+                "height": 256
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-end1-de02-q10",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b29",
+          "skills": [
+            "time-hour-minute"
+          ],
+          "difficulty": 2,
+          "prompt": {
+            "text": "4 giờ chiều còn gọi là [ ] giờ.",
+            "images": []
+          },
+          "answer": [
+            "16"
+          ],
+          "solution": {
+            "text": "4 giờ chiều là 16 giờ.",
+            "steps": [
+              "Buổi chiều và buổi tối, cộng thêm 12 vào số giờ.",
+              "4 + 12 = 16.",
+              "4 giờ chiều là 16 giờ."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 1.0
+        },
+        {
+          "id": "g2-math-end1-de02-q11",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b21",
+          "skills": [
+            "addition-within-100-with-carry"
+          ],
+          "difficulty": 3,
+          "prompt": {
+            "text": "Bình có 56 viên bi, Minh có 9 viên bi. Hỏi cả hai bạn có bao nhiêu viên bi? Trả lời: [ ] viên bi.",
+            "images": []
+          },
+          "answer": [
+            "65"
+          ],
+          "solution": {
+            "text": "Đáp số: 65 viên bi.",
+            "steps": [
+              "Tìm cả hai bạn thì làm phép cộng.",
+              "56 + 9 = 65 (viên bi).",
+              "Đáp số: 65 viên bi."
+            ],
+            "images": []
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "word",
+          "points": 1.5
+        },
+        {
+          "id": "g2-math-end1-de02-q12",
+          "type": "gapfill",
+          "grade": 2,
+          "lesson": "g2-math-b26",
+          "skills": [
+            "polyline-length"
+          ],
+          "difficulty": 3,
+          "prompt": {
+            "text": "Đường gấp khúc ABCD dài 53 cm, trong đó AB dài 18 cm, BC dài 25 cm. Đoạn thẳng CD dài bao nhiêu xăng-ti-mét? Trả lời: [ ] cm.",
+            "images": []
+          },
+          "answer": [
+            "10"
+          ],
+          "solution": {
+            "text": "Đáp số: 10 cm.",
+            "steps": [
+              "Các đoạn đã biết dài: 18 + 25 = 43 (cm).",
+              "Đoạn CD dài: 53 − 43 = 10 (cm).",
+              "Đáp số: 10 cm."
+            ],
+            "images": [
+              {
+                "src": "img/g2-math-end1-de02-q12-solution.svg",
+                "alt": "Đường gấp khúc ABCD gồm các đoạn thẳng dài 18 cm, 25 cm, 10 cm; tổng là 53 cm.",
+                "width": 470,
+                "height": 256
+              }
+            ]
+          },
+          "source": {
+            "kind": "original",
+            "ref": "Aligned to Toán 2 (Kết nối tri thức)"
+          },
+          "status": "draft",
+          "format": "fill",
+          "points": 0.5
+        }
+      ]
+    }
+  ],
+  "status": "draft"
+}

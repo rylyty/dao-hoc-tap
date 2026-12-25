@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" role="img" aria-labelledby="g2-math-end1-de01-q11-solution-title g2-math-end1-de01-q11-solution-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-end1-de01-q11-solution-title">Hà: 81 − 75</title>
+  <desc id="g2-math-end1-de01-q11-solution-desc">Sơ đồ đoạn thẳng: Hương 81 ; Hà ít hơn 75 .</desc>
+  <rect width="640" height="290" rx="16" fill="#FFF8EC"/>
+  <text x="124" y="77" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="end">Hương</text>
+  <text x="124" y="157" font-size="18" font-weight="700" fill="#1F2A44" text-anchor="end">Hà</text>
+  <rect x="140" y="50" width="380" height="40" rx="6" fill="#3B82F6"/>
+  <text x="330.0" y="77" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">81 </text>
+  <rect x="140" y="130" width="28" height="40" rx="6" fill="#22A06B"/>
+  <rect x="168" y="130" width="352" height="40" rx="6" fill="none" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="344.07407407407413" y="157" font-size="18" font-weight="700" fill="#E5484D" text-anchor="middle">75</text>
+  <text x="344.07407407407413" y="196" font-size="16" font-weight="600" fill="#E5484D" text-anchor="middle">ít hơn 75</text>
+  <text x="154.07407407407408" y="157" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">6 </text>
+  <rect x="160.0" y="228" width="320" height="44" rx="22" fill="#1F2A44"/>
+  <text x="320" y="257" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">81 − 75 = 6 ()</text>
+</svg>

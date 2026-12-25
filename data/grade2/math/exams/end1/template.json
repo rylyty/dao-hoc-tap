@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "exam-template",
+  "id": "g2-math-end1",
+  "title": "Đề kiểm tra cuối học kì 1 – Toán 2",
+  "duration_min": 40,
+  "total_points": 10.0,
+  "shape_from": "the mid-term papers (exams/mid1/template.json): 6 multiple-choice + written",
+  "scope": "Bài 1–36 (all of semester 1)",
+  "levels": {
+    "1": "nhận biết",
+    "2": "thông hiểu",
+    "3": "vận dụng"
+  },
+  "slots": [
+    {
+      "n": 1,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "phép cộng có nhớ"
+    },
+    {
+      "n": 2,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "phép trừ có nhớ"
+    },
+    {
+      "n": 3,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "xem đồng hồ"
+    },
+    {
+      "n": 4,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "xem lịch"
+    },
+    {
+      "n": 5,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "hình phẳng"
+    },
+    {
+      "n": 6,
+      "section": "mcq",
+      "format": "choose",
+      "level": 1,
+      "points": 0.5,
+      "about": "số đến 100, ki-lô-gam, lít"
+    },
+    {
+      "n": 7,
+      "section": "written",
+      "format": "column",
+      "level": 2,
+      "points": 2.0,
+      "about": "đặt tính rồi tính (cộng, trừ có nhớ)"
+    },
+    {
+      "n": 8,
+      "section": "written",
+      "format": "fill",
+      "level": 2,
+      "points": 1.0,
+      "about": "tìm số, so sánh"
+    },
+    {
+      "n": 9,
+      "section": "written",
+      "format": "fill",
+      "level": 1,
+      "points": 1.0,
+      "about": "độ dài đường gấp khúc, hình tứ giác"
+    },
+    {
+      "n": 10,
+      "section": "written",
+      "format": "fill",
+      "level": 2,
+      "points": 1.0,
+      "about": "giờ trong ngày, xem lịch"
+    },
+    {
+      "n": 11,
+      "section": "written",
+      "format": "word",
+      "level": 3,
+      "points": 1.5,
+      "about": "bài toán có lời văn"
+    },
+    {
+      "n": 12,
+      "section": "written",
+      "format": "fill",
+      "level": 3,
+      "points": 0.5,
+      "about": "vận dụng: hình, thời gian"
+    }
+  ]
+}

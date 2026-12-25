@@ -28,7 +28,12 @@ POOL_SIZE = 50
 MIN_POOL = 20          # a pool may come out smaller than asked when its question space is small
 MAX_REROLLS = 60
 REVIEW_STATUSES = ("reviewed", "needs-fix", "draft")
-PAPERS_DIR = DATA / "grade2" / "math" / "exams" / "mid1"
+EXAMS_DIR = DATA / "grade2" / "math" / "exams"
+# Big Challenge sets, in order: each opens once its first `gate_topics` topics are mastered.
+CHALLENGES = [
+    {"id": "mid1", "title": "Thử thách giữa kì 1", "gate_topics": 3, "badge": "badge-mid1"},
+    {"id": "end1", "title": "Thử thách cuối kì 1", "gate_topics": 7, "badge": "badge-end1"},
+]
 SOURCE_IMG = DATA / "grade2" / "math"
 SOURCE_REF = "Learning Island – original question, aligned to Toán 2 (Kết nối tri thức)"
 
@@ -128,12 +133,22 @@ def skills_with_creatures(topics: list[dict], used: set[str]) -> list[dict]:
 
 
 def package_papers() -> tuple[list[dict], dict[str, dict], set[str]]:
-    """The mid-term papers for the Big Challenge: manifest refs, files by package path, image paths they use."""
+    """The Big Challenge papers of every set: manifest refs, files by package path, image paths they use.
+    Mid-term papers keep the paths they shipped with (papers/de-NN.json); later sets are prefixed with their id."""
     refs, files, images = [], {}, set()
-    for src in sorted(PAPERS_DIR.glob("de-*.json")):
+    for challenge in CHALLENGES:
+        set_refs, set_files, set_images = _papers_of(challenge["id"])
+        refs, files, images = refs + set_refs, files | set_files, images | set_images
+    return refs, files, images
+
+
+def _papers_of(set_id: str) -> tuple[list[dict], dict[str, dict], set[str]]:
+    refs, files, images = [], {}, set()
+    for src in sorted((EXAMS_DIR / set_id).glob("de-*.json")):
         paper = {**load_json(src), "image_root": ""}
-        path = f"papers/{src.name}"
-        refs.append({"id": paper["id"], "title": paper["title"], "path": path, "total_points": paper["total_points"]})
+        path = f"papers/{src.name}" if set_id == "mid1" else f"papers/{set_id}-{src.name}"
+        refs.append({"id": paper["id"], "title": paper["title"], "path": path, "total_points": paper["total_points"],
+                     "set": set_id})
         files[path] = paper
         images |= {img["src"] for s in paper["sections"] for q in s["questions"]
                    for img in q["prompt"]["images"] + q["solution"]["images"]}
@@ -187,7 +202,7 @@ def build_package(out: Path, size: int = POOL_SIZE, ledger: dict | None = None,
     digest = hashlib.sha256(json.dumps(pools, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:12]
     manifest = {"schema_version": 1, "content_version": digest, "subject": "math", "grade": 2,
                 "title": "Toán 2", "starter_blocks": STARTER_BLOCKS, "rare_block": RARE_BLOCK,
-                "block_types": BLOCK_TYPES, "skills": skills, "topics": topics_out, "papers": paper_refs,
+                "block_types": BLOCK_TYPES, "skills": skills, "topics": topics_out, "papers": paper_refs, "challenges": CHALLENGES,
                 "missing_lessons": missing}
     lesson_skills = {les["id"]: set(les["skills"]) for t in topics_out for les in t["lessons"]}
     for pool in pools.values():

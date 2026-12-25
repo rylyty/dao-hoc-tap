@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 196" width="650" height="196" role="img" aria-labelledby="g2-math-end1-de02-q07-prompt-title g2-math-end1-de02-q07-prompt-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-end1-de02-q07-prompt-title">Đặt tính rồi tính</title>
+  <desc id="g2-math-end1-de02-q07-prompt-desc">Đặt tính theo cột: 84 - 37; 65 + 5; 74 - 8; 36 + 39; kết quả còn trống.</desc>
+  <rect width="650" height="196" rx="16" fill="#FFF8EC"/>
+  <text x="120" y="52" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="end">84</text>
+  <text x="120" y="88" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="end">37</text>
+  <text x="60" y="70" font-size="26" font-weight="700" fill="#5B6478" text-anchor="middle">−</text>
+  <line x1="64" y1="100" x2="126" y2="100" stroke="#1F2A44" stroke-width="2"/>
+  <rect x="70" y="108" width="56" height="36" rx="6" fill="#fff" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="90" y="172" font-size="16" font-weight="600" fill="#5B6478" text-anchor="middle">a)</text>
+  <text x="270" y="52" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="end">65</text>
+  <text x="270" y="88" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="end">5</text>
+  <text x="210" y="70" font-size="26" font-weight="700" fill="#5B6478" text-anchor="middle">+</text>
+  <line x1="214" y1="100" x2="276" y2="100" stroke="#1F2A44" stroke-width="2"/>
+  <rect x="220" y="108" width="56" height="36" rx="6" fill="#fff" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="240" y="172" font-size="16" font-weight="600" fill="#5B6478" text-anchor="middle">b)</text>
+  <text x="420" y="52" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="end">74</text>
+  <text x="420" y="88" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="end">8</text>
+  <text x="360" y="70" font-size="26" font-weight="700" fill="#5B6478" text-anchor="middle">−</text>
+  <line x1="364" y1="100" x2="426" y2="100" stroke="#1F2A44" stroke-width="2"/>
+  <rect x="370" y="108" width="56" height="36" rx="6" fill="#fff" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="390" y="172" font-size="16" font-weight="600" fill="#5B6478" text-anchor="middle">c)</text>
+  <text x="570" y="52" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="end">36</text>
+  <text x="570" y="88" font-size="26" font-weight="700" fill="#1F2A44" text-anchor="end">39</text>
+  <text x="510" y="70" font-size="26" font-weight="700" fill="#5B6478" text-anchor="middle">+</text>
+  <line x1="514" y1="100" x2="576" y2="100" stroke="#1F2A44" stroke-width="2"/>
+  <rect x="520" y="108" width="56" height="36" rx="6" fill="#fff" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="540" y="172" font-size="16" font-weight="600" fill="#5B6478" text-anchor="middle">d)</text>
+</svg>

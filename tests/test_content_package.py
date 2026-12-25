@@ -172,9 +172,20 @@ def test_mark_rejects_unknown_status_and_lesson(tmp_path: Path) -> None:
         review_samples.mark(tmp_path / "r.json", "g2-math-b99", "reviewed", "")
 
 
-def test_package_carries_mid_term_papers_with_their_images(built: tuple[Path, dict]) -> None:
+def test_package_lists_two_challenges_each_with_its_papers(built: tuple[Path, dict]) -> None:
+    _, manifest = built
+    assert manifest["challenges"] == [
+        {"id": "mid1", "title": "Thử thách giữa kì 1", "gate_topics": 3, "badge": "badge-mid1"},
+        {"id": "end1", "title": "Thử thách cuối kì 1", "gate_topics": 7, "badge": "badge-end1"},
+    ]
+    by_set = {c["id"]: [p["id"] for p in manifest["papers"] if p["set"] == c["id"]] for c in manifest["challenges"]}
+    assert by_set == {"mid1": [f"g2-math-mid1-de0{n}" for n in (1, 2, 3)], "end1": [f"g2-math-end1-de0{n}" for n in (1, 2, 3)]}
+    # the mid-term papers keep their package paths, so a device that cached them keeps working
+    assert [p["path"] for p in manifest["papers"] if p["set"] == "mid1"] == [f"papers/de-0{n}.json" for n in (1, 2, 3)]
+
+
+def test_package_carries_papers_with_their_images(built: tuple[Path, dict]) -> None:
     out, manifest = built
-    assert [p["id"] for p in manifest["papers"]] == ["g2-math-mid1-de01", "g2-math-mid1-de02", "g2-math-mid1-de03"]
     for ref in manifest["papers"]:
         paper = json.loads((out / ref["path"]).read_text(encoding="utf-8"))
         assert paper["image_root"] == ""

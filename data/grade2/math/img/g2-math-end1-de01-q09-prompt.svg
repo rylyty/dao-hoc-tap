@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200" role="img" aria-labelledby="g2-math-end1-de01-q09-prompt-title g2-math-end1-de01-q09-prompt-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-end1-de01-q09-prompt-title">Đường gấp khúc ABCDE</title>
+  <desc id="g2-math-end1-de01-q09-prompt-desc">Đường gấp khúc ABCDE gồm các đoạn thẳng dài 17 cm, 2 cm, 16 cm, 13 cm.</desc>
+  <rect width="600" height="200" rx="16" fill="#FFF8EC"/>
+  <line class="segment" x1="40" y1="150" x2="170" y2="50" stroke="#3B82F6" stroke-width="4"/>
+  <text x="89.1" y="85.4" font-size="17" font-weight="700" fill="#15803D" text-anchor="middle">17 cm</text>
+  <line class="segment" x1="170" y1="50" x2="300" y2="150" stroke="#3B82F6" stroke-width="4"/>
+  <text x="250.9" y="85.4" font-size="17" font-weight="700" fill="#15803D" text-anchor="middle">2 cm</text>
+  <line class="segment" x1="300" y1="150" x2="430" y2="50" stroke="#3B82F6" stroke-width="4"/>
+  <text x="349.1" y="85.4" font-size="17" font-weight="700" fill="#15803D" text-anchor="middle">16 cm</text>
+  <line class="segment" x1="430" y1="50" x2="560" y2="150" stroke="#3B82F6" stroke-width="4"/>
+  <text x="510.9" y="85.4" font-size="17" font-weight="700" fill="#15803D" text-anchor="middle">13 cm</text>
+  <circle class="point" cx="40" cy="150" r="5" fill="#1F2A44"/>
+  <text x="40" y="176" font-size="20" font-weight="800" fill="#1D4ED8" text-anchor="middle">A</text>
+  <circle class="point" cx="170" cy="50" r="5" fill="#1F2A44"/>
+  <text x="170" y="36" font-size="20" font-weight="800" fill="#1D4ED8" text-anchor="middle">B</text>
+  <circle class="point" cx="300" cy="150" r="5" fill="#1F2A44"/>
+  <text x="300" y="176" font-size="20" font-weight="800" fill="#1D4ED8" text-anchor="middle">C</text>
+  <circle class="point" cx="430" cy="50" r="5" fill="#1F2A44"/>
+  <text x="430" y="36" font-size="20" font-weight="800" fill="#1D4ED8" text-anchor="middle">D</text>
+  <circle class="point" cx="560" cy="150" r="5" fill="#1F2A44"/>
+  <text x="560" y="176" font-size="20" font-weight="800" fill="#1D4ED8" text-anchor="middle">E</text>
+</svg>

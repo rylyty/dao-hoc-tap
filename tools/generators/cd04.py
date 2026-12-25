@@ -13,7 +13,7 @@ from question_kit import mc_numbers, sign_of
 
 ADD = "addition-within-100-with-carry"
 SUB = "subtraction-within-100-with-borrow"
-NAMES = ["An", "Bình", "Mai", "Hà", "Nam", "Lan", "Minh", "Hoa"]
+NAMES = ["An", "Bình", "Mai", "Hà", "Nam", "Lan", "Minh", "Hương"]  # no "Hoa": "Hoa có 8 bông hoa" reads oddly
 THINGS = ["quả cam", "viên bi", "bông hoa", "quyển truyện", "cái kẹo", "con tem"]
 SHOP_ITEMS = ["quyển vở", "hộp sữa", "cái bánh", "chiếc bút chì"]
 Fact = tuple[int, str, int]

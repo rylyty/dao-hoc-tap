@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" width="440" height="240" role="img" aria-labelledby="g2-math-end1-de01-q05-prompt-title g2-math-end1-de01-q05-prompt-desc" font-family="'Be Vietnam Pro', 'Nunito', 'Segoe UI', Arial, sans-serif">
+  <title id="g2-math-end1-de01-q05-prompt-title">Điểm và đoạn thẳng</title>
+  <desc id="g2-math-end1-de01-q05-prompt-desc">Các điểm A, B, C, D.</desc>
+  <rect width="440" height="240" rx="16" fill="#FFF8EC"/>
+  <circle class="point" cx="300" cy="120" r="5" fill="#1F2A44"/>
+  <text x="300" y="106" font-size="20" font-weight="800" fill="#1D4ED8" text-anchor="middle">A</text>
+  <circle class="point" cx="380" cy="190" r="5" fill="#1F2A44"/>
+  <text x="380" y="176" font-size="20" font-weight="800" fill="#1D4ED8" text-anchor="middle">B</text>
+  <circle class="point" cx="220" cy="50" r="5" fill="#1F2A44"/>
+  <text x="220" y="36" font-size="20" font-weight="800" fill="#1D4ED8" text-anchor="middle">C</text>
+  <circle class="point" cx="140" cy="50" r="5" fill="#1F2A44"/>
+  <text x="140" y="36" font-size="20" font-weight="800" fill="#1D4ED8" text-anchor="middle">D</text>
+</svg>
