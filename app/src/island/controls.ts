@@ -22,3 +22,12 @@ export function cellFromHit(point: Vec, normal: Vec): { place: Pos; block: Pos }
   });
   return { place: cell(1), block: cell(-1) };
 }
+
+export type PressAction = "place" | "remove" | "none";
+
+/** What a finished press does. Holding on the ground has no other meaning, so a slow press there still places. */
+export function pressAction(gesture: Gesture, onGround: boolean): PressAction {
+  if (gesture === "drag") return "none";
+  if (gesture === "long-press" && !onGround) return "remove";
+  return "place";
+}

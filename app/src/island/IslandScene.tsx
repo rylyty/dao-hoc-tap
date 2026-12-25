@@ -1,8 +1,8 @@
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Color, Group, InstancedMesh, Object3D, TOUCH } from "three";
-import { classifyGesture, cellFromHit, LONG_PRESS_MS } from "./controls";
+import { classifyGesture, cellFromHit, LONG_PRESS_MS, pressAction } from "./controls";
 import { parseKey, type Pos } from "./voxel";
 
 /** Isometric look: the camera's angle from straight up is fixed; he can only spin around and zoom. */
@@ -78,7 +78,19 @@ function Creature({ color, home, seed }: { color: string; home: Pos; seed: numbe
   );
 }
 
+/** Marks the island ready once its first frame is drawn: before that a tap cannot hit anything. */
+function FirstFrame({ onReady }: { onReady(): void }) {
+  const done = useRef(false);
+  useFrame(() => {
+    if (done.current) return;
+    done.current = true;
+    onReady();
+  });
+  return null;
+}
+
 export function IslandScene({ blocks, creatures, land, colors, onPlace, onRemove }: SceneProps) {
+  const [ready, setReady] = useState(false);
   const half = Math.sqrt(land.size) / 2;
   const ground = useMemo(() => [...land].map((k) => { const [x, z] = k.split(",").map(Number); return { x, y: -1, z }; }), [land]);
   const byType = useMemo(() => {
@@ -87,7 +99,7 @@ export function IslandScene({ blocks, creatures, land, colors, onPlace, onRemove
     return groups;
   }, [blocks]);
 
-  const press = useRef<{ x: number; y: number; at: number; place: Pos; block: Pos; timer: number; done: boolean } | null>(null);
+  const press = useRef<{ x: number; y: number; at: number; place: Pos; block: Pos; timer: number; done: boolean; onGround: boolean } | null>(null);
   const touches = useRef(0);
 
   const down = (e: ThreeEvent<PointerEvent>, isGround: boolean) => {
@@ -100,7 +112,7 @@ export function IslandScene({ blocks, creatures, land, colors, onPlace, onRemove
       p.done = true;
       onRemove(p.block);
     }, LONG_PRESS_MS);
-    press.current = { x: e.nativeEvent.clientX, y: e.nativeEvent.clientY, at: performance.now(), ...cells, timer, done: false };
+    press.current = { x: e.nativeEvent.clientX, y: e.nativeEvent.clientY, at: performance.now(), ...cells, timer, done: false, onGround: isGround };
   };
 
   const up = (e: React.PointerEvent) => {
@@ -111,7 +123,7 @@ export function IslandScene({ blocks, creatures, land, colors, onPlace, onRemove
     window.clearTimeout(p.timer);
     if (p.done) return;
     const moved = Math.hypot(e.clientX - p.x, e.clientY - p.y);
-    if (classifyGesture(performance.now() - p.at, moved) === "tap") onPlace(p.place);
+    if (pressAction(classifyGesture(performance.now() - p.at, moved), p.onGround) === "place") onPlace(p.place);
   };
 
   const move = (e: React.PointerEvent) => {
@@ -123,10 +135,11 @@ export function IslandScene({ blocks, creatures, land, colors, onPlace, onRemove
   };
 
   return (
-    <div className="island-canvas"
+    <div className="island-canvas" data-ready={String(ready)}
          onPointerDownCapture={() => { touches.current += 1; if (touches.current > 1 && press.current) { window.clearTimeout(press.current.timer); press.current = null; } }}
          onPointerUp={up} onPointerCancel={() => { touches.current = 0; press.current = null; }} onPointerMove={move}>
       <Canvas orthographic camera={{ position: [14, 14, 14], zoom: 58, near: -100, far: 200 }} dpr={[1, 2]}>
+        <FirstFrame onReady={() => setReady(true)} />
         <ambientLight intensity={1.6} />
         <directionalLight position={[6, 12, 4]} intensity={2.2} />
         <Cubes cells={ground} color={GROUND[0]} size={1} checker={GROUND} onPointerDown={(e) => down(e, true)} />

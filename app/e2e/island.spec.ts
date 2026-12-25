@@ -2,12 +2,15 @@ import { expect, test, type Page } from "@playwright/test";
 import { openFresh, patchSave } from "./helpers";
 
 async function openIsland(page: Page) {
-  await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.locator(".island-canvas[data-ready='true']")).toBeVisible();
 }
+
+/** Below the centre by a little, so the touch lands in the middle of a cell, not where four cells meet. */
+const CELL_MIDDLE_DY = 20;
 
 async function tapCentre(page: Page, holdMs = 0) {
   const box = (await page.locator("canvas").boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + CELL_MIDDLE_DY);
   await page.mouse.down();
   if (holdMs) await page.waitForTimeout(holdMs);
   await page.mouse.up();
