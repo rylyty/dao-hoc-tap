@@ -1,36 +1,68 @@
 # Session handoff — Learning Island v1
 
-Last updated: 2026-12-24 · Branch: `feat/learning-island` · Base: `main` 2c1c8d4
+Last updated: 2026-12-25 · Branch: `feat/learning-island` · Base: `main` 2c1c8d4 · Not pushed, not merged.
 
 ## Accomplished
+All 15 plan tasks are built and tested. Every feature row in `feature_list.md` from A1 to C6 passes its tests.
+
 - Design approved: `docs/superpowers/specs/2026-12-24-island-learning-app-design.md`.
 - Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` (15 tasks).
-- Git repository created; existing pipeline committed on `main`; work happens on `feat/learning-island`.
+- Git repository created; the existing pipeline is committed on `main`; work happens on `feat/learning-island`.
   `assets/` (textbook PDFs) is git-ignored and stays local.
-
-- Milestone A (content) done: generators for all 18 lessons of topics 1–3 (3 levels each, ~50 questions per pool),
-  content package builder (`tools/build_content_package.py`), review ledger + sample pages (`tools/review_samples.py`).
-
-- Milestone B (game rules) done in `app/` (Vite + React + TypeScript): mastery levels and step-back, rewards and
-  unlocking, question picker and warm-ups, daily-limit clock, progress saved on the iPad (IndexedDB) with safe
-  migration of old/corrupt saves.
-- Lesson player done: warm-ups, rounds of 5, number pad / sign buttons / choices, worked steps after a wrong answer,
-  picture hint on step-back, Vietnamese read-aloud. Tested in WebKit at iPad size (`npm run test:e2e`).
+- **Content (milestone A):** generators for all 18 lessons of topics 1–3 (3 levels each, about 50 questions per
+  pool). The package builder also carries the 3 mid-term papers. Review ledger and sample pages.
+- **Game rules (milestone B):** mastery levels and step-back, rewards and unlocking, question picker and warm-ups,
+  the daily-limit clock, and the save on the iPad (IndexedDB) with safe migration.
+- **App (milestone C):**
+  - Lesson player: rounds of 5, number pad / sign buttons / choices, worked steps after a wrong answer, a picture
+    hint on step-back, and read-aloud.
+  - Island: tap to place, long-press to remove, undo, hotbar, and land that grows with each topic. Creatures hop.
+  - Home: the island with Mây (the cloud mascot, who grows each topic), the topic map, the collection book, the
+    trophy hall, and reward toasts.
+  - Parent area ("Bố mẹ"):
+    - A 4-digit PIN, stored only as a salted hash.
+    - Daily limit with a 5-minute warning; the goodbye screen comes after the current question, and you can add
+      10 minutes.
+    - Each lesson's state and his wrong answers with worked steps; "Báo câu này sai" hides a bad question.
+    - Minutes played over 14 days, bonus blocks, backup to a file and restore.
+  - Big Challenge: unlocks when topics 1–3 are mastered. A mid-term paper with no time limit, scored out of 10.
+    8 points or more wins the "Thử thách lớn" badge and one gold block, the first time only.
+  - Works offline after the first visit (it precaches about 8 MB). It has a home-screen icon and installs from
+    Safari.
+- **Tests at the end:**
+  - pytest: 1909 passed.
+  - Vitest: 106 passed.
+  - Playwright (WebKit, iPad 820×1180): 20 passed, including the offline launch.
 
 ## How to run
-- `cd app && npm run content` (builds questions from `tools/`), then `npm run dev` and open the printed address.
-- Tests: `python -m pytest tests -q` (content), `cd app && npm test && npm run test:e2e` (app).
+- `cd app && npm install && npm run content`, then `npm run dev` and open the printed address.
+- Tests: `python -m pytest tests -q` (content), `cd app && npx vitest run && npx tsc -b && npx playwright test`.
+- Deploy and install on the iPad: `docs/deploy.md`. Playtest checklist: `docs/playtest.md`.
 
 ## Remaining
-- Island building (Task 11), home/collection/trophy hall/topic map (12), parent screen + daily limit + backup (13),
-  Big Challenge mid-term papers (14), offline install + hosting + playtest (15). See `feature_list.md`.
+- Final whole-branch review by a fresh reviewer, then one fix pass (in progress at the time of writing; the
+  result is reported in the final message).
+- Merge or PR: waiting for your review; nothing has been pushed.
+- Later versions: topics 4+ (new generators), blueprints, sound effects, spaced review beyond warm-ups, more than
+  one child per iPad.
 
 ## Blockers / needs you
-- Voice check on his iPad: open the app, tap 🔊 on a word problem, tell me if the Vietnamese voice is clear.
-  (Text is always on screen, so this only affects read-aloud.)
-- Generator review: open `data/review/index.html` (after `python tools/review_samples.py`) and mark lessons.
+- **P1 Voice check:** on his iPad, tap 🔊 on a word problem. Is the Vietnamese voice clear? (The text is always on
+  screen, so this only affects read-aloud.)
+- **P2 Deploy:** choose a static HTTPS host (Cloudflare Pages, Netlify or GitHub Pages) and upload `app/dist`, then
+  add it to his home screen from Safari (`docs/deploy.md`). I did not publish anything: that needs your account.
+- **P3 Playtest:** play a session with him and note what you see in `docs/playtest.md` → `app/src/engine/tuning.ts`.
+- **P4 Question review:** run `python tools/review_samples.py`, open `data/review/index.html`, and mark lessons with
+  `python tools/review_samples.py mark <lesson> reviewed|needs-fix`. All questions are still marked `draft`.
 
 ## Decisions
-- Progress stays on the iPad (IndexedDB) with backup/restore files; no backend in v1 (parent's choice).
-- Start at topic 1 as revision before the exam (parent's choice).
-- Build executed by Claude in one session; parent reviews later (parent's choice).
+- Progress stays on the iPad (IndexedDB) with backup/restore files; no backend in v1 (your choice).
+- He starts at topic 1 as revision before the exam (your choice).
+- Claude built everything in one session; you review later (your choice).
+- The implementer's rulings on the plan are listed in `.superpowers/sdd/2026-12-24-learning-island/progress.md`
+  (lines with "Ruling:"), and are summarised in the final message. Examples:
+  - The home screen is the island.
+  - A slow press on the ground still places a block.
+  - Gap-fill points are shared per blank.
+  - The Big Challenge reward is given once.
+  - "Báo câu này sai" lives in the parent area.
