@@ -84,7 +84,7 @@ Rive scenes); a Games hub and Elo ranking exist alongside lessons.
 | PDF reading | PyMuPDF + Pillow, used once to render scanned textbook pages for reading; textbooks have no text layer (PDF page = printed page + 1) |
 | Pictures | Hand-written SVG generator (`tools/svgkit.py`), accessible `<title>`/`<desc>` |
 | Data format | JSON, UTF-8, `schema_version: 1` |
-| Tests | pytest (3646 tests) |
+| Tests | pytest (7469 tests) |
 | Review | Static HTML preview pages, checked in headless Chrome |
 
 ### 2.2 Layout
@@ -99,9 +99,15 @@ tools/
                           place value, number line, column arithmetic, term labels, balance scale, bottles
   build_questions_cd02.py question bank for Toán 2 topic 2
   build_papers_mid1.py    mid-term-1 paper generator (template of 11 slots, seeded)
-  build_papers_end1.py    end-of-semester-1 paper generator (12 slots drawn from the lesson generators, seeded)
+  build_papers.py         later Big Challenge papers, one template per set: end1 (Bài 1–36), mid2 (Bài 37–54),
+                          end2 (Bài 1–75); 12 slots drawn from the lesson generators, seeded
   svg_time.py, svg_shapes.py  figures for topics 5–6: clocks, month calendars, points/lines, polylines,
                           shape rows, strips/fans to count, cut pieces, ruler
+  svg_groups.py, svg_place.py, svg_solids.py, svg_money.py, svg_data.py, svg_length.py  figures for topics
+                          8–13: equal groups and sharing, hundreds/tens/ones blocks, number lines, solids and
+                          everyday objects, money notes, scattered shapes, tally tables, picture charts, a ball
+                          bag, a ruler in cm/dm/m
+  number_words.py         Vietnamese words for 0–1000 ("ba trăm linh năm")
   build_roadmap_mid1.py   Semester Prep road map for mid-term 1
   validate_content.py     cross-file validator (exit 1 on any problem), incl. the app content package
   generators/             one question generator per lesson (3 levels each), registered in GENERATORS
@@ -110,7 +116,7 @@ tools/
 data/grade2/<subject>/
   topic.json              topics → lessons → skills
   questions/<topic>.json  question banks
-  exams/mid1/, exams/end1/  template.json + de-NN.json papers
+  exams/mid1/, exams/end1/, exams/mid2/, exams/end2/  template.json + de-NN.json papers
   roadmaps/mid1.json      road map
   img/                    <question-id>-{prompt,solution}.svg
 tests/test_content_tools.py
@@ -162,9 +168,10 @@ Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All co
   `pools {"1","2","3"}`, `generator_version`, `status`, and `missing_lessons` (in scope, no generator yet).
 - `pools/<bNN>-L<level>.json`: up to 50 questions with distinct prompts, ids `g2m-<bNN>-L<level>-<nnn>`,
   `difficulty` = level, seeded by lesson + level + generator version (reproducible).
-- `img/`: question and solution SVGs. Scope: all of semester 1, lessons Bài 1–36 (`APP_LAST_LESSON`, separate
-  from the mid-term papers' Bài 1–18). Each topic unlocks its own block: stone, glass, brick, sand, leaf, snow,
-  flower (gold is the rare block). Each of the 26 skills has its own original animal friend.
+- `img/`: question and solution SVGs. Scope: all of Toán 2, lessons Bài 1–75 (`APP_LAST_LESSON`, separate
+  from each paper set's scope). Each topic unlocks its own block: stone, glass, brick, sand, leaf, snow, flower,
+  amethyst, water, coral, moss, marble, coal, crystal (gold is the rare block). Each of the 47 skills has its own
+  original animal friend.
 - Generators written: topic 1 (Bài 1–6, `generators/cd01.py`; Bài 6 mixes Bài 1–5), topic 2 (Bài 7–14,
   `generators/cd02.py`; Bài 10 and 14 mix the lessons before them). Additions/subtractions in Bài 7, 8, 11, 12
   always cross 10; numbers stay ≤ 20. Topic 3 (Bài 15–18, `generators/cd03.py`): kg and l, with balance-scale
@@ -175,7 +182,20 @@ Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All co
   cutting, measuring with a ruler; "draw" skills become picture questions. Topic 6 (Bài 29–32, `cd06.py`): clocks
   at :00/:15/:30/:45, times of day, real month calendars (years 2025–2027 only in pictures), weekdays.
   Topic 7 (Bài 33–36, `cd07.py`): review lessons drawing from at least three of the lessons they review.
-  All 36 lessons in scope have generators (tested). A spec may name its picture in `variant`, so the same words
+  Topic 8 (Bài 37–45, `cd08.py`): multiplication and division with the tables of 2 and 5 only (numbers ≤ 50);
+  2 × 3 is "2 được lấy 3 lần" = 2 + 2 + 2, division uses ":" and never divides by 1. Topic 9 (Bài 46–47,
+  `cd09.py`): cylinders and spheres among cubes and boxes, and everyday objects of those shapes. Topic 10
+  (Bài 48–54, `cd10.py`): numbers to 1000, place value, round tens and hundreds, reading numbers in words
+  (numbers whose last two digits are 24…94 are not asked in words: "tư" and "bốn" are both read), expanded form,
+  comparing and ordering. Topic 11 (Bài 55–58, `cd11.py`): dm, m, km and Vietnamese money (plain original note
+  cards of 100, 200, 500, 1000 đồng); the hands-on Bài 57 becomes reading a ruler, choosing a unit and comparing
+  lengths. Topic 12 (Bài 59–63, `cd12.py`): column addition and subtraction to 1000; Bài 59/61 never carry,
+  Bài 60/62 carry or borrow in exactly one column; steps follow the textbook ("viết 3, nhớ 1", "hạ 7"); round
+  hundreds are done in the head. Topic 13 (Bài 64–67, `cd13.py`): counting from scattered shapes, tally tables
+  and picture charts; "chắc chắn / có thể / không thể" as multiple choice about drawing one ball from a bag.
+  Topic 14 (Bài 68–75, `cd14.py`): year-end review lessons built with topic 7's `review`. Numbers in questions
+  stay ≤ 100 up to Bài 47 and ≤ 1000 from Bài 48; a typed answer never passes 999 (1000 appears only as a
+  choice). All 75 lessons in scope have generators (tested). A spec may name its picture in `variant`, so the same words
   over different pictures ("how many quadrilaterals?") stay separate questions.
 - Two questions count as the same when type, prompt and the set of choices match.
 - Review: `data/review.json` maps `<lesson>@<generator version>` → `{status: reviewed|needs-fix|draft, note}`;
@@ -196,8 +216,8 @@ Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All co
 
 - Figure arguments and worked steps repeat the question's numbers as separate literals in the topic-2 bank.
 - Skill tags for Tiếng Việt come from keyword rules over lesson titles.
-- Semester split for Tiếng Anh (after Unit 8), the mid-term scope (Bài 1–18) and the semester-1 scope
-  (Bài 1–36) are assumptions.
+- Semester split for Tiếng Anh (after Unit 8) and the paper scopes (mid-term 1: Bài 1–18, end of semester 1:
+  Bài 1–36, mid-term 2: Bài 37–54, end of year: Bài 1–75) are assumptions.
 
 ---
 
@@ -249,7 +269,7 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   level-1 question has a prompt picture that hides the answer (rods without counts, "?" on the number line, a
   blank result box, the asked term circled); the step-back hint is that picture. The solution picture appears only
   after answering. `speech.ts` reads the prompt in vi-VN (rate 0.85, device voice
-  preferred; signs/blanks read as words), automatically when `settings.readAloud`, and via the 🔊 button.
+  preferred; signs, blanks, ×, − and a dividing ":" read as words), automatically when `settings.readAloud`, and via the 🔊 button.
 - Look: sky gradient, white cloud card, chunky "block" buttons that press down (Baloo 2, self-hosted via
   @fontsource, Vietnamese subset); round progress = 5 block slots (green = right, honey = tried).
 - Voice check on his iPad (list `vi` voices, read two word problems): **pending — needs the parent's iPad**.
@@ -257,7 +277,8 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   land (or below ground), at height ≥ 12, or on a taken cell — inventory unchanged; `remove` gives the block back;
   `undo` reverses the last of up to 10 actions (map + inventory; history is per visit, not saved). Land = 8×8
   start patch, widened on every side by 2 cells for each of the first 3 mastered topics and by 1 cell for each
-  later one (a fully grown island, 28×28, fits an iPad in portrait at the widest zoom, 18 px per block). `controls.ts`: tap
+  later one, up to 32×32 (`MAX_HALF`, reached at topic 9; a 32×32 island fits an iPad in portrait at the widest
+  zoom, 18 px per block, so topics 10–14 add no land). `controls.ts`: tap
   (< 500 ms, ≤ 12 px) = place beside the tapped face, hold 500 ms = remove, movement = drag; one finger never
   rotates, two fingers spin/zoom. `IslandScene` (react-three-fiber): orthographic isometric camera with a fixed
   tilt, meadow checker ground on a rock cone, one instanced mesh per block type; `IslandView`: hotbar with counts
@@ -283,7 +304,8 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   extra minutes.
 - `app/src/challenge/` (Big Challenge): one set per exam, listed in `manifest.challenges`
   (`{id, title, gate_topics, badge}`): "Thử thách giữa kì 1" (`mid1`, opens when topics 1–3 are mastered,
-  `badge-mid1`) and "Thử thách cuối kì 1" (`end1`, topics 1–7, `badge-end1`). The content package copies
+  `badge-mid1`), "Thử thách cuối kì 1" (`end1`, topics 1–7, `badge-end1`), "Thử thách giữa kì 2" (`mid2`,
+  topics 1–10, `badge-mid2`) and "Thử thách cuối năm" (`end2`, topics 1–14, `badge-end2`). The content package copies
   `exams/<set>/de-*.json` to `papers/` (mid-term papers keep `papers/de-NN.json`; others are
   `papers/<set>-de-NN.json`; image root "", SVGs into `img/`) and lists them in `manifest.papers` with
   `total_points` and `set`. A package without `challenges` is read as one mid-term set. The map shows one stone
@@ -296,7 +318,9 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   the trophy shelf under the set's title) and 1 rare gold block; the best score per paper is saved (`challenges`). A
   daily limit reached mid-paper lets him hand it in first.
 - Offline install (`vite.config.ts`, vite-plugin-pwa): the service worker precaches the app and the whole
-  content package (4,583 files, 20.5 MB with semester 1) on the first visit; afterwards it opens with no network. Web app
+  content package (8,644 files, 41 MB with all 75 lessons) on the first visit; afterwards it opens with no network.
+  Installing takes minutes (headless WebKit caches about 35 files a second from a local server), and the app
+  works online meanwhile. Web app
   manifest "Đảo Học Tập" (standalone, original Mây-and-island icon 180/192/512 px, apple-touch-icon). Updates
   install in the background and apply on the next launch; the IndexedDB save is untouched. `BASE_PATH` sets the
   base for sub-folder hosting. Deploy and install steps: `docs/deploy.md`; playtest checklist: `docs/playtest.md`.
@@ -305,8 +329,8 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
 
 ## 4. What does not exist yet
 
-- Grade 2 maths semester 2 (topics 8–14, Bài 37–75) and its papers; other grades and subjects.
+- Other grades and subjects.
 - More than one learner profile per iPad; any sync between devices (backup files are the only transfer).
 - Blueprints, sound effects and the spaced-review schedule beyond warm-ups (planned for a later version).
-- Semester 1 (topics 4–7, end-of-semester papers) is not deployed yet: https://dao-hoc-tap.netlify.app still
+- Topics 4–14 and the three later paper sets are not deployed yet: https://dao-hoc-tap.netlify.app still
   serves topics 1–3. Installing on his iPad is a parent step (`docs/deploy.md`).

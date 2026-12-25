@@ -45,12 +45,33 @@ Plan: `docs/superpowers/plans/2026-12-25-semester-1-topics.md`.
 | D3 | Generators topic 5 (Bài 25–28): flat shapes, polylines, measuring | done | same file |
 | D4 | Generators topic 6 (Bài 29–32): clocks and real month calendars | done | same file |
 | D5 | Generators topic 7 (Bài 33–36): review lessons drawing from the lessons they review | done | same file |
-| D6 | Package scope Bài 1–36, 4 new topic blocks, 26 animal friends (one per skill) | done | `test_content_package.py` (19), `test_generators_sem1.py::test_app_scope_is_all_of_semester_1_with_generators` |
-| D7 | End-of-semester-1 practice papers (3 × 12 questions, 10 points) + `challenges` in the manifest | done | `tests/test_papers_end1.py` (5), `test_content_package.py::test_package_lists_two_challenges_each_with_its_papers` |
+| D6 | Package scope Bài 1–36, 4 new topic blocks, 26 animal friends (one per skill) | done | `test_content_package.py` (19), `test_generators_sem1.py::test_app_scope_is_the_whole_year_with_generators` (scope now Bài 1–75, see E9) |
+| D7 | End-of-semester-1 practice papers (3 × 12 questions, 10 points) + `challenges` in the manifest | done | `tests/test_papers_end1.py` (5), `test_content_package.py::test_package_lists_four_challenges_each_with_its_papers`; built by `tools/build_papers.py` since E10 |
 | D8 | Big Challenge per set: mid-term (topics 1–3) and end of semester 1 (topics 1–7), each with its own badge | done | `challenge.test.ts` (12), `progressView.test.ts` (set badges), `e2e/challenge.spec.ts` (5) |
 | D9 | Island fits all 7 land rings (later topics widen by 1 cell a side; 28×28 fits at the widest zoom) | done | `voxel.test.ts` (2 new), WebKit screenshot at the widest zoom |
 | D10 | Deploy semester 1 to https://dao-hoc-tap.netlify.app | todo (waiting for your OK) | — |
-| D11 | Semester 2 (topics 8–14, Bài 37–75) | todo | — |
+| D11 | Semester 2 (topics 8–14, Bài 37–75) | done (see section E) | — |
+
+## E. Semester 2 (topics 8–14, Bài 37–75)
+
+Plan: `docs/superpowers/plans/2026-12-25-semester-2-topics.md`. Rulings: `docs/superpowers/plans/2026-12-25-semester-2-rulings.md`.
+
+| # | Feature | Status | Tests |
+|---|---|---|---|
+| E1 | Figures: equal groups and sharing, place-value blocks, number lines, solids and objects, money notes, scattered shapes, tally tables, picture charts, ball bag, ruler (`svg_groups.py`, `svg_place.py`, `svg_solids.py`, `svg_money.py`, `svg_data.py`, `svg_length.py`) | done | `tests/test_sem2_figures.py` (32) |
+| E2 | Generators topic 8 (Bài 37–45): multiplying and dividing with the tables of 2 and 5 | done | `tests/test_generators_sem2.py` (3758 across E2–E8, incl. 5 final-review fixes) |
+| E3 | Generators topic 9 (Bài 46–47): cylinders and spheres | done | same file |
+| E4 | Generators topic 10 (Bài 48–54): numbers to 1000, place value, round numbers, words, expanded form, comparing | done | same file, `tests/test_number_words.py` (20) |
+| E5 | Generators topic 11 (Bài 55–58): dm, m, km and Vietnamese money | done | same file |
+| E6 | Generators topic 12 (Bài 59–63): column adding and subtracting to 1000 (no carry / exactly one carry) | done | same file |
+| E7 | Generators topic 13 (Bài 64–67): tallies, picture charts, certain / possible / impossible | done | same file |
+| E8 | Generators topic 14 (Bài 68–75): year-end review lessons | done | same file |
+| E9 | Package scope Bài 1–75, 7 more topic blocks, 47 animal friends (one per skill) | done | `test_content_package.py` (19), `test_generators_sem1.py::test_app_scope_is_the_whole_year_with_generators` |
+| E10 | Papers: one builder for end1 / mid2 / end2 (3 × 12 questions, 10 points each); mid-term 2 (Bài 37–54) and end of year (Bài 1–75); 4 challenge sets in the manifest | done | `tests/test_papers_sem2.py` (13), `tests/test_papers_end1.py` (5), `test_content_package.py::test_package_lists_four_challenges_each_with_its_papers` |
+| E11 | Island stops growing at 32×32 (topics 8–9 add 1 cell a side) and still fits an iPad in portrait | done | `voxel.test.ts` (2 new) |
+| E12 | App runs all 14 topics and 4 challenges end to end, offline after one visit (8,644 files, 41 MB) | done | Playwright 22/22 (WebKit, iPad 820×1180) |
+| E14 | Read-aloud says × (nhân), a dividing ":" (chia) and the textbook minus sign (trừ) | done | `speech.test.ts` (1 new); the iPad's voice itself still needs P1 |
+| E13 | Deploy topics 4–14 to https://dao-hoc-tap.netlify.app | todo (waiting for your OK) | — |
 
 ## Needs the parent / the iPad
 
@@ -59,4 +80,4 @@ Plan: `docs/superpowers/plans/2026-12-25-semester-1-topics.md`.
 | P1 | Vietnamese voice check on his iPad | todo |
 | P2 | Deploy to an HTTPS host and install on his iPad | deployed to https://dao-hoc-tap.netlify.app; install on the iPad: todo |
 | P3 | Playtest with him and tune rewards | todo |
-| P4 | Review question generators (sample pages), now 36 lessons | todo |
+| P4 | Review question generators (sample pages), now 75 lessons | todo |

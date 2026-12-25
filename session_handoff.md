@@ -1,6 +1,79 @@
 # Session handoff — Learning Island
 
-Last updated: 2026-12-25 · Merged into `main` locally (fast-forward; `feat/semester-1` deleted) · Not pushed, not deployed.
+Last updated: 2026-12-25 · Semester 2 is on branch `feat/semester-2` (not merged) · Not pushed, not deployed.
+
+## Round 3: all of semester 2 (topics 8–14)
+
+You asked: "build the question for semester 2". This round adds topics 8–14 (Bài 37–75), so the app now covers
+all of Toán 2, plus mid-term-2 and end-of-year practice papers.
+
+### Accomplished
+- Plan: `docs/superpowers/plans/2026-12-25-semester-2-topics.md`. Decisions I made for you, the final review and
+  the deferred minors: `docs/superpowers/plans/2026-12-25-semester-2-rulings.md`.
+- **New pictures:**
+  - Plates of equal groups, and sharing into plates.
+  - Hundreds, tens and ones blocks, and number lines.
+  - Cylinders, spheres, cubes and boxes, and everyday objects of those shapes.
+  - Plain money notes (100, 200, 500 and 1000 đồng), not copies of real notes.
+  - Scattered shapes to count, tally tables, picture charts and a bag of coloured balls.
+  - A ruler in cm, dm or m.
+- **Question generators** for 39 more lessons, 3 levels each:
+  - Topic 8 (Bài 37–45): multiplying and dividing with the tables of 2 and 5. 2 × 3 is "2 được lấy 3 lần" =
+    2 + 2 + 2, as in the book.
+  - Topic 9 (Bài 46–47): cylinders and spheres.
+  - Topic 10 (Bài 48–54): numbers to 1000. Place value, round tens and hundreds, reading numbers in words, expanded
+    form, comparing and ordering.
+  - Topic 11 (Bài 55–58): dm, m, km and Vietnamese money. The measuring lesson becomes reading a ruler and
+    choosing the right unit.
+  - Topic 12 (Bài 59–63): column sums to 1000. Bài 59 and 61 never carry; Bài 60 and 62 carry in exactly one
+    column. The worked steps talk like the book: "viết 3, nhớ 1", "hạ 7".
+  - Topic 13 (Bài 64–67): counting from pictures, tally tables, picture charts, and chắc chắn / có thể / không thể
+    about drawing a ball from a bag.
+  - Topic 14 (Bài 68–75): year-end review lessons.
+- **App package:** the app now covers Bài 1–75 (14 topics). Each new topic unlocks its own block (Thạch anh tím,
+  Nước, San hô, Rêu, Cẩm thạch, Than, Pha lê). There are 21 more animal friends, one for each of the 47 skills.
+- **Papers:** 3 mid-term-2 papers (Bài 37–54) and 3 end-of-year papers (Bài 1–75, mostly semester 2), 12 questions
+  and 10 points each. One builder now makes all the later paper sets; the end-of-semester-1 papers are unchanged.
+- **Big Challenge:** four stones on the map now. "Thử thách giữa kì 2" opens after topics 1–10 and "Thử thách cuối
+  năm" after topics 1–14, each with its own badge. The app needed no change for this.
+- **Island:** topics 8 and 9 widen the land by 1 cell a side, then it stops at 32×32, the widest that fits the
+  iPad screen when he pinches out. Saved islands never shrink.
+- **Final review** by a fresh reviewer found no critical problems. It ran every new lesson with 2,000 seeds and
+  built 300 papers per set without a failure. I fixed 6 findings, each with a test that failed first:
+  - "Trong phép nhân 5 × 1 = 5, số 5 gọi là gì?" had two right answers (thừa số and tích).
+  - Bài 37 hints said "Nhẩm bảng nhân 3"; Toán 2 only teaches the tables of 2 and 5, and Bài 37 comes before them.
+    The hint now counts the repeated sum.
+  - The ruler picture's unit was printed on top of its "10".
+  - Bài 57 measured a 9 dm book and a 9 cm paper clip; each object now has a believable size.
+  - Read-aloud did not say ×, ":" (chia) or the textbook's "−". This is the one app change in this round.
+  - A column subtraction's steps spelled "05" for 599 − 594.
+  The shipped papers 1–3 of each set never drew the faulty questions, so they did not change.
+- **Tests at the end:**
+  - pytest: 7469 passed.
+  - Vitest: 131 passed. `tsc -b` is clean.
+  - Playwright (WebKit, iPad 820×1180): 22 passed, including all four challenges and the offline launch.
+- **Offline download:** the first visit now caches 41 MB (8,644 files), about twice as much as before. In the
+  browser test the download took about 4½ minutes. On his iPad, open the updated app on Wi-Fi and leave it open
+  for a few minutes. The app works online while it downloads.
+
+### Remaining
+- Merging `feat/semester-2` into `main`, pushing to GitHub, and deploying to https://dao-hoc-tap.netlify.app all
+  need your OK. The live site still has topics 1–3; `main` (semester 1) is not pushed either.
+- 3 minor review findings are deferred; they are listed in the rulings file.
+- **Screen size:** a fully grown 32×32 island fits an 820-px-wide iPad (iPad 10th/11th gen, iPad Air) at the
+  widest zoom. It would be a few pixels too wide on a 10.2-inch iPad or an iPad mini. His iPad (11th gen) is fine.
+
+### Blockers / needs you
+- **Check the new questions:** run `python tools/review_samples.py`, open `data/review/index.html`, and mark lessons.
+  All questions are still `draft`. The ones most worth a look:
+  - choosing a unit of length (Bài 57);
+  - numbers in words (Bài 51);
+  - the chance questions (Bài 66).
+- **Voice check (P1):** on his iPad, tap 🔊 on "4 × [ ] = 20" and "[ ] : 2 = 7". You should hear "nhân" and "chia".
+
+### Decisions
+- Built without further questions; you review later (your choice).
+- Everything else I decided is in the rulings file, with what each costs if it turns out wrong.
 
 ## Round 2: all of semester 1 (topics 4–7)
 
