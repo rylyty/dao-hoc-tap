@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { backupFileName, exportBackup, parseBackup } from "./backup";
+import { backupFileName, exportBackup, parseBackup, restoreInto } from "./backup";
 import { freshState } from "../store/schema";
 import { manifestFixture, mastered } from "../test/fixtures";
 
@@ -26,5 +26,13 @@ describe("backup and restore", () => {
   it("does not carry the recovery flag into a restored state", () => {
     const save = { ...freshState(m, NOW), recoveredFromError: true };
     expect(parseBackup(exportBackup(save, NOW), m, NOW).recoveredFromError).toBe(false);
+  });
+
+  it("restoring keeps the PIN in use now, so a forgotten old PIN does not come back", () => {
+    const old = { ...freshState(m, NOW), stars: 7, settings: { ...freshState(m, NOW).settings, pinHash: "old", pinSalt: "s1", dailyLimitMin: 30 } };
+    const now = { ...freshState(m, NOW), settings: { ...freshState(m, NOW).settings, pinHash: "new", pinSalt: "s2" } };
+    const restored = restoreInto(now, parseBackup(exportBackup(old, NOW), m, NOW));
+    expect(restored.stars).toBe(7);
+    expect(restored.settings).toMatchObject({ pinHash: "new", pinSalt: "s2", dailyLimitMin: 30 });
   });
 });

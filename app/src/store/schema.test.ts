@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { freshState, migrate, SCHEMA_VERSION } from "./schema";
 import { STARTER_BLOCKS_EACH } from "../engine/tuning";
-import { manifestFixture } from "../test/fixtures";
+import { manifestFixture, mastered } from "../test/fixtures";
 
 const manifest = manifestFixture();
 const NOW = new Date(2026, 11, 24, 18, 0);
@@ -48,5 +48,49 @@ describe("saved state schema", () => {
     const m = migrate({ ...rest, stars: 5 }, manifest, NOW);
     expect(m.stars).toBe(5);
     expect(m.settings.readAloud).toBe(true);
+  });
+
+  it("forgets a lesson's question history when its generator version changed (same ids, new questions)", () => {
+    const s = { ...freshState(manifest, NOW), lessonVersions: { L1: 1, L2: 1 },
+      seen: { "g2m-L1-L1-001": 1, "g2m-L2-L1-001": 2 }, mistakes: { L1: ["g2m-L1-L1-002"], L2: ["g2m-L2-L1-003"] },
+      reported: ["g2m-L1-L2-003", "g2m-L2-L2-004"] };
+    const bumped = { ...manifest, topics: manifest.topics.map((t) => ({ ...t,
+      lessons: t.lessons.map((l) => (l.id === "L1" ? { ...l, generator_version: 2 } : l)) })) };
+    const m = migrate(s, bumped, NOW);
+    expect(m.seen).toEqual({ "g2m-L2-L1-001": 2 });
+    expect(m.mistakes).toEqual({ L2: ["g2m-L2-L1-003"] });
+    expect(m.reported).toEqual(["g2m-L2-L2-004"]);
+    expect(m.lessonVersions).toMatchObject({ L1: 2, L2: 1 });
+    expect(freshState(manifest, NOW).lessonVersions).toEqual({ L1: 1, L2: 1, L3: 1, L4: 1 });
+  });
+
+  it("repairs malformed nested data instead of crashing later", () => {
+    const s = { ...freshState(manifest, NOW),
+      progress: { L1: { level: 1 }, L2: mastered(), L3: "x" },
+      mistakes: { L1: "abc", L2: ["g2m-L2-L1-001", 5] },
+      seen: { "g2m-L1-L1-001": "x", "g2m-L1-L1-002": 3 },
+      inventory: { wood: "lots", grass: 4 }, usage: { "2026-12-24": -3, "2026-12-23": 12 },
+      island: { "0,0,0": "grass", "1,0,0": 7 }, badges: ["b1", 2], reported: [null],
+      settings: { dailyLimitMin: "30", pinHash: 5, pinSalt: null, readAloud: "yes", sound: true },
+      challenges: { p1: "ten" }, stars: "many" };
+    const m = migrate(JSON.parse(JSON.stringify(s)), manifest, NOW);
+    expect(m.recoveredFromError).toBe(false);
+    expect(m.progress).toEqual({ L2: mastered() });
+    expect(m.mistakes).toEqual({ L2: ["g2m-L2-L1-001"] });
+    expect(m.seen).toEqual({ "g2m-L1-L1-002": 3 });
+    expect(m.inventory).toEqual({ grass: 4 });
+    expect(m.usage).toEqual({ "2026-12-23": 12 });
+    expect(m.island).toEqual({ "0,0,0": "grass" });
+    expect(m.badges).toEqual(["b1"]);
+    expect(m.reported).toEqual([]);
+    expect(m.settings).toEqual({ dailyLimitMin: null, pinHash: null, pinSalt: null, readAloud: true, sound: true });
+    expect(m.challenges).toEqual({});
+    expect(m.stars).toBe(0);
+  });
+
+  it("never throws, whatever the record holds", () => {
+    const weird = [{ schemaVersion: 1, mistakes: { L1: "abc" } }, { schemaVersion: 1, progress: { L1: null } },
+      { schemaVersion: 1, settings: null }, { schemaVersion: 1, profile: "x" }];
+    for (const raw of weird) expect(() => migrate(raw, manifest, NOW)).not.toThrow();
   });
 });

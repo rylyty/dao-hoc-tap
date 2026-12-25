@@ -83,9 +83,9 @@ export function createGame(deps: GameDeps) {
         }
         const before = save.progress[input.lessonId] ?? newLessonProgress();
         let event: MasteryEvent = "none";
-        if (input.warmup) {
-          if (!input.correct) next = { ...next, review: union(save.review, [input.lessonId]) };
-        } else {
+        if (input.warmup && !input.correct) next = { ...next, review: union(save.review, [input.lessonId]) };
+        if (input.correct && before.mastered) next = { ...next, review: save.review.filter((id) => id !== input.lessonId) };
+        if (!input.warmup) {
           const result = recordAnswer(before, input.correct);
           event = result.event;
           next = { ...next, progress: { ...save.progress, [input.lessonId]: result.progress } };

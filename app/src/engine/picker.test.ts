@@ -52,4 +52,12 @@ describe("warm-ups", () => {
     const one = pickWarmups(manifest, progressOf({ L1: mastered() }), Math.random);
     expect(one.map((x) => x.lesson)).toEqual(["L1", "L1"]);
   });
+
+  it("draws first from lessons marked for review", () => {
+    const progress = progressOf({ L1: mastered(), L2: mastered(), L4: mastered() });
+    const w = pickWarmups(manifest, progress, seq(0, 0), WARMUP_QUESTIONS, ["L4"]);
+    expect(w[0].lesson).toBe("L4");
+    expect(w[1].lesson).not.toBe("L4");
+    expect(pickWarmups(manifest, progress, seq(0, 0), WARMUP_QUESTIONS, ["L4", "L2"]).map((x) => x.lesson).sort()).toEqual(["L2", "L4"]);
+  });
 });

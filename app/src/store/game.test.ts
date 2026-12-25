@@ -70,4 +70,13 @@ describe("game store", () => {
     const empty = createGame({ save: async () => {}, now: () => NOW });
     await expect(empty.getState().tick()).rejects.toThrow(/not started/);
   });
+
+  it("a correct warm-up or replay answer from a lesson marked for review clears the mark", async () => {
+    const start = { ...freshState(manifest, NOW), progress: { L1: mastered(), L2: mastered() }, review: ["L1", "L2"] };
+    const { game } = setup(start);
+    await game.getState().answer({ lessonId: "L1", questionId: "g2m-L1-L2-001", correct: true, hint: false, warmup: true });
+    expect(game.getState().save!.review).toEqual(["L2"]);
+    await game.getState().answer({ lessonId: "L2", questionId: "g2m-L2-L3-001", correct: true, hint: false });
+    expect(game.getState().save!.review).toEqual([]);
+  });
 });

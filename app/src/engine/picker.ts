@@ -26,14 +26,18 @@ export function pickQuestion(pool: Question[], seen: SeenMap, reported: Set<stri
 export interface WarmupRef { lesson: string; level: Level }
 
 /** Warm-up questions come from mastered lessons, at level 2; distinct lessons when there are enough. */
-export function pickWarmups(m: Manifest, progress: ProgressMap, rng: () => number, n = WARMUP_QUESTIONS): WarmupRef[] {
+/** Warm-ups from mastered lessons, lessons marked for review first, distinct when possible. */
+export function pickWarmups(m: Manifest, progress: ProgressMap, rng: () => number, n = WARMUP_QUESTIONS,
+                            review: string[] = []): WarmupRef[] {
   const done = allLessons(m).filter((l) => progress[l.id]?.mastered).map((l) => l.id);
   if (done.length === 0) return [];
-  const left = [...done];
+  const first = done.filter((id) => review.includes(id));
+  const rest = done.filter((id) => !review.includes(id));
   const out: WarmupRef[] = [];
   for (let i = 0; i < n; i++) {
-    if (left.length === 0) left.push(...done);
-    const [lesson] = left.splice(Math.floor(rng() * left.length), 1);
+    if (first.length === 0 && rest.length === 0) rest.push(...done);
+    const from = first.length > 0 ? first : rest;
+    const [lesson] = from.splice(Math.floor(rng() * from.length), 1);
     out.push({ lesson, level: 2 });
   }
   return out;

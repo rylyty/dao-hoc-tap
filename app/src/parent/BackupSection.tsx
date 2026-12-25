@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useGameStore } from "../store/GameContext";
 import type { SaveState } from "../store/schema";
-import { backupFileName, exportBackup, parseBackup } from "./backup";
+import { backupFileName, exportBackup, parseBackup, restoreInto } from "./backup";
 
 /** Save progress to a file (Files app / iCloud) and bring it back. */
 export function BackupSection() {
@@ -34,7 +34,7 @@ export function BackupSection() {
 
   const restore = async () => {
     if (!pending) return;
-    await store.getState().commit(pending);
+    await store.getState().commit(restoreInto(store.getState().save!, pending));
     setPending(null);
     setMessage("Đã khôi phục tiến độ từ bản sao lưu.");
   };

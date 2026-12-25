@@ -31,3 +31,8 @@ export function parseBackup(text: string, m: Manifest, now: Date): SaveState {
   if (save.recoveredFromError) throw new Error(NOT_A_BACKUP);
   return save;
 }
+
+/** A restored state keeps the PIN in use now: the parent just proved they know it, and the file may hold a forgotten one. */
+export function restoreInto(current: SaveState, restored: SaveState): SaveState {
+  return { ...restored, settings: { ...restored.settings, pinHash: current.settings.pinHash, pinSalt: current.settings.pinSalt } };
+}

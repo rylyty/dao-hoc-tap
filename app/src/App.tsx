@@ -3,7 +3,7 @@ import { loadManifest } from "./content/manifest";
 import { pickWarmups, type WarmupRef } from "./engine/picker";
 import { nextLesson } from "./engine/unlock";
 import { dateKey, limitState, minutesUsed } from "./engine/dailyLimit";
-import { LIMIT_WARNING_MIN } from "./engine/tuning";
+import { LIMIT_WARNING_MIN, WARMUP_QUESTIONS } from "./engine/tuning";
 import { BigChallenge } from "./challenge/BigChallenge";
 import { CollectionBook } from "./home/CollectionBook";
 import { Goodbye } from "./home/Goodbye";
@@ -65,7 +65,7 @@ function Game() {
   const learn = (chosen?: string) => {
     const lessonId = chosen ?? nextLesson(manifest, save.progress);
     if (!lessonId) return setScreen({ name: "map" });
-    const warmups = warmedUp.current ? [] : pickWarmups(manifest, save.progress, Math.random);
+    const warmups = warmedUp.current ? [] : pickWarmups(manifest, save.progress, Math.random, WARMUP_QUESTIONS, save.review);
     warmedUp.current = true;
     setScreen({ name: "lesson", lessonId, warmups });
   };
