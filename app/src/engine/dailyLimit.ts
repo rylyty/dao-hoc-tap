@@ -27,3 +27,18 @@ export function limitState(usage: Usage, limitMin: number | null, extraMin: numb
   if (left <= LIMIT_WARNING_MIN) return "warn";
   return "ok";
 }
+
+/** Screens a parent uses: never counted, never blocked. */
+const PARENT_SCREENS = ["parent", "parent-gate"];
+/** Screens he may finish after the limit is reached (the question or paper in front of him). */
+const FINISHING_SCREENS = ["lesson", "challenge"];
+
+/** Goodbye replaces every child screen once time is up, except one he is finishing. */
+export function showsGoodbye(screen: string, limit: LimitState): boolean {
+  return limit === "over" && !PARENT_SCREENS.includes(screen) && !FINISHING_SCREENS.includes(screen);
+}
+
+/** Whether a minute on this screen counts against his daily time: not the parent area, not the goodbye screen. */
+export function countsAsPlay(screen: string, limit: LimitState): boolean {
+  return !PARENT_SCREENS.includes(screen) && !showsGoodbye(screen, limit);
+}

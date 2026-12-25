@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addMinute, dateKey, limitState, minutesUsed } from "./dailyLimit";
+import { addMinute, countsAsPlay, dateKey, limitState, minutesUsed } from "./dailyLimit";
 import { LIMIT_WARNING_MIN } from "./tuning";
 
 const at = (y: number, m: number, d: number, h: number, min: number) => new Date(y, m - 1, d, h, min);
@@ -39,5 +39,20 @@ describe("daily limit clock", () => {
     expect(limitState(usage, 30, 10, at(2026, 12, 24, 18, 0))).toBe("ok");
     expect(limitState(usage, 20, 0, at(2026, 12, 24, 18, 0))).toBe("over");
     expect(minutesUsed(usage, at(2026, 12, 25, 8, 0))).toBe(0);
+  });
+});
+
+describe("which time counts as play", () => {
+  it("counts child screens, but not the parent area or the goodbye screen", () => {
+    expect(countsAsPlay("home", "ok")).toBe(true);
+    expect(countsAsPlay("lesson", "warn")).toBe(true);
+    expect(countsAsPlay("parent", "ok")).toBe(false);
+    expect(countsAsPlay("parent-gate", "warn")).toBe(false);
+    expect(countsAsPlay("home", "over")).toBe(false);
+  });
+
+  it("still counts a lesson or paper he is finishing after the limit", () => {
+    expect(countsAsPlay("lesson", "over")).toBe(true);
+    expect(countsAsPlay("challenge", "over")).toBe(true);
   });
 });

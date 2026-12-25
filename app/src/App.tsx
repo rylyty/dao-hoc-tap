@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { loadManifest } from "./content/manifest";
 import { pickWarmups, type WarmupRef } from "./engine/picker";
 import { nextLesson } from "./engine/unlock";
-import { dateKey, limitState, minutesUsed } from "./engine/dailyLimit";
+import { countsAsPlay, dateKey, limitState, minutesUsed, showsGoodbye } from "./engine/dailyLimit";
 import { LIMIT_WARNING_MIN, WARMUP_QUESTIONS } from "./engine/tuning";
 import { BigChallenge } from "./challenge/BigChallenge";
 import { CollectionBook } from "./home/CollectionBook";
@@ -33,14 +33,14 @@ async function boot(): Promise<GameStore> {
   return game;
 }
 
-/** Counts a played minute while the app is on screen. */
-function useMinuteClock(): Date {
+/** Counts a played minute while the app is on screen and `counting` (play time, not parent or goodbye time). */
+function useMinuteClock(countingRef: { readonly current: boolean }): Date {
   const store = useGameStore();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const id = window.setInterval(() => {
       setNow(new Date());
-      if (document.visibilityState === "visible") void store.getState().tick();
+      if (document.visibilityState === "visible" && countingRef.current) void store.getState().tick();
     }, MINUTE_MS);
     const wake = () => setNow(new Date());
     document.addEventListener("visibilitychange", wake);
@@ -55,11 +55,13 @@ function Game() {
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const warmedUp = useRef(false);
   const home = () => setScreen({ name: "home" });
-  const now = useMinuteClock();
+  const counting = useRef(true);
+  const now = useMinuteClock(counting);
   const extra = save.extraMinutes[dateKey(now)] ?? 0;
   const limit = limitState(save.usage, save.settings.dailyLimitMin, extra, now);
   const left = (save.settings.dailyLimitMin ?? 0) + extra - minutesUsed(save.usage, now);
   const parentScreens = screen.name === "parent" || screen.name === "parent-gate";
+  counting.current = countsAsPlay(screen.name, limit);
 
   const learn = (chosen?: string) => {
     const lessonId = chosen ?? nextLesson(manifest, save.progress);
@@ -73,7 +75,7 @@ function Game() {
     ? <p className="limit-banner" role="status">Còn {Math.min(left, LIMIT_WARNING_MIN)} phút nữa là hết giờ hôm nay.</p>
     : null;
   const parentDoor = () => setScreen({ name: "parent-gate" });
-  if (limit === "over" && !parentScreens && screen.name !== "lesson" && screen.name !== "challenge") return <Goodbye onParent={parentDoor} />;
+  if (showsGoodbye(screen.name, limit)) return <Goodbye onParent={parentDoor} />;
   return <>{banner}{renderScreen()}</>;
 
   function renderScreen() {
