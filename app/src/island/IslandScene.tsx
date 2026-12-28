@@ -1,24 +1,37 @@
 import { OrbitControls } from "@react-three/drei";
-import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Color, Group, InstancedMesh, Object3D, TOUCH } from "three";
-import { classifyGesture, cellFromHit, LONG_PRESS_MS, pressAction } from "./controls";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Color, Group, InstancedMesh, MOUSE, Object3D, TOUCH, Vector3 } from "three";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import type { World } from "../world/world";
+import { clampTarget, classifyGesture, cellFromHit, LONG_PRESS_MS, minZoomFor, pressAction } from "./controls";
 import { parseKey, type Pos } from "./voxel";
-import { ISLAND_MIN_ZOOM } from "./controls";
+import { REVEAL_S, WorldGround } from "./WorldGround";
 
-/** Isometric look: the camera's angle from straight up is fixed; he can only spin around and zoom. */
+/** Isometric look: the camera's angle from straight up is fixed; he can spin, zoom and slide around the world. */
 const POLAR = 0.96;
-const NO_GESTURE = -1 as unknown as TOUCH;
-/** Pale meadow checker so each cell (and a grass block on it) reads clearly. */
-const GROUND = ["#c2e58a", "#b2dc74"];
 /** Blocks fill their cell exactly: a seam would let taps on a block's edge fall through to the ground. */
 const BLOCK_SIZE = 1;
-const ROCK = "#8c7a68";
+/** The narrowest screen the whole world must fit at full zoom-out (iPad in portrait, CSS px). */
+const PORTRAIT_WIDTH_PX = 820;
+/** First view: the home patch in the middle, with the forest's flowers around it (pixels per block). */
+const START_ZOOM = 40;
+/** Low scenery drawn as half-size cubes on the ground, so a flower reads as a flower and not a block. */
+const SMALL_SCENERY = new Set(["flower_red", "flower_yellow", "flower_white", "flower_purple", "mushroom", "deadbush",
+  "shell", "ember", "lilypad"]);
+const SMALL_SIZE = 0.5;
 
 interface SceneProps {
+  world: World;
+  /** Areas open to him; the others are under clouds. */
+  open: Set<string>;
+  /** Areas opening right now: clouds fade and the camera glides to `focus`. */
+  revealing: Set<string>;
+  focus: { x: number; z: number } | null;
   blocks: Record<string, string>;
-  creatures: { id: string; color: string }[];
-  land: Set<string>;
+  /** The scenery he can see (visibleScenery). */
+  scenery: Map<string, string>;
+  creatures: { id: string; color: string; spot: Pos }[];
   colors: Record<string, string>;
   onPlace(pos: Pos): void;
   onRemove(pos: Pos): void;
@@ -26,41 +39,33 @@ interface SceneProps {
 
 const dummy = new Object3D();
 
-interface CubesProps { cells: Pos[]; color: string; size?: number; checker?: string[]; onPointerDown(e: ThreeEvent<PointerEvent>): void }
+/** `size` < 1 draws a small cube standing on the floor of its cell (a flower), still tappable like a block. */
+interface CubesProps { cells: Pos[]; color: string; size?: number; onPointerDown(e: ThreeEvent<PointerEvent>): void }
 
-function Cubes({ cells, color, size = BLOCK_SIZE, checker, onPointerDown }: CubesProps) {
+function Cubes({ cells, color, size = BLOCK_SIZE, onPointerDown }: CubesProps) {
   const ref = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
     const mesh = ref.current;
     if (!mesh) return;
     cells.forEach((c, i) => {
-      dummy.position.set(c.x + 0.5, c.y + 0.5, c.z + 0.5);
+      dummy.position.set(c.x + 0.5, c.y + size / 2, c.z + 0.5);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
-      if (checker) mesh.setColorAt(i, new Color(checker[Math.abs(c.x + c.z) % 2]));
     });
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.count = cells.length;
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [cells, checker]);
+  }, [cells, size]);
   if (cells.length === 0) return null;
   return (
     <instancedMesh key={cells.length} ref={ref} args={[undefined, undefined, cells.length]} onPointerDown={onPointerDown}>
       <boxGeometry args={[size, size, size]} />
-      <meshLambertMaterial color={checker ? "#ffffff" : new Color(color)} />
+      <meshLambertMaterial color={new Color(color)} />
     </instancedMesh>
   );
 }
 
-/** The floating island: grass-topped land, a rock underneath, and his blocks, one instanced mesh per type. */
-function hash(s: string): number {
-  let h = 7;
-  for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return h;
-}
-
-/** A friend that hops slowly around its home cell, standing on top of whatever he built there. */
+/** A friend that hops slowly around its spot in its home area. */
 function Creature({ color, home, seed }: { color: string; home: Pos; seed: number }) {
   const ref = useRef<Group>(null);
   useFrame(({ clock }) => {
@@ -90,15 +95,66 @@ function FirstFrame({ onReady }: { onReady(): void }) {
   return null;
 }
 
-export function IslandScene({ blocks, creatures, land, colors, onPlace, onRemove }: SceneProps) {
+/** Keeps the camera over the world while he slides it around, glides it to a newly opened area, and reports
+ * where it looks (rounded "x,z") for tests. */
+function CameraRig({ world, focus, onTarget }: { world: World; focus: { x: number; z: number } | null; onTarget(t: string): void }) {
+  const controls = useThree((st) => st.controls) as OrbitControlsImpl | null;
+  const camera = useThree((st) => st.camera);
+  const glide = useRef<{ from: Vector3; to: Vector3; start: number | null } | null>(null);
+
+  const moveTo = (x: number, z: number) => {
+    if (!controls) return;
+    const dx = x - controls.target.x;
+    const dz = z - controls.target.z;
+    controls.target.set(x, controls.target.y, z);
+    camera.position.set(camera.position.x + dx, camera.position.y, camera.position.z + dz);
+  };
+
+  useEffect(() => {
+    if (!controls) return;
+    const report = () => onTarget(`${Math.round(controls.target.x)},${Math.round(controls.target.z)}`);
+    const clamp = () => {
+      const t = clampTarget({ x: controls.target.x, z: controls.target.z }, world.bounds);
+      if (t.x !== controls.target.x || t.z !== controls.target.z) moveTo(t.x, t.z);
+      report();
+    };
+    report();
+    controls.addEventListener("change", clamp);
+    return () => controls.removeEventListener("change", clamp);
+  });
+
+  useEffect(() => {
+    if (!controls || !focus) return;
+    glide.current = { from: controls.target.clone(), to: new Vector3(focus.x + 0.5, controls.target.y, focus.z + 0.5), start: null };
+  }, [controls, focus]);
+
+  useFrame(({ clock }) => {
+    const g = glide.current;
+    if (!g || !controls) return;
+    g.start ??= clock.elapsedTime;
+    const k = Math.min(1, (clock.elapsedTime - g.start) / REVEAL_S);
+    const ease = k * k * (3 - 2 * k);
+    moveTo(g.from.x + (g.to.x - g.from.x) * ease, g.from.z + (g.to.z - g.from.z) * ease);
+    controls.update();
+    if (k >= 1) glide.current = null;
+  });
+  return null;
+}
+
+export function IslandScene({ world, open, revealing, focus, blocks, scenery, creatures, colors, onPlace, onRemove }: SceneProps) {
   const [ready, setReady] = useState(false);
-  const half = Math.sqrt(land.size) / 2;
-  const ground = useMemo(() => [...land].map((k) => { const [x, z] = k.split(",").map(Number); return { x, y: -1, z }; }), [land]);
+  const canvasRef = useRef<HTMLDivElement>(null);
   const byType = useMemo(() => {
     const groups: Record<string, Pos[]> = {};
     for (const [key, type] of Object.entries(blocks)) (groups[type] ??= []).push(parseKey(key));
     return groups;
   }, [blocks]);
+  const sceneryByType = useMemo(() => {
+    const groups: Record<string, Pos[]> = {};
+    for (const [key, type] of scenery) (groups[type] ??= []).push(parseKey(key));
+    return groups;
+  }, [scenery]);
+  const minZoom = minZoomFor(Math.max(world.bounds.sizeX, world.bounds.sizeZ), PORTRAIT_WIDTH_PX);
 
   const press = useRef<{ x: number; y: number; at: number; place: Pos; block: Pos; timer: number; done: boolean; onGround: boolean } | null>(null);
   const touches = useRef(0);
@@ -136,30 +192,27 @@ export function IslandScene({ blocks, creatures, land, colors, onPlace, onRemove
   };
 
   return (
-    <div className="island-canvas" data-ready={String(ready)}
+    <div ref={canvasRef} className="island-canvas" data-ready={String(ready)}
          onPointerDownCapture={() => { touches.current += 1; if (touches.current > 1 && press.current) { window.clearTimeout(press.current.timer); press.current = null; } }}
          onPointerUp={up} onPointerCancel={() => { touches.current = 0; press.current = null; }} onPointerMove={move}>
-      <Canvas orthographic camera={{ position: [14, 14, 14], zoom: 58, near: -100, far: 200 }} dpr={[1, 2]}>
+      <Canvas orthographic camera={{ position: [14, 14, 14], zoom: START_ZOOM, near: -200, far: 400 }} dpr={[1, 2]}>
         <FirstFrame onReady={() => setReady(true)} />
+        <color attach="background" args={["#bfe3f5"]} />
         <ambientLight intensity={1.6} />
         <directionalLight position={[6, 12, 4]} intensity={2.2} />
-        <Cubes cells={ground} color={GROUND[0]} size={1} checker={GROUND} onPointerDown={(e) => down(e, true)} />
-        <mesh position={[0, -1 - half * 0.75, 0]} rotation={[Math.PI, Math.PI / 4, 0]}>
-          <coneGeometry args={[half * 1.35, half * 1.5, 4]} />
-          <meshLambertMaterial color={ROCK} />
-        </mesh>
+        <WorldGround world={world} open={open} revealing={revealing} onPointerDown={(e) => down(e, true)} />
+        {Object.entries(sceneryByType).map(([type, cells]) => (
+          <Cubes key={`s-${type}`} cells={cells} color={world.sceneryColors[type] ?? "#ffffff"}
+                 size={SMALL_SCENERY.has(type) ? SMALL_SIZE : BLOCK_SIZE} onPointerDown={(e) => down(e, false)} />
+        ))}
         {Object.entries(byType).map(([type, cells]) => (
           <Cubes key={type} cells={cells} color={colors[type] ?? "#ffffff"} onPointerDown={(e) => down(e, false)} />
         ))}
-        {creatures.map((c) => {
-          const cells = [...land];
-          const [x, z] = cells[hash(c.id) % cells.length].split(",").map(Number);
-          let y = 0;
-          while (blocks[`${x},${y},${z}`]) y += 1;
-          return <Creature key={c.id} color={c.color} home={{ x, y, z }} seed={hash(c.id) % 10} />;
-        })}
-        <OrbitControls makeDefault enablePan={false} minPolarAngle={POLAR} maxPolarAngle={POLAR}
-                       minZoom={ISLAND_MIN_ZOOM} maxZoom={110} touches={{ ONE: NO_GESTURE, TWO: TOUCH.DOLLY_ROTATE }} />
+        {creatures.map((c, i) => <Creature key={c.id} color={c.color} home={c.spot} seed={i * 1.7} />)}
+        <OrbitControls makeDefault enablePan screenSpacePanning={false} minPolarAngle={POLAR} maxPolarAngle={POLAR}
+                       minZoom={minZoom} maxZoom={110} touches={{ ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE }}
+                       mouseButtons={{ LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE }} />
+        <CameraRig world={world} focus={focus} onTarget={(t) => { if (canvasRef.current) canvasRef.current.dataset.target = t; }} />
       </Canvas>
     </div>
   );

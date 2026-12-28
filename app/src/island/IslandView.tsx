@@ -1,9 +1,10 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { unlockedBlockTypes } from "../engine/rewards";
 import { useGame, useGameStore } from "../store/GameContext";
 import { IslandScene } from "./IslandScene";
-import { place, remove, undo, type Ground, type IslandState, type Pos, type Refusal, type Result } from "./voxel";
-import { areaCells, openAreaIds } from "../world/world";
+import { place, remove, undo, visibleScenery, type Ground, type IslandState, type Pos, type Refusal, type Result } from "./voxel";
+import { friendHome, friendSpot } from "../world/friends";
+import { areaCentre, areaOpenedText, openAreaIds } from "../world/world";
 import "./island.css";
 
 interface IslandViewProps {
@@ -20,7 +21,8 @@ function refusalText(reason: Refusal, blockName: string): string | null {
   return null;
 }
 
-/** His island: tap to place the chosen block, hold to take one back, two fingers to spin and zoom. */
+/** His world: tap to place the chosen block, hold to take one back or clear scenery, one finger to slide around,
+ * two fingers to spin and zoom. An area he has just opened is shown once: its clouds part and the camera glides there. */
 export function IslandView({ topBar }: IslandViewProps) {
   const store = useGameStore();
   const manifest = useGame((s) => s.manifest)!;
@@ -35,8 +37,20 @@ export function IslandView({ topBar }: IslandViewProps) {
   }, [manifest, save.progress, save.inventory]);
   const [selected, setSelected] = useState(types[0]);
   const ground: Ground = useMemo(() => ({ world, open: openAreaIds(world, save.landPatches) }), [world, save.landPatches]);
-  const land = useMemo(() => new Set([...ground.open].flatMap((id) => areaCells(world, id).map((c) => `${c.x},${c.z}`))),
-                       [world, ground]);
+  const scenery = useMemo(() => visibleScenery(world, save.island, save.clearedScenery),
+                          [world, save.island, save.clearedScenery]);
+  // Areas opened since he last looked: worked out once per visit, so the opening plays once.
+  const [newly] = useState(() => [...ground.open].filter((id) => !save.areasShown.includes(id)));
+  const opening = useMemo(() => ({
+    text: areaOpenedText(world, newly.map((id) => world.areas.find((a) => a.id === id)?.topic ?? "")),
+    revealing: new Set(newly),
+    focus: newly.length > 0 ? areaCentre(world, newly[0]) : null,
+  }), [world, newly]);
+  useEffect(() => {
+    if (newly.length === 0) return;
+    const current = store.getState().save!;
+    void store.getState().commit({ ...current, areasShown: [...current.areasShown, ...newly.filter((id) => !current.areasShown.includes(id))] });
+  }, [store, newly]);
   const info = Object.fromEntries(manifest.block_types.map((b) => [b.id, b]));
   const colors = Object.fromEntries(manifest.block_types.map((b) => [b.id, b.color]));
 
@@ -54,7 +68,10 @@ export function IslandView({ topBar }: IslandViewProps) {
   };
 
   const count = Object.keys(save.island).length;
-  const friends = manifest.skills.map((s) => s.creature).filter((c) => save.creatures.includes(c.id));
+  const friends = manifest.skills.filter((s) => save.creatures.includes(s.creature.id)).map((s) => ({
+    ...s.creature,
+    spot: friendSpot(world, friendHome(manifest, world, ground.open, s.id), s.creature.id, save.island, scenery),
+  }));
   return (
     <main className="island-screen">
       {topBar}
@@ -63,7 +80,9 @@ export function IslandView({ topBar }: IslandViewProps) {
         {friends.map((c) => <li key={c.id}>{c.name}</li>)}
       </ul>
 
-      <IslandScene blocks={save.island} land={land} colors={colors} creatures={friends}
+      {opening.text && <p className="island-opening" role="status">{opening.text}</p>}
+      <IslandScene world={world} open={ground.open} revealing={opening.revealing} focus={opening.focus}
+                   blocks={save.island} scenery={scenery} colors={colors} creatures={friends}
                    onPlace={(pos: Pos) => apply((s) => place(s, pos, selected, ground))}
                    onRemove={(pos: Pos) => apply((s) => remove(s, pos, ground))} />
 

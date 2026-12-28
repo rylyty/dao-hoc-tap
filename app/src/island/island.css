@@ -10,6 +10,17 @@
   font-size: var(--text-m); font-weight: 700; white-space: nowrap;
 }
 
+/* An area he just opened: a banner near the top that settles in once, while the camera glides there. */
+.island-opening {
+  position: absolute; left: 50%; top: 240px; transform: translateX(-50%); z-index: 1;
+  margin: 0; padding: 0.7rem 1.5rem; border-radius: 999px;
+  background: var(--honey); box-shadow: 0 6px 0 var(--honey-dark);
+  font-size: var(--text-l); font-weight: 800; white-space: nowrap;
+  animation: opening-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes opening-in { from { opacity: 0; transform: translate(-50%, -12px) scale(0.9); } }
+@media (prefers-reduced-motion: reduce) { .island-opening { animation: none; } }
+
 /* The hotbar: his blocks as a row of chunky slots, chosen one pressed in. */
 .hotbar {
   display: flex; align-items: center; gap: 1rem;

@@ -2,6 +2,7 @@ import { imageUrl, type Question } from "../content/manifest";
 import { Mascot } from "../home/Mascot";
 import { useGame } from "../store/GameContext";
 import type { AnswerOutcome } from "../store/game";
+import { areaOpenedText } from "../world/world";
 
 interface FeedbackProps {
   question: Question;
@@ -30,6 +31,8 @@ function extra(outcome: AnswerOutcome): string | null {
 export function Feedback({ question, correct, outcome, imageRoot, onNext }: FeedbackProps) {
   const won = blocksWon(outcome);
   const stage = useGame((s) => s.save?.profile.mascotStage ?? 0);
+  const world = useGame((s) => s.world);
+  const opened = world ? areaOpenedText(world, outcome.reward.landPatches) : null;
   return (
     <div className={`feedback ${correct ? "right" : "look"}`} aria-live="polite">
       <div className="feedback-head">
@@ -37,6 +40,7 @@ export function Feedback({ question, correct, outcome, imageRoot, onNext }: Feed
         <p className="feedback-title">{headline(correct)}</p>
       </div>
       {extra(outcome) && <p className="feedback-extra">{extra(outcome)}</p>}
+      {opened && <p className="feedback-extra">{opened}</p>}
       {won > 0 && <p className="feedback-blocks">+{won} khối</p>}
       {!correct && (
         <section className="review" aria-label="Cùng xem lại">

@@ -1,7 +1,16 @@
+import type { World } from "../world/world";
 import type { Pos } from "./voxel";
 
-/** The widest the camera zooms out (pixels per block). */
-export const ISLAND_MIN_ZOOM = 18;
+/** Keeps the camera's target (the point it looks at, on the ground) over the world. */
+export function clampTarget(t: { x: number; z: number }, b: World["bounds"]): { x: number; z: number } {
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  return { x: clamp(t.x, b.minX, b.minX + b.sizeX - 1), z: clamp(t.z, b.minZ, b.minZ + b.sizeZ - 1) };
+}
+
+/** The widest zoom (pixels per block) at which the world's diagonal still fits the screen's width. */
+export function minZoomFor(sizeCells: number, viewportPx: number): number {
+  return viewportPx / (sizeCells * Math.SQRT2);
+}
 
 export const LONG_PRESS_MS = 500;
 /** Finger movement (px) beyond which a touch is a drag (rotate), not a tap. */

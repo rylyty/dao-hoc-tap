@@ -52,6 +52,12 @@ describe("the world file", () => {
     expect(areaOpenedText(tiny(), [])).toBeNull();
   });
 
+  it("the reward line names the opened area", () => {
+    const f = tinyWorldFile();
+    f.areas[1] = { id: "math/g2-math-cd02", subject: "math", topic: "g2-math-cd02", name: "Hồ trong", ground: "#8FD16A", side: "#A8744F" };
+    expect(areaOpenedText(parseWorld(f), ["g2-math-cd02"])).toBe("Mở vùng Hồ trong!");
+  });
+
   it("loads world.json next to the content packages", async () => {
     const fetchFn = vi.fn(async () => new Response(JSON.stringify(tinyWorldFile())));
     const w = await loadWorld("/base/content/", fetchFn as unknown as typeof fetch);

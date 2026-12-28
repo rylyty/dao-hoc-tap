@@ -5,8 +5,9 @@ async function openIsland(page: Page) {
   await expect(page.locator(".island-canvas[data-ready='true']")).toBeVisible();
 }
 
-/** Below the centre by a little, so the touch lands in the middle of a cell, not where four cells meet. */
-const CELL_MIDDLE_DY = 20;
+/** Below the centre by a little, so the touch lands in the middle of a cell, not where four cells meet
+ * (about a third of a cell's height at the starting zoom of 40 px per block). */
+const CELL_MIDDLE_DY = 14;
 
 async function tapCentre(page: Page, holdMs = 0) {
   const box = (await page.locator("canvas").boundingBox())!;
