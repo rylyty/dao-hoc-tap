@@ -31,4 +31,5 @@ export const RECENT_AVOID = 10;
 export const STARTER_BLOCKS_EACH = 10;
 /** Island limits. */
 export const MAX_HEIGHT = 12;
-export const UNDO_DEPTH = 10;
+/** Undo reaches back through a whole visit to the island: more actions than he can make in one sitting. */
+export const UNDO_DEPTH = 1000;

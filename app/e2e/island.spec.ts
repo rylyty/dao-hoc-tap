@@ -45,6 +45,25 @@ test("long press removes a block and undo puts it back", async ({ page }) => {
   await expect(grass(page)).toContainText("9");
 });
 
+test("undo takes back every block he built, even after he switched block type", async ({ page }) => {
+  const dirt = page.getByRole("button", { name: /^Đất/ });
+  await openFresh(page);
+  await openIsland(page);
+  await grass(page).click();
+  await tapCentre(page);
+  await expect(page.getByText("1 khối trên đảo")).toBeVisible();
+  await dirt.click();
+  await tapCentre(page);
+  await expect(page.getByText("2 khối trên đảo")).toBeVisible();
+  const undo = page.getByRole("button", { name: "Hoàn tác" });
+  await undo.click();
+  await expect(page.getByText("1 khối trên đảo")).toBeVisible();
+  await undo.click();
+  await expect(page.getByText("0 khối trên đảo")).toBeVisible();
+  await expect(grass(page)).toContainText("10");
+  await expect(dirt).toContainText("10");
+});
+
 test("with no blocks of a type he is told to learn for more", async ({ page }) => {
   await openFresh(page);
   await patchSave(page, (s) => ({ ...s, inventory: { grass: 0, dirt: 0, wood: 0 } }));

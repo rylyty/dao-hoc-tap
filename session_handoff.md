@@ -2,6 +2,18 @@
 
 Last updated: 2026-12-28 · Semesters 1 and 2 are on `main`, pushed to GitHub, and live at https://dao-hoc-tap.netlify.app.
 
+## Bug fix 2026-12-28: "Hoàn tác" stopped at the last 10 actions
+
+You reported: undo can't take back all the blocks he built once he switched block type (e.g. soil to wood); it only
+removes the newest type.
+- **Cause:** undo remembered only the last 10 actions (a limit in the spec). Build 3 grass, then 10 or more soil,
+  and the grass blocks had already dropped out of undo's memory. Switching type itself was fine.
+- **Fix:** undo now reaches back through the whole visit to the island (up to 1000 actions, any block type).
+  It still forgets when he leaves the island (for a lesson, say), as before; long press still removes any block.
+- **Tests:** a unit test of 3 grass + 12 soil + 15 undos failed first, then passed; a browser test builds grass,
+  switches to soil, and undoes both. Vitest 132 passed, `tsc -b` clean, island browser tests 4/4.
+- Not deployed yet: the live site still has the 10-action undo.
+
 ## Round 3: all of semester 2 (topics 8–14)
 
 You asked: "build the question for semester 2". This round adds topics 8–14 (Bài 37–75), so the app now covers

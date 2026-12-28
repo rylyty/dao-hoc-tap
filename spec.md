@@ -275,7 +275,8 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
 - Voice check on his iPad (list `vi` voices, read two word problems): **pending — needs the parent's iPad**.
 - `app/src/island/`: `voxel.ts` (pure): blocks `"x,y,z"` → type; `place` refuses with no blocks in hand, outside
   land (or below ground), at height ≥ 12, or on a taken cell — inventory unchanged; `remove` gives the block back;
-  `undo` reverses the last of up to 10 actions (map + inventory; history is per visit, not saved). Land = 8×8
+  `undo` reverses the last action, reaching back through the whole visit (up to 1000 actions, any block
+  type; map + inventory; history is per visit, not saved). Land = 8×8
   start patch, widened on every side by 2 cells for each of the first 3 mastered topics and by 1 cell for each
   later one, up to 32×32 (`MAX_HALF`, reached at topic 9; a 32×32 island fits an iPad in portrait at the widest
   zoom, 18 px per block, so topics 10–14 add no land). `controls.ts`: tap

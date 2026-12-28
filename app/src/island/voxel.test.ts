@@ -14,7 +14,7 @@ function ok(r: ReturnType<typeof place>): IslandState {
 describe("island voxels", () => {
   it("uses the spec's limits", () => {
     expect(MAX_HEIGHT).toBe(12);
-    expect(UNDO_DEPTH).toBe(10);
+    expect(UNDO_DEPTH).toBe(1000);
   });
 
   it("starts with an 8×8 patch of land and grows by a ring of 2 per topic patch", () => {
@@ -51,18 +51,26 @@ describe("island voxels", () => {
     expect(remove(s2, at(1, 0, 1))).toMatchObject({ ok: false, reason: "empty" });
   });
 
-  it("undo restores both the map and the inventory, for the last 10 actions only", () => {
-    let s = start({ grass: 20 });
-    for (let i = 0; i < 12; i++) s = ok(place(s, at(0, i % MAX_HEIGHT, 0), "grass", land));
+  it("undo restores both the map and the inventory, for the last UNDO_DEPTH actions only", () => {
+    let s = start({ grass: 1 });
+    for (let i = 0; i < UNDO_DEPTH + 2; i++) s = ok(i % 2 ? remove(s, at(0, 0, 0)) : place(s, at(0, 0, 0), "grass", land));
     expect(s.history).toHaveLength(UNDO_DEPTH);
     for (let i = 0; i < UNDO_DEPTH; i++) s = ok(undo(s));
-    expect(Object.keys(s.blocks)).toHaveLength(2);
-    expect(s.inventory.grass).toBe(18);
     expect(undo(s)).toMatchObject({ ok: false, reason: "nothing-to-undo" });
     let r = ok(remove(ok(place(start(), at(0, 0, 0), "grass", land)), at(0, 0, 0)));
     r = ok(undo(r));
     expect(r.blocks["0,0,0"]).toBe("grass");
     expect(r.inventory.grass).toBe(1);
+  });
+
+  it("undo takes back everything built this visit, across a change of block type", () => {
+    let s = start({ grass: 10, dirt: 20 });
+    for (let x = 0; x < 3; x++) s = ok(place(s, at(x, 0, 0), "grass", land));
+    for (let i = 0; i < 12; i++) s = ok(place(s, at(i % 4, 1 + Math.floor(i / 4), 0), "dirt", land));
+    for (let i = 0; i < 15; i++) s = ok(undo(s));
+    expect(s.blocks).toEqual({});
+    expect(s.inventory).toEqual({ grass: 10, dirt: 20 });
+    expect(undo(s)).toMatchObject({ ok: false, reason: "nothing-to-undo" });
   });
 
   it("does not mutate the state it is given", () => {
