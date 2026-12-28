@@ -1,5 +1,8 @@
 import type { Pos } from "./voxel";
 
+/** The widest the camera zooms out (pixels per block). */
+export const ISLAND_MIN_ZOOM = 18;
+
 export const LONG_PRESS_MS = 500;
 /** Finger movement (px) beyond which a touch is a drag (rotate), not a tap. */
 export const TAP_SLOP_PX = 12;

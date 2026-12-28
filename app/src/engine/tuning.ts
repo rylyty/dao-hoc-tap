@@ -29,7 +29,7 @@ export const RECENT_AVOID = 10;
 
 /** Starter pile of each starter block type on a new island. */
 export const STARTER_BLOCKS_EACH = 10;
-/** Island limits. */
+/** Island limits: blocks stack at most MAX_HEIGHT high, counted from the ground under them (hills are 0–3). */
 export const MAX_HEIGHT = 12;
 /** Undo reaches back through a whole visit to the island: more actions than he can make in one sitting. */
 export const UNDO_DEPTH = 1000;

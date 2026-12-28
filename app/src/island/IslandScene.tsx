@@ -3,7 +3,8 @@ import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Color, Group, InstancedMesh, Object3D, TOUCH } from "three";
 import { classifyGesture, cellFromHit, LONG_PRESS_MS, pressAction } from "./controls";
-import { ISLAND_MIN_ZOOM, parseKey, type Pos } from "./voxel";
+import { parseKey, type Pos } from "./voxel";
+import { ISLAND_MIN_ZOOM } from "./controls";
 
 /** Isometric look: the camera's angle from straight up is fixed; he can only spin around and zoom. */
 const POLAR = 0.96;
