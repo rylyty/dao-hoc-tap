@@ -74,3 +74,35 @@ test("with no blocks of a type he is told to learn for more", async ({ page }) =
   await expect(page.getByText(/Hết khối Cỏ/)).toBeVisible();
   await expect(page.getByText("0 khối trên đảo")).toBeVisible();
 });
+
+test("a fresh world opens on the start forest and a tap builds at the centre", async ({ page }) => {
+  await openFresh(page);
+  await openIsland(page);
+  await expect(page.locator(".island-canvas")).toHaveAttribute("data-target", "0,0");
+  await tapCentre(page);
+  await expect(page.getByText("1 khối trên đảo")).toBeVisible();
+});
+
+test("one finger slides the view without placing a block", async ({ page }) => {
+  await openFresh(page);
+  await openIsland(page);
+  const box = (await page.locator("canvas").boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(x + 20 * i, y);
+  await page.mouse.up();
+  await expect(page.locator(".island-canvas")).not.toHaveAttribute("data-target", "0,0");
+  await expect(page.getByText("0 khối trên đảo")).toBeVisible();
+});
+
+test("mastering a topic opens its area once", async ({ page }) => {
+  await openFresh(page);
+  await patchSave(page, (s) => ({ ...s, landPatches: ["start", "g2-math-cd01"], areasShown: ["start"] }));
+  await openIsland(page);
+  await expect(page.getByRole("status").filter({ hasText: "Mở vùng Đồi đá!" })).toBeVisible();
+  await page.reload();
+  await openIsland(page);
+  await expect(page.getByText("Mở vùng Đồi đá!")).toHaveCount(0);
+});
