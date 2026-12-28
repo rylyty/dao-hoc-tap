@@ -68,10 +68,26 @@ Plan: `docs/superpowers/plans/2026-12-25-semester-2-topics.md`. Rulings: `docs/s
 | E8 | Generators topic 14 (Bài 68–75): year-end review lessons | done | same file |
 | E9 | Package scope Bài 1–75, 7 more topic blocks, 47 animal friends (one per skill) | done | `test_content_package.py` (19), `test_generators_sem1.py::test_app_scope_is_the_whole_year_with_generators` |
 | E10 | Papers: one builder for end1 / mid2 / end2 (3 × 12 questions, 10 points each); mid-term 2 (Bài 37–54) and end of year (Bài 1–75); 4 challenge sets in the manifest | done | `tests/test_papers_sem2.py` (13), `tests/test_papers_end1.py` (5), `test_content_package.py::test_package_lists_four_challenges_each_with_its_papers` |
-| E11 | Island stops growing at 32×32 (topics 8–9 add 1 cell a side) and still fits an iPad in portrait | done | `voxel.test.ts` (2 new) |
+| E11 | Island stops growing at 32×32 (topics 8–9 add 1 cell a side) and still fits an iPad in portrait | replaced by F (the big world) | `voxel.test.ts` (2 new, removed with the land rings) |
 | E12 | App runs all 14 topics and 4 challenges end to end, offline after one visit (8,644 files, 41 MB) | done | Playwright 22/22 (WebKit, iPad 820×1180) |
 | E14 | Read-aloud says × (nhân), a dividing ":" (chia) and the textbook minus sign (trừ) | done | `speech.test.ts` (1 new); the iPad's voice itself still needs P1 |
 | E13 | Deploy topics 4–14 to https://dao-hoc-tap.netlify.app | done (2026-12-28, deploy 6b31df6a) | Live check: 14 topics, 75 lessons, 4 challenges in the manifest; b57/b75 pools and mid2/end2 papers served |
+
+## F. Big world (15 areas, clearable scenery, area openings)
+
+Design: `docs/superpowers/specs/2026-12-28-big-world-design.md`. Plan: `docs/superpowers/plans/2026-12-28-big-world.md`. Branch `feat/big-world`.
+
+| # | Feature | Status | Tests |
+|---|---|---|---|
+| F1 | World builder: 64×64 world, start forest + 14 topic areas (wedges in topic order), hills 0–3, a lake and a river, themed scenery; flat empty home patch and 3 build patches per area; written by `npm run content` (24 KB) | done | `tests/test_world.py` (15) |
+| F2 | Frozen terrain: areas, heights and water can never change once shipped (snapshot) | done | `test_world.py::test_terrain_matches_frozen_snapshot` |
+| F3 | App loads and checks `world.json` at boot; area, height and water lookups; open areas from mastered topics; "Mở vùng …!" text | done | `world/world.test.ts` (8) |
+| F4 | Building rules against the world: ground height, height limit from the ground, bridges on water, locked areas, scenery blocks placing until cleared, clearing gives nothing, ground and water unremovable, undo covers clearing | done | `island/voxel.test.ts` (16) |
+| F5 | Save keeps `clearedScenery` and `areasShown`; an old save keeps every block and never replays openings | done | `store/schema.test.ts` (4 new) |
+| F6 | Scene: themed ground, shimmering water, cloud banks over locked areas, scenery cubes (small flowers), one-finger slide kept over the world, full zoom-out shows the whole world | done | `island/controls.test.ts` (3 new), Playwright `island.spec.ts` "one finger slides the view without placing a block"; looked at in WebKit 820×1180 |
+| F7 | Friends live in their home areas, on top of whatever stands there | done | `world/friends.test.ts` (3) |
+| F8 | Area opening: banner, clouds part, camera glides there once; the answer feedback names the opened area | done | Playwright "mastering a topic opens its area once", "a fresh world opens on the start forest and a tap builds at the centre"; full e2e 26/26 |
+| F9 | Deploy the big world to https://dao-hoc-tap.netlify.app | todo (needs the parent's OK) | — |
 
 ## Needs the parent / the iPad
 

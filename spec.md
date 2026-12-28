@@ -84,7 +84,7 @@ Rive scenes); a Games hub and Elo ranking exist alongside lessons.
 | PDF reading | PyMuPDF + Pillow, used once to render scanned textbook pages for reading; textbooks have no text layer (PDF page = printed page + 1) |
 | Pictures | Hand-written SVG generator (`tools/svgkit.py`), accessible `<title>`/`<desc>` |
 | Data format | JSON, UTF-8, `schema_version: 1` |
-| Tests | pytest (7469 tests) |
+| Tests | pytest (7484 tests) |
 | Review | Static HTML preview pages, checked in headless Chrome |
 
 ### 2.2 Layout
@@ -111,7 +111,8 @@ tools/
   build_roadmap_mid1.py   Semester Prep road map for mid-term 1
   validate_content.py     cross-file validator (exit 1 on any problem), incl. the app content package
   generators/             one question generator per lesson (3 levels each), registered in GENERATORS
-  build_content_package.py  app content package: manifest + pools + images
+  build_content_package.py  app content package: manifest + pools + images, then the world file
+  build_world.py, world_themes.py  the big world (`app/public/content/world.json`): 15 themed areas
   preview_questions.py    HTML review page for a bank or a paper
 data/grade2/<subject>/
   topic.json              topics → lessons → skills
@@ -120,6 +121,7 @@ data/grade2/<subject>/
   roadmaps/mid1.json      road map
   img/                    <question-id>-{prompt,solution}.svg
 tests/test_content_tools.py
+tests/test_world.py, tests/fixtures/world_terrain.json   world builder; frozen terrain snapshot
 ```
 
 Rebuild order and file formats: `data/README.md`.
@@ -203,6 +205,28 @@ Road map mid1: 3 stages, 14 practice questions placed, 94 still to write. All co
   version starts as draft. `tools/review_samples.py` writes `data/review/` sample pages (10 per pool) and
   records verdicts (`mark`). The app plays every status; the parent screen shows which are unreviewed.
 
+### 2.4c World file (`app/public/content/world.json`, about 24 KB)
+
+Design: `docs/superpowers/specs/2026-12-28-big-world-design.md`. Plan: `docs/superpowers/plans/2026-12-28-big-world.md`.
+Written by `tools/build_world.py` (also at the end of `build_content_package.py`), deterministic, compact JSON,
+`schema_version: 1`:
+- `bounds` {min_x −32, min_z −32, size_x 64, size_z 64}; the app reads the bounds from the file.
+- `areas`: 15 areas, ids `start` or `<subject>/<topic>` (room for Tiếng Việt and Tiếng Anh later), each with a
+  Vietnamese name and ground/side colours. Start = "Rừng xanh" [−20, 20)²; the 14 maths topics are wedges around it,
+  clockwise from north in topic order (Đồi đá, Hồ trong, Hẻm núi đất đỏ, Sa mạc, Rừng rậm, Đồi tuyết, Đồng hoa,
+  Rừng thạch anh, Sông thác, Bãi san hô, Đầm rêu, Phế tích cẩm thạch, Núi lửa, Đỉnh pha lê), so every area touches
+  the start forest and the one before it.
+- `area_rows` (base-36 area index per cell, "." = no cell) and `height_rows` ("0"–"3", "w" = water, surface 0).
+  Ground fills y = −1 … h−1; his blocks start at y = h. A lake in Hồ trong, a river in Sông thác.
+- `scenery_types` (27 cube types with colours) and `scenery` {type: ["x,y,z"]}: trees, rocks, cacti, coral,
+  crystals, columns and more (about 1,200 cubes). Every cube stands on the ground or on other scenery; none in
+  water except lily pads.
+- Guarantees (tests/test_world.py): the old island square [−16, 16)² is flat, dry start forest with only flowers,
+  bushes and mushrooms, and the home patch [−4, 4)² is empty; every area has 3 flat empty 6×6 build patches; the
+  outer edge stays low and dry so later areas can join on.
+- **Frozen terrain:** areas, heights and water must never change once shipped, because his saved blocks sit on
+  them; `tests/fixtures/world_terrain.json` holds them and a test fails on any change. Only scenery may change.
+
 ### 2.5 Guarantees
 
 - Answers and distractors are computed from the numbers, never typed.
@@ -250,9 +274,11 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
 - `dailyLimit.ts`: minutes per local date; `limitState(usage, limit|null, extraToday, now)` → ok | warn (≤ 5 min
   left) | over.
 - `app/src/store/`: `schema.ts` (`SaveState` v1: profile, progress, mistakes, review, seen, inventory, stars,
-  badges, creatures, landPatches, island voxels, settings {dailyLimitMin, pinHash, pinSalt, readAloud, sound},
+  badges, creatures, landPatches, island voxels, clearedScenery, areasShown,
+  settings {dailyLimitMin, pinHash, pinSalt, readAloud, sound},
   usage, extraMinutes, reported, challenges, lessonVersions; `migrate` never throws: unreadable record → fresh
-  state + `recoveredFromError`, missing or malformed fields → defaults (bad progress entries, non-number counts,
+  state + `recoveredFromError`, missing or malformed fields → defaults (an old save without `areasShown` counts its
+  open areas as already shown, so openings never replay; bad progress entries, non-number counts,
   non-string ids are dropped), question ids of lessons no longer in the content dropped, and a lesson whose
   generator version changed loses its seen/mistake/reported ids, since ids are reused across versions); `db.ts`
   (IndexedDB `learning-island/state/save`; `loadSave` keeps an unreadable record under `unreadable-<time>` before
@@ -273,25 +299,37 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
 - Look: sky gradient, white cloud card, chunky "block" buttons that press down (Baloo 2, self-hosted via
   @fontsource, Vietnamese subset); round progress = 5 block slots (green = right, honey = tried).
 - Voice check on his iPad (list `vi` voices, read two word problems): **pending — needs the parent's iPad**.
-- `app/src/island/`: `voxel.ts` (pure): blocks `"x,y,z"` → type; `place` refuses with no blocks in hand, outside
-  land (or below ground), at height ≥ 12, or on a taken cell — inventory unchanged; `remove` gives the block back;
-  `undo` reverses the last action, reaching back through the whole visit (up to 1000 actions, any block
-  type; map + inventory; history is per visit, not saved). Land = 8×8
-  start patch, widened on every side by 2 cells for each of the first 3 mastered topics and by 1 cell for each
-  later one, up to 32×32 (`MAX_HALF`, reached at topic 9; a 32×32 island fits an iPad in portrait at the widest
-  zoom, 18 px per block, so topics 10–14 add no land). `controls.ts`: tap
-  (< 500 ms, ≤ 12 px) = place beside the tapped face, hold 500 ms = remove, movement = drag; one finger never
-  rotates, two fingers spin/zoom. `IslandScene` (react-three-fiber): orthographic isometric camera with a fixed
-  tilt, meadow checker ground on a rock cone, one instanced mesh per block type; `IslandView`: hotbar with counts
-  of unlocked (and held) block types, "Hoàn tác", refusal messages; every change is saved at once.
+- `app/src/world/`: `world.ts` loads and checks `content/world.json` (`parseWorld` throws a readable error) and
+  answers `areaAt`, `groundHeight`, `isWater`, `openAreaIds` (start + the area of every mastered topic),
+  `areaCells`, `areaCentre`, `areaOpenedText` ("Mở vùng …!"); the app loads it at boot next to the manifest.
+  `friends.ts`: a found friend lives in the area of the first topic that teaches its skill once that area is open
+  (else the start forest), on a dry cell picked from its id, on top of whatever stands there.
+- `app/src/island/`: `voxel.ts` (pure) builds against the world and its open areas: blocks `"x,y,z"` → type;
+  `place` refuses with no blocks in hand, outside the world or below its ground, in an area still under clouds
+  ("locked"), at 12 or more above the ground, or on a taken cell (a block or visible scenery) — inventory
+  unchanged. Placing on water (a bridge, y 0) and on top of scenery is allowed. `remove` gives a block back, or
+  clears one scenery cube (gives nothing; remembered in `clearedScenery`); ground and water can't be removed.
+  `undo` reverses the last action — place, remove or clear — through the whole visit (up to 1000 actions, any
+  block type; history is per visit, not saved). `visibleScenery` = scenery minus cleared cubes minus cubes his
+  older blocks sit in. `controls.ts`: tap (< 500 ms, ≤ 12 px) = place beside the tapped face, hold 500 ms on a
+  block or scenery = remove/clear (on the ground it still places), movement = drag; one finger (or the mouse)
+  slides the view, two fingers spin/zoom; `clampTarget` keeps the view over the world and `minZoomFor` lets the
+  whole 64×64 world fit an 820 px portrait screen (about 9 px per block). `WorldGround` draws ground columns in
+  each area's colours, shimmering water, bedrock, and a drifting cloud bank over every locked area (clouds are
+  never hit-tested, so a tap there reaches the ground and is refused as locked). `IslandScene`: orthographic
+  isometric camera with a fixed tilt, starting at 40 px per block over the home patch; scenery and blocks as
+  instanced cubes (flowers and other low scenery half-size); `data-target` on `.island-canvas` reports where the
+  camera looks. `IslandView`: hotbar, "Hoàn tác", refusal messages ("Vùng này còn mây phủ…" for locked); an area
+  opened since his last visit is shown once — a "Mở vùng …!" banner, its clouds fade and the camera glides there
+  (1.5 s) — then recorded in `areasShown`. The answer feedback adds the same line when a topic is mastered.
+  Every change is saved at once.
 - `app/src/home/`: home = the island with Mây (original round cloud mascot; sprout at stage 1, scarf at 2,
   flower crown at 3) and a speech bubble from `mascotLine` (unreadable save → "ask a parent to restore", no
   blocks left → suggests a lesson and the Học button bobs, a missed warm-up → review that lesson, else a greeting;
   tapping Mây reads it aloud); nav to `TopicMap` (stepping stones per lesson: locked 🔒 / new / learning ●●○ /
   mastered ★; tapping an open one plays it), `CollectionBook` (one friend per skill, silhouettes until found) and
   `TrophyHall` (topic big badge + lesson badges, outlines until earned); stars count. `Toasts` announce new badges
-  and creatures on any screen. Found creatures hop on the island on a cell picked from their id (on top of his
-  blocks there). Mây also appears in answer feedback (happy / kind).
+  and creatures on any screen. Found creatures hop in their home area (see `app/src/world/`). Mây also appears in answer feedback (happy / kind).
 - `app/src/parent/` + daily limit: "Bố mẹ" (home and goodbye) opens `ParentGate`: first visit creates a 4-digit
   PIN (typed twice), stored only as salted SHA-256 (SubtleCrypto, 16-byte random salt); a wrong PIN is refused;
   "Quên mã PIN?" explains and erases all data only after an adult check (a × b with both factors 6–9, typed
@@ -319,7 +357,7 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   the trophy shelf under the set's title) and 1 rare gold block; the best score per paper is saved (`challenges`). A
   daily limit reached mid-paper lets him hand it in first.
 - Offline install (`vite.config.ts`, vite-plugin-pwa): the service worker precaches the app and the whole
-  content package (8,644 files, 41 MB with all 75 lessons) on the first visit; afterwards it opens with no network.
+  content package (8,644 files, 41 MB with all 75 lessons, plus `content/world.json`) on the first visit; afterwards it opens with no network.
   Installing takes minutes (headless WebKit caches about 35 files a second from a local server), and the app
   works online meanwhile. Web app
   manifest "Đảo Học Tập" (standalone, original Mây-and-island icon 180/192/512 px, apple-touch-icon). Updates

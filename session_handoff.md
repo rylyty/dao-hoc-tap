@@ -1,6 +1,48 @@
 # Session handoff — Learning Island
 
-Last updated: 2026-12-28 · Semesters 1 and 2 are on `main`, pushed to GitHub, and live at https://dao-hoc-tap.netlify.app.
+Last updated: 2026-12-28 · Semesters 1 and 2 are live at https://dao-hoc-tap.netlify.app. The big world is built on
+branch `feat/big-world` (not merged, pushed or deployed yet).
+
+## Round 4: the big world
+
+You said your son finds the island small and boring, and asked for something bigger, like a forest or a planet.
+We agreed on a big world where new areas open up as he masters topics (design:
+`docs/superpowers/specs/2026-12-28-big-world-design.md`, plan: `docs/superpowers/plans/2026-12-28-big-world.md`).
+
+### Accomplished
+- **The world:** 64×64 cells instead of the old square island. In the middle is "Rừng xanh", a start forest ringed
+  with trees and full of flowers. Around it are 14 themed areas, one per maths topic, in topic order: stone hills,
+  a lake, a red canyon, desert, jungle, snowy hills, a flower meadow, a crystal forest, a river, a coral beach, a
+  mossy swamp, marble ruins, a volcano and a crystal peak. Each is made of plain coloured cubes, all original.
+- **Opening areas:** areas he hasn't earned sit under drifting clouds. When he masters a topic, the answer feedback
+  says "Mở vùng …!"; next time he visits the island a banner shows it, the clouds part and the camera glides there,
+  once.
+- **Building:** he builds anywhere in open areas, on hills (the 12-block limit counts from the ground), and on
+  water as bridges. Trees, rocks and flowers block a spot until he clears them with a long press, one cube at a
+  time. Clearing gives no blocks, and "Hoàn tác" brings scenery back too. Ground and water can't be dug.
+- **Moving around:** one finger slides the view (it stays over the world), two fingers spin and zoom, and zooming
+  all the way out shows the whole world on the iPad in portrait. The first view is a little wider than before.
+- **Friends** now live in the area of the topic that taught them, standing on whatever is there.
+- **His old island is safe:** the old square is flat, open forest with no trees on it, so every block he built
+  stays where it was. An old save counts its open areas as already shown, so nothing replays.
+- **Room for Tiếng Việt and Tiếng Anh:** area ids are `start` or `<subject>/<topic>`, and the world can grow at its
+  edges. The terrain is frozen by a snapshot test, because his saved blocks sit on it.
+- **Tests:** pytest 7484 passed; Vitest 154 passed; `tsc -b` clean; Playwright 26/26 (3 new world tests). I also
+  looked at it in WebKit at iPad size: forest, clouds, zoom-out and the opening banner.
+
+### Decisions I made for you
+Every ruling is in `.superpowers/sdd/2026-12-28-big-world/progress.md` until the branch is finished; the ones you
+might notice:
+- Clouds are solid, lumpy cloud banks, so locked areas are hidden rather than half-visible.
+- The first view starts at 40 px per block (was 58), so he sees more of the forest at once.
+- Flowers, mushrooms and other low plants are half-size cubes, so they read as plants and not blocks.
+- Tapping a locked area says "Vùng này còn mây phủ. Học thêm để mở nhé!".
+- An area's opening counts as seen as soon as it starts, so leaving early never replays it.
+
+### Remaining
+- Final whole-branch review, then merging, pushing and deploying: each needs your OK.
+- On the iPad: check the world feels smooth (several thousand cubes are drawn) and that one-finger sliding feels right.
+
 
 ## Bug fix 2026-12-28: "Hoàn tác" stopped at the last 10 actions
 
