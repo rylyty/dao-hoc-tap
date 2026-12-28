@@ -1,7 +1,7 @@
 # Session handoff — Learning Island
 
-Last updated: 2026-12-28 · Semesters 1 and 2 are live at https://dao-hoc-tap.netlify.app. The big world is built on
-branch `feat/big-world` (not merged, pushed or deployed yet).
+Last updated: 2026-12-28 · Semesters 1 and 2 are live at https://dao-hoc-tap.netlify.app. The big world is merged
+into `main` and pushed to GitHub (pull request #1, https://github.com/rylyty/dao-hoc-tap/pull/1); not deployed yet.
 
 ## Round 4: the big world
 
@@ -46,7 +46,7 @@ might notice:
 - An area's opening counts as seen as soon as it starts, so leaving early never replays it.
 
 ### Remaining
-- Merging, pushing and deploying: each needs your OK.
+- Deploying the big world (and the undo fix) to https://dao-hoc-tap.netlify.app: needs your OK.
 - Small things the review found that I left for later (none breaks anything):
   - A block placed on a half-size flower, or a friend standing on one, floats half a cell above it.
   - The "Mở vùng …!" banner stays for the whole visit and blocks taps right under it.
