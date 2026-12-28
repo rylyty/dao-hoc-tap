@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 from content_common import DATA, ROOT, display_path, load_json, write_json
+from build_world import WORLD_PATH, write_world
 from generators import GENERATORS, LessonGenerator
 from question_kit import question
 from validate_content import check_answer, check_package
@@ -256,6 +257,9 @@ def main() -> int:
     note = f"; no generator yet for {len(manifest['missing_lessons'])} lessons" if manifest["missing_lessons"] else ""
     sys.stdout.write(f"wrote {display_path(PACKAGE)} - {len(manifest['topics'])} topics, {lessons} lessons, "
                      f"content {manifest['content_version']}{note}\n")
+    world = write_world(WORLD_PATH, [t["id"] for t in manifest["topics"]])
+    sys.stdout.write(f"wrote {display_path(WORLD_PATH)} - {len(world['areas'])} areas, "
+                     f"{WORLD_PATH.stat().st_size // 1024} KB\n")
     return 0
 
 
