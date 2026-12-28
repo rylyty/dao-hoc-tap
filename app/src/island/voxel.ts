@@ -102,3 +102,12 @@ export function undo(s: IslandState): Result {
   }
   return { ok: true, state: { ...s, history, blocks: { ...s.blocks, [last.key]: last.type }, inventory: add(s.inventory, last.type, -1) } };
 }
+
+/** Clearings as they should be when the save meets the world: scenery inside one of his blocks counts as cleared
+ * (old saves, and later world versions that grow scenery into his builds), and clearings of scenery the world no
+ * longer has are dropped. Without this, taking such a block back would make a flower pop up out of nowhere. */
+export function settleClearings(world: World, blocks: Record<string, string>, cleared: string[]): string[] {
+  const kept = cleared.filter((k) => world.scenery.has(k));
+  const under = Object.keys(blocks).filter((k) => world.scenery.has(k) && !kept.includes(k));
+  return [...kept, ...under];
+}

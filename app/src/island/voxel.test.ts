@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { place, remove, undo, visibleScenery, voxelKey, type Ground, type IslandState } from "./voxel";
+import { place, remove, settleClearings, undo, visibleScenery, voxelKey, type Ground, type IslandState } from "./voxel";
 import { MAX_HEIGHT, UNDO_DEPTH } from "../engine/tuning";
 import { tinyWorldFile } from "../test/fixtures";
 import { parseWorld } from "../world/world";
@@ -106,6 +106,20 @@ describe("island voxels", () => {
     expect(shown.get("-2,0,-2")).toBe("trunk");
     const s: IslandState = { ...start(), blocks };
     expect(place(s, at(-3, 1, -3), "grass", g).ok).toBe(true);
+  });
+
+  it("scenery under one of his old blocks counts as cleared, so taking the block back leaves the spot empty", () => {
+    const blocks = { "-3,0,-3": "stone" };
+    const cleared = settleClearings(world, blocks, []);
+    expect(cleared).toEqual(["-3,0,-3"]);
+    const s = ok(remove({ ...start(), blocks, cleared }, at(-3, 0, -3), g));
+    expect(visibleScenery(world, s.blocks, s.cleared).has("-3,0,-3")).toBe(false);
+    expect(s.inventory.stone).toBe(1);
+  });
+
+  it("settling drops clearings of scenery the world no longer has and keeps the rest", () => {
+    expect(settleClearings(world, {}, ["-2,0,-2", "9,9,9"])).toEqual(["-2,0,-2"]);
+    expect(settleClearings(world, { "-2,0,-2": "wood" }, ["-2,0,-2"])).toEqual(["-2,0,-2"]);
   });
 
   it("placing on top of scenery is allowed", () => {

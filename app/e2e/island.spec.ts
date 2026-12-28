@@ -106,3 +106,13 @@ test("mastering a topic opens its area once", async ({ page }) => {
   await openIsland(page);
   await expect(page.getByText("Mở vùng Đồi đá!")).toHaveCount(0);
 });
+
+test("a tap on a cloud never builds out of sight; he is told the area is still under clouds", async ({ page }) => {
+  await openFresh(page);
+  await openIsland(page);
+  const box = (await page.locator("canvas").boundingBox())!;
+  // near the bottom-left corner the clouds over a locked area hang in front of the start forest's edge
+  await page.mouse.click(box.x + 40, box.y + box.height - 60);
+  await expect(page.getByText(/Vùng này còn mây phủ/)).toBeVisible();
+  await expect(page.getByText("0 khối trên đảo")).toBeVisible();
+});

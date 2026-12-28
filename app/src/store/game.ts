@@ -1,4 +1,5 @@
 import type { World } from "../world/world";
+import { settleClearings } from "../island/voxel";
 import { createStore } from "zustand/vanilla";
 import type { Manifest } from "../content/manifest";
 import { addMinute, dateKey } from "../engine/dailyLimit";
@@ -74,7 +75,11 @@ export function createGame(deps: GameDeps) {
       manifest: null,
       save: null,
       world: null,
-      start: (manifest, save, world = null) => set({ manifest, save, world }),
+      // Meeting the world settles his clearings (scenery inside old blocks counts as cleared); saved with his next change.
+      start: (manifest, save, world = null) => set({
+        manifest, world,
+        save: world ? { ...save, clearedScenery: settleClearings(world, save.island, save.clearedScenery) } : save,
+      }),
       commit: async (next) => commit(next),
 
       async answer(input) {

@@ -84,7 +84,8 @@ export function IslandView({ topBar }: IslandViewProps) {
       <IslandScene world={world} open={ground.open} revealing={opening.revealing} focus={opening.focus}
                    blocks={save.island} scenery={scenery} colors={colors} creatures={friends}
                    onPlace={(pos: Pos) => apply((s) => place(s, pos, selected, ground))}
-                   onRemove={(pos: Pos) => apply((s) => remove(s, pos, ground))} />
+                   onRemove={(pos: Pos) => apply((s) => remove(s, pos, ground))}
+                   onCloudPress={() => setMessage(refusalText("locked", ""))} />
 
       {message && <p className="island-message" role="status">{message}</p>}
 

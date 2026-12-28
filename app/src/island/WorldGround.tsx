@@ -86,9 +86,9 @@ function hash(x: number, z: number): number {
 const CLOUD_TINTS = [new Color("#ffffff"), new Color("#eef5fb")];
 
 /** A solid, lumpy cloud bank over one locked area: wide puffs on every other cell, smaller bumps on top. It drifts
- * slowly and, when the area is revealed, turns see-through and fades away. With no pointer handler it is never
- * hit-tested, so a tap goes through to the ground (and the rules answer "locked"). */
-function Cloud({ world, areaId, revealing }: { world: World; areaId: string; revealing: boolean }) {
+ * slowly and, when the area is revealed, turns see-through and fades away. A tap on it is caught here: the cloud
+ * hangs in front of ground (sometimes open ground at the forest's edge), and a tap must never build out of sight. */
+function Cloud({ world, areaId, revealing, onPress }: { world: World; areaId: string; revealing: boolean; onPress(): void }) {
   const group = useRef<Group>(null);
   const material = useRef<MeshLambertMaterial>(null);
   const started = useRef<number | null>(null);
@@ -116,7 +116,8 @@ function Cloud({ world, areaId, revealing }: { world: World; areaId: string; rev
   });
   return (
     <group ref={group}>
-      <Columns columns={puffs} materialRef={material} />
+      <Columns columns={puffs} materialRef={material}
+               onPointerDown={revealing ? undefined : (e) => { e.stopPropagation(); onPress(); }} />
     </group>
   );
 }
@@ -127,10 +128,12 @@ interface WorldGroundProps {
   /** Areas opening right now: their clouds fade away. */
   revealing: Set<string>;
   onPointerDown(e: ThreeEvent<PointerEvent>): void;
+  /** A tap landed on a cloud. */
+  onCloudPress(): void;
 }
 
 /** The world's ground, water and bedrock, and a cloud over each area he has not opened yet. */
-export function WorldGround({ world, open, revealing, onPointerDown }: WorldGroundProps) {
+export function WorldGround({ world, open, revealing, onPointerDown, onCloudPress }: WorldGroundProps) {
   const { tops, sides, water } = useMemo(() => groundColumns(world), [world]);
   const { minX, minZ, sizeX, sizeZ } = world.bounds;
   const clouded = world.areas.filter((a) => !open.has(a.id) || revealing.has(a.id));
@@ -143,7 +146,7 @@ export function WorldGround({ world, open, revealing, onPointerDown }: WorldGrou
         <boxGeometry args={[sizeX, 3, sizeZ]} />
         <meshLambertMaterial color={BEDROCK} />
       </mesh>
-      {clouded.map((a) => <Cloud key={a.id} world={world} areaId={a.id} revealing={revealing.has(a.id)} />)}
+      {clouded.map((a) => <Cloud key={a.id} world={world} areaId={a.id} revealing={revealing.has(a.id)} onPress={onCloudPress} />)}
     </>
   );
 }

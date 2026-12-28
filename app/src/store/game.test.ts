@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { createGame } from "./game";
 import { freshState, type SaveState } from "./schema";
 import { BLOCKS_CORRECT, STARTER_BLOCKS_EACH } from "../engine/tuning";
-import { manifestFixture, mastered } from "../test/fixtures";
+import { manifestFixture, mastered, tinyWorldFile } from "../test/fixtures";
+import { parseWorld } from "../world/world";
 
 const manifest = manifestFixture();
 const NOW = new Date(2026, 11, 24, 18, 0);
@@ -78,5 +79,13 @@ describe("game store", () => {
     expect(game.getState().save!.review).toEqual(["L2"]);
     await game.getState().answer({ lessonId: "L2", questionId: "g2m-L2-L3-001", correct: true, hint: false });
     expect(game.getState().save!.review).toEqual([]);
+  });
+
+  it("starting with the world counts scenery inside his old blocks as cleared", () => {
+    const game = createGame({ save: async () => {}, now: () => NOW });
+    const old = { ...freshState(manifest, NOW), island: { "-3,0,-3": "stone", "1,0,1": "grass" }, clearedScenery: ["7,7,7"] };
+    game.getState().start(manifest, old, parseWorld(tinyWorldFile()));
+    expect(game.getState().save!.clearedScenery).toEqual(["-3,0,-3"]);
+    expect(game.getState().save!.island).toEqual(old.island);
   });
 });

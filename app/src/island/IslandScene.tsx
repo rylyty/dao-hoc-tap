@@ -35,6 +35,8 @@ interface SceneProps {
   colors: Record<string, string>;
   onPlace(pos: Pos): void;
   onRemove(pos: Pos): void;
+  /** A tap landed on the clouds over a locked area. */
+  onCloudPress(): void;
 }
 
 const dummy = new Object3D();
@@ -141,7 +143,7 @@ function CameraRig({ world, focus, onTarget }: { world: World; focus: { x: numbe
   return null;
 }
 
-export function IslandScene({ world, open, revealing, focus, blocks, scenery, creatures, colors, onPlace, onRemove }: SceneProps) {
+export function IslandScene({ world, open, revealing, focus, blocks, scenery, creatures, colors, onPlace, onRemove, onCloudPress }: SceneProps) {
   const [ready, setReady] = useState(false);
   const canvasRef = useRef<HTMLDivElement>(null);
   const byType = useMemo(() => {
@@ -200,7 +202,7 @@ export function IslandScene({ world, open, revealing, focus, blocks, scenery, cr
         <color attach="background" args={["#bfe3f5"]} />
         <ambientLight intensity={1.6} />
         <directionalLight position={[6, 12, 4]} intensity={2.2} />
-        <WorldGround world={world} open={open} revealing={revealing} onPointerDown={(e) => down(e, true)} />
+        <WorldGround world={world} open={open} revealing={revealing} onPointerDown={(e) => down(e, true)} onCloudPress={onCloudPress} />
         {Object.entries(sceneryByType).map(([type, cells]) => (
           <Cubes key={`s-${type}`} cells={cells} color={world.sceneryColors[type] ?? "#ffffff"}
                  size={SMALL_SCENERY.has(type) ? SMALL_SIZE : BLOCK_SIZE} onPointerDown={(e) => down(e, false)} />
