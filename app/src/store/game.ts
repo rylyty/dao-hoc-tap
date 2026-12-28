@@ -1,3 +1,4 @@
+import type { World } from "../world/world";
 import { createStore } from "zustand/vanilla";
 import type { Manifest } from "../content/manifest";
 import { addMinute, dateKey } from "../engine/dailyLimit";
@@ -23,7 +24,9 @@ export interface AnswerOutcome {
 export interface GameState {
   manifest: Manifest | null;
   save: SaveState | null;
-  start(manifest: Manifest, save: SaveState): void;
+  /** The big world (content/world.json); null only in tests that do not need the island. */
+  world: World | null;
+  start(manifest: Manifest, save: SaveState, world?: World | null): void;
   answer(input: AnswerInput): Promise<AnswerOutcome>;
   tick(): Promise<void>;
   /** Replace the save with a new value and persist it (used by island and parent actions). */
@@ -70,7 +73,8 @@ export function createGame(deps: GameDeps) {
     return {
       manifest: null,
       save: null,
-      start: (manifest, save) => set({ manifest, save }),
+      world: null,
+      start: (manifest, save, world = null) => set({ manifest, save, world }),
       commit: async (next) => commit(next),
 
       async answer(input) {

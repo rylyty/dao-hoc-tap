@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { loadManifest } from "./content/manifest";
+import { loadWorld } from "./world/world";
 import { pickWarmups, type WarmupRef } from "./engine/picker";
 import { nextLesson } from "./engine/unlock";
 import { countsAsPlay, dateKey, limitState, minutesUsed, showsGoodbye } from "./engine/dailyLimit";
@@ -24,10 +25,10 @@ type Screen = { name: "home" } | { name: Page } | { name: "parent-gate"; changeP
 const MINUTE_MS = 60_000;
 
 async function boot(): Promise<GameStore> {
-  const manifest = await loadManifest();
+  const [manifest, world] = await Promise.all([loadManifest(), loadWorld()]);
   const save = await loadSave(manifest, new Date());
   const game = createGame({ save: saveState, now: () => new Date() });
-  game.getState().start(manifest, save);
+  game.getState().start(manifest, save, world);
   await game.getState().commit(save);
   void requestPersistence().catch(() => false);
   return game;
