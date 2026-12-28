@@ -374,4 +374,4 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
 - More than one learner profile per iPad; any sync between devices (backup files are the only transfer).
 - Blueprints, sound effects and the spaced-review schedule beyond warm-ups (planned for a later version).
 - Installing on his iPad is a parent step (`docs/deploy.md`). https://dao-hoc-tap.netlify.app serves all
-  14 topics and 4 challenge sets since 2026-12-28.
+  14 topics and 4 challenge sets since 2026-12-28, and the big world since deploy 6b322461 the same day.

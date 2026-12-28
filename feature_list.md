@@ -87,7 +87,7 @@ Design: `docs/superpowers/specs/2026-12-28-big-world-design.md`. Plan: `docs/sup
 | F6 | Scene: themed ground, shimmering water, cloud banks over locked areas, scenery cubes (small flowers), one-finger slide kept over the world, full zoom-out shows the whole world | done | `island/controls.test.ts` (3 new), Playwright `island.spec.ts` "one finger slides the view without placing a block"; looked at in WebKit 820×1180 |
 | F7 | Friends live in their home areas, on top of whatever stands there | done | `world/friends.test.ts` (3) |
 | F8 | Area opening: banner, clouds part, camera glides there once; the answer feedback names the opened area | done | Playwright "mastering a topic opens its area once", "a fresh world opens on the start forest and a tap builds at the centre"; full e2e 27/27 |
-| F9 | Deploy the big world to https://dao-hoc-tap.netlify.app | todo (needs the parent's OK) | — |
+| F9 | Deploy the big world to https://dao-hoc-tap.netlify.app | done (2026-12-28, deploy 6b322461) | Live check: world.json served (15 areas, 64×64, 1,227 scenery cubes) and precached; new island code in the live bundle |
 | F10 | A tap on a cloud never builds out of sight; it says the area is still under clouds | done | Playwright "a tap on a cloud never builds out of sight…" (failed first: built a hidden block) |
 
 ## Needs the parent / the iPad
