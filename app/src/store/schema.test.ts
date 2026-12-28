@@ -93,4 +93,33 @@ describe("saved state schema", () => {
       { schemaVersion: 1, settings: null }, { schemaVersion: 1, profile: "x" }];
     for (const raw of weird) expect(() => migrate(raw, manifest, NOW)).not.toThrow();
   });
+
+  it("a fresh save has no clearings and has seen only the start forest", () => {
+    const s = freshState(manifest, NOW);
+    expect(s.clearedScenery).toEqual([]);
+    expect(s.areasShown).toEqual(["start"]);
+  });
+
+  it("an old save without the new fields keeps every block and treats its open areas as already seen", () => {
+    const { clearedScenery, areasShown, ...old } = freshState(manifest, NOW);
+    void clearedScenery; void areasShown;
+    const island = { "0,0,0": "grass", "5,2,-3": "wood" };
+    const m = migrate({ ...old, island, landPatches: ["start", "t1", "t2"] }, manifest, NOW);
+    expect(m.island).toEqual(island);
+    expect(m.areasShown).toEqual(["start", "math/t1", "math/t2"]);
+    expect(m.clearedScenery).toEqual([]);
+    expect(m.recoveredFromError).toBe(false);
+  });
+
+  it("keeps stored clearings and seen openings, dropping anything that is not text", () => {
+    const s = { ...freshState(manifest, NOW), clearedScenery: ["-2,0,-2", 7], areasShown: ["start", "math/t1", null] };
+    const m = migrate(s, manifest, NOW);
+    expect(m.clearedScenery).toEqual(["-2,0,-2"]);
+    expect(m.areasShown).toEqual(["start", "math/t1"]);
+  });
+
+  it("a non-list clearedScenery or areasShown makes the record broken", () => {
+    expect(migrate({ ...freshState(manifest, NOW), clearedScenery: "x" }, manifest, NOW).recoveredFromError).toBe(true);
+    expect(migrate({ ...freshState(manifest, NOW), areasShown: {} }, manifest, NOW).recoveredFromError).toBe(true);
+  });
 });

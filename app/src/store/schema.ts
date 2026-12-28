@@ -35,6 +35,10 @@ export interface SaveState {
   landPatches: string[];
   /** Placed blocks: "x,y,z" → block type id. */
   island: Record<string, string>;
+  /** World scenery cubes ("x,y,z") he cleared away. */
+  clearedScenery: string[];
+  /** World areas ("start", "<subject>/<topic>") whose opening he has already watched. */
+  areasShown: string[];
   settings: Settings;
   usage: Usage;
   /** Extra minutes granted by the parent, per local date. */
@@ -56,7 +60,7 @@ export function freshState(m: Manifest, now: Date): SaveState {
     profile: { name: "", createdAt: now.toISOString(), mascotStage: 0 },
     progress: {}, mistakes: {}, review: [], seen: {}, seenCounter: 0,
     inventory: Object.fromEntries(m.starter_blocks.map((b) => [b, STARTER_BLOCKS_EACH])),
-    stars: 0, badges: [], creatures: [], landPatches: ["start"], island: {},
+    stars: 0, badges: [], creatures: [], landPatches: ["start"], island: {}, clearedScenery: [], areasShown: ["start"],
     settings: { dailyLimitMin: null, pinHash: null, pinSalt: null, readAloud: true, sound: true },
     usage: {}, extraMinutes: {}, reported: [], challenges: {}, lessonVersions: lessonVersionsOf(m), contentVersion: m.content_version,
     persistRequested: false, recoveredFromError: false,
@@ -111,7 +115,7 @@ function questionLesson(id: string): string {
 function broken(raw: Record<string, unknown>): boolean {
   if (raw.schemaVersion !== SCHEMA_VERSION) return true;
   const objects = ["progress", "mistakes", "seen", "inventory", "island", "usage", "extraMinutes", "settings", "profile"];
-  const lists = ["review", "badges", "creatures", "landPatches", "reported"];
+  const lists = ["review", "badges", "creatures", "landPatches", "reported", "clearedScenery", "areasShown"];
   return objects.some((k) => k in raw && !isObject(raw[k])) || lists.some((k) => k in raw && !Array.isArray(raw[k]));
 }
 
@@ -148,6 +152,10 @@ function repair(raw: Record<string, unknown>, m: Manifest, fresh: SaveState): Sa
     creatures: cleanList(raw.creatures),
     landPatches: patches.length > 0 ? patches : fresh.landPatches,
     island: cleanMap(raw.island, isText),
+    clearedScenery: cleanList(raw.clearedScenery),
+    // A save from before the big world has seen every area it had open: don't replay those openings.
+    areasShown: "areasShown" in raw ? cleanList(raw.areasShown)
+      : ["start", ...patches.filter((p) => p !== "start").map((t) => `${m.subject}/${t}`)],
     settings: cleanSettings(raw.settings, fresh.settings),
     usage: cleanMap(raw.usage, isCount),
     extraMinutes: cleanMap(raw.extraMinutes, isCount),
