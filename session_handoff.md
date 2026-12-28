@@ -1,6 +1,6 @@
 # Session handoff — Learning Island
 
-Last updated: 2026-12-25 · Semester 2 is on branch `feat/semester-2` (not merged) · Not pushed, not deployed.
+Last updated: 2026-12-28 · Semesters 1 and 2 are on `main`, pushed to GitHub, and live at https://dao-hoc-tap.netlify.app.
 
 ## Round 3: all of semester 2 (topics 8–14)
 
@@ -57,8 +57,11 @@ all of Toán 2, plus mid-term-2 and end-of-year practice papers.
   for a few minutes. The app works online while it downloads.
 
 ### Remaining
-- Merging `feat/semester-2` into `main`, pushing to GitHub, and deploying to https://dao-hoc-tap.netlify.app all
-  need your OK. The live site still has topics 1–3; `main` (semester 1) is not pushed either.
+- Done 2026-12-28: `feat/semester-2` merged into `main`; `main` is on GitHub (no pull request was possible, since
+  GitHub's `main` already had every commit); deployed to https://dao-hoc-tap.netlify.app (deploy 6b31df6a). The
+  live manifest has 14 topics, 75 lessons and 4 challenges.
+- On his iPad: open the app on Wi-Fi and leave it open a few minutes so the 41 MB offline download finishes.
+- `feat/semester-2` still exists locally and on GitHub; it adds nothing to `main` and can be deleted.
 - 3 minor review findings are deferred; they are listed in the rulings file.
 - **Screen size:** a fully grown 32×32 island fits an 820-px-wide iPad (iPad 10th/11th gen, iPad Air) at the
   widest zoom. It would be a few pixels too wide on a 10.2-inch iPad or an iPad mini. His iPad (11th gen) is fine.
@@ -117,7 +120,7 @@ topics 4–7 (Bài 19–36) and end-of-semester-1 practice papers. Semester 2 (t
 - Merged into `main` locally at your request; the full suite passed on `main` (pytest 3646, Vitest 128, Playwright
   22). A read-aloud browser test failed twice in full runs: it gave up when a round had no typed blank. Fixed
   in the test. Pushing `main` to GitHub (now 14 commits ahead): needs your OK.
-- Deploy semester 1 to https://dao-hoc-tap.netlify.app: I need your OK. The live site still has topics 1–3.
+- Deploy semester 1 to https://dao-hoc-tap.netlify.app: done 2026-12-28, together with semester 2.
 - Semester 2 (topics 8–14, Bài 37–75) and its papers.
 - 8 minor review findings are deferred; they are listed in the rulings file.
 

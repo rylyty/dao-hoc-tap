@@ -71,7 +71,7 @@ Plan: `docs/superpowers/plans/2026-12-25-semester-2-topics.md`. Rulings: `docs/s
 | E11 | Island stops growing at 32×32 (topics 8–9 add 1 cell a side) and still fits an iPad in portrait | done | `voxel.test.ts` (2 new) |
 | E12 | App runs all 14 topics and 4 challenges end to end, offline after one visit (8,644 files, 41 MB) | done | Playwright 22/22 (WebKit, iPad 820×1180) |
 | E14 | Read-aloud says × (nhân), a dividing ":" (chia) and the textbook minus sign (trừ) | done | `speech.test.ts` (1 new); the iPad's voice itself still needs P1 |
-| E13 | Deploy topics 4–14 to https://dao-hoc-tap.netlify.app | todo (waiting for your OK) | — |
+| E13 | Deploy topics 4–14 to https://dao-hoc-tap.netlify.app | done (2026-12-28, deploy 6b31df6a) | Live check: 14 topics, 75 lessons, 4 challenges in the manifest; b57/b75 pools and mid2/end2 papers served |
 
 ## Needs the parent / the iPad
 
