@@ -82,12 +82,13 @@ Design: `docs/superpowers/specs/2026-12-28-big-world-design.md`. Plan: `docs/sup
 | F1 | World builder: 64×64 world, start forest + 14 topic areas (wedges in topic order), hills 0–3, a lake and a river, themed scenery; flat empty home patch and 3 build patches per area; written by `npm run content` (24 KB) | done | `tests/test_world.py` (15) |
 | F2 | Frozen terrain: areas, heights and water can never change once shipped (snapshot) | done | `test_world.py::test_terrain_matches_frozen_snapshot` |
 | F3 | App loads and checks `world.json` at boot; area, height and water lookups; open areas from mastered topics; "Mở vùng …!" text | done | `world/world.test.ts` (8) |
-| F4 | Building rules against the world: ground height, height limit from the ground, bridges on water, locked areas, scenery blocks placing until cleared, clearing gives nothing, ground and water unremovable, undo covers clearing | done | `island/voxel.test.ts` (16) |
+| F4 | Building rules against the world: ground height, height limit from the ground, bridges on water, locked areas, scenery blocks placing until cleared, clearing gives nothing, ground and water unremovable, undo covers clearing; scenery inside his old blocks stays cleared | done | `island/voxel.test.ts` (18), `store/game.test.ts` (1 new) |
 | F5 | Save keeps `clearedScenery` and `areasShown`; an old save keeps every block and never replays openings | done | `store/schema.test.ts` (4 new) |
 | F6 | Scene: themed ground, shimmering water, cloud banks over locked areas, scenery cubes (small flowers), one-finger slide kept over the world, full zoom-out shows the whole world | done | `island/controls.test.ts` (3 new), Playwright `island.spec.ts` "one finger slides the view without placing a block"; looked at in WebKit 820×1180 |
 | F7 | Friends live in their home areas, on top of whatever stands there | done | `world/friends.test.ts` (3) |
-| F8 | Area opening: banner, clouds part, camera glides there once; the answer feedback names the opened area | done | Playwright "mastering a topic opens its area once", "a fresh world opens on the start forest and a tap builds at the centre"; full e2e 26/26 |
+| F8 | Area opening: banner, clouds part, camera glides there once; the answer feedback names the opened area | done | Playwright "mastering a topic opens its area once", "a fresh world opens on the start forest and a tap builds at the centre"; full e2e 27/27 |
 | F9 | Deploy the big world to https://dao-hoc-tap.netlify.app | todo (needs the parent's OK) | — |
+| F10 | A tap on a cloud never builds out of sight; it says the area is still under clouds | done | Playwright "a tap on a cloud never builds out of sight…" (failed first: built a hidden block) |
 
 ## Needs the parent / the iPad
 

@@ -311,12 +311,14 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   clears one scenery cube (gives nothing; remembered in `clearedScenery`); ground and water can't be removed.
   `undo` reverses the last action — place, remove or clear — through the whole visit (up to 1000 actions, any
   block type; history is per visit, not saved). `visibleScenery` = scenery minus cleared cubes minus cubes his
-  older blocks sit in. `controls.ts`: tap (< 500 ms, ≤ 12 px) = place beside the tapped face, hold 500 ms on a
+  older blocks sit in; `settleClearings` (applied when the store starts with the world) counts scenery inside his
+  blocks as cleared and drops clearings of scenery the world no longer has, so taking a block back never makes a
+  flower reappear. `controls.ts`: tap (< 500 ms, ≤ 12 px) = place beside the tapped face, hold 500 ms on a
   block or scenery = remove/clear (on the ground it still places), movement = drag; one finger (or the mouse)
   slides the view, two fingers spin/zoom; `clampTarget` keeps the view over the world and `minZoomFor` lets the
   whole 64×64 world fit an 820 px portrait screen (about 9 px per block). `WorldGround` draws ground columns in
-  each area's colours, shimmering water, bedrock, and a drifting cloud bank over every locked area (clouds are
-  never hit-tested, so a tap there reaches the ground and is refused as locked). `IslandScene`: orthographic
+  each area's colours, shimmering water, bedrock, and a drifting cloud bank over every locked area (a tap on a
+  cloud is caught by it and answered with the locked message, so it never builds on ground hidden behind it). `IslandScene`: orthographic
   isometric camera with a fixed tilt, starting at 40 px per block over the home patch; scenery and blocks as
   instanced cubes (flowers and other low scenery half-size); `data-target` on `.island-canvas` reports where the
   camera looks. `IslandView`: hotbar, "Hoàn tác", refusal messages ("Vùng này còn mây phủ…" for locked); an area

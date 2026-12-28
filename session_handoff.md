@@ -27,8 +27,14 @@ We agreed on a big world where new areas open up as he masters topics (design:
   stays where it was. An old save counts its open areas as already shown, so nothing replays.
 - **Room for Tiếng Việt and Tiếng Anh:** area ids are `start` or `<subject>/<topic>`, and the world can grow at its
   edges. The terrain is frozen by a snapshot test, because his saved blocks sit on it.
-- **Tests:** pytest 7484 passed; Vitest 154 passed; `tsc -b` clean; Playwright 26/26 (3 new world tests). I also
+- **Tests:** pytest 7484 passed; Vitest 157 passed; `tsc -b` clean; Playwright 27/27 (4 new world tests). I also
   looked at it in WebKit at iPad size: forest, clouds, zoom-out and the opening banner.
+- **Final review** (a fresh reviewer on the strongest model): "ready with fixes", no critical issues. I fixed both
+  important findings, each with a test that failed first:
+  - A tap on the clouds near the forest's edge built a block on hidden ground behind them. Clouds now catch the
+    tap and say the area is still under clouds.
+  - Taking back an old block that sat on a flower made the flower reappear. Scenery inside his blocks now counts
+    as cleared.
 
 ### Decisions I made for you
 Every ruling is in `.superpowers/sdd/2026-12-28-big-world/progress.md` until the branch is finished; the ones you
@@ -40,7 +46,19 @@ might notice:
 - An area's opening counts as seen as soon as it starts, so leaving early never replays it.
 
 ### Remaining
-- Final whole-branch review, then merging, pushing and deploying: each needs your OK.
+- Merging, pushing and deploying: each needs your OK.
+- Small things the review found that I left for later (none breaks anything):
+  - A block placed on a half-size flower, or a friend standing on one, floats half a cell above it.
+  - The "Mở vùng …!" banner stays for the whole visit and blocks taps right under it.
+  - Friends' spots and the scenery are recomputed on every tap. If the iPad stutters, this is the first thing to
+    speed up.
+  - If `world.json` were missing or broken, the whole app would stop at start-up, lessons included.
+  - The one-finger slide is tested with a mouse; the iPad touch path is checked only by hand.
+  - The world file loader doesn't check every character of the map rows.
+  - The terrain is recomputed with floating-point maths on each build; another computer could round differently,
+    and the snapshot test would then fail loudly.
+  - The message "Chỉ xây được trên đất của đảo." still says "island". There is one lake and one river, not
+    several lakes.
 - On the iPad: check the world feels smooth (several thousand cubes are drawn) and that one-finger sliding feels right.
 
 
