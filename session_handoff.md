@@ -37,7 +37,7 @@ We agreed on a big world where new areas open up as he masters topics (design:
     as cleared.
 
 ### Decisions I made for you
-Every ruling is in `.superpowers/sdd/2026-12-28-big-world/progress.md` until the branch is finished; the ones you
+Every ruling, with its cost if wrong, is in `docs/superpowers/plans/2026-12-28-big-world-rulings.md`; the ones you
 might notice:
 - Clouds are solid, lumpy cloud banks, so locked areas are hidden rather than half-visible.
 - The first view starts at 40 px per block (was 58), so he sees more of the forest at once.
