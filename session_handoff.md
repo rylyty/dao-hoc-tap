@@ -4,8 +4,8 @@ Last updated: 2026-12-28 · Semesters 1 and 2 are live at https://dao-hoc-tap.ne
 into `main`, pushed to GitHub (pull request #1, https://github.com/rylyty/dao-hoc-tap/pull/1) and live at
 https://dao-hoc-tap.netlify.app since 2026-12-28 (deploy 6b322461), together with the undo fix. 2026-12-30: undo now
 survives visits to other pages, a parent can empty the island (blocks go back to his hotbar), bushes and rocks no
-longer look like blocks, and Netlify's badge no longer covers "Hoàn tác" (branch `fix/undo-across-pages`, not yet
-merged or deployed).
+longer look like blocks, and Netlify's badge no longer covers "Hoàn tác": merged into `main`, pushed, and live
+since 2026-12-30 (deploy 6b348c25).
 
 ## Round 4: the big world
 
@@ -86,7 +86,8 @@ You reported: on the first load there were already some blocks, maybe from a pre
   first, then passed; the badge browser test failed first (button bottom 1160 px, badge top 1116 px), then passed;
   the parent browser test "a parent can empty the island…" was written before the code but only run after it
   (passed). Vitest 166 passed, `tsc -b` clean, Playwright 30/30.
-- Not deployed yet; on branch `fix/undo-across-pages` with the undo fix.
+- Live since 2026-12-30 (deploy 6b348c25), with the undo fix. Live check: the new bundle is served and precached;
+  on the live page "Hoàn tác" ends at 1100 px and the real badge starts at 1116 px.
 
 ## Bug fix 2026-12-30: "Hoàn tác" forgot everything after a visit to another page
 
@@ -102,7 +103,7 @@ took anything back.
   hoàn tác.", then passed; two store tests (kept through lessons and pages; dropped on reset and on a new start)
   failed first, then passed. Vitest 159 passed, `tsc -b` clean, Playwright 28/28.
 - **Decision:** keep undo in memory, not in the save; saving it would let undo reach back into yesterday's play.
-- Not deployed yet.
+- Live since 2026-12-30 (deploy 6b348c25).
 
 ## Bug fix 2026-12-28: "Hoàn tác" stopped at the last 10 actions
 

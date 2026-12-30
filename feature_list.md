@@ -90,7 +90,7 @@ Design: `docs/superpowers/specs/2026-12-28-big-world-design.md`. Plan: `docs/sup
 | F9 | Deploy the big world to https://dao-hoc-tap.netlify.app | done (2026-12-28, deploy 6b322461) | Live check: world.json served (15 areas, 64×64, 1,227 scenery cubes) and precached; new island code in the live bundle |
 | F10 | A tap on a cloud never builds out of sight; it says the area is still under clouds | done | Playwright "a tap on a cloud never builds out of sight…" (failed first: built a hidden block) |
 | F11 | Bushes and rocks no longer look like his building blocks: a bush is a clump of small cubes, a lone rock is two pebbles, a boulder is uneven; taps find the cell from the box hit | done | `island/sceneryLook.test.ts` (6, failed first: no module); looked at in WebKit 820×1180 |
-| F12 | Netlify's corner badge on the live site never covers "Hoàn tác" | done | Playwright "Netlify's corner badge on the live site never covers the undo button" (failed first: button bottom 1160 > badge top 1116) |
+| F12 | Netlify's corner badge on the live site never covers "Hoàn tác" | done (live 2026-12-30, deploy 6b348c25; on the live page the button ends at 1100 px, badge starts at 1116 px) | Playwright "Netlify's corner badge on the live site never covers the undo button" (failed first: button bottom 1160 > badge top 1116) |
 
 ## Needs the parent / the iPad
 
