@@ -322,8 +322,12 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   each area's colours, shimmering water, bedrock, and a drifting cloud bank over every locked area (a tap on a
   cloud is caught by it and answered with the locked message, so it never builds on ground hidden behind it). `IslandScene`: orthographic
   isometric camera with a fixed tilt, starting at 40 px per block over the home patch; scenery and blocks as
-  instanced cubes (flowers and other low scenery half-size); `data-target` on `.island-canvas` reports where the
-  camera looks. `IslandView`: hotbar, "Hoàn tác", refusal messages ("Vùng này còn mây phủ…" for locked); an area
+  instanced boxes; each scenery cube has a look (`island/sceneryLook.ts`) so only tree parts and other tall
+  scenery look like whole blocks: flowers and other low scenery are half-size cubes, a bush is a clump of five small
+  cubes, a lone rock is two flat pebbles, and rocks stacked into a boulder are uneven overlapping boxes. A tap
+  finds its cell from the box it hit (not the hit point), so small parts tap like blocks; `data-target` on `.island-canvas` reports where the
+  camera looks. When Netlify's corner badge (`#nl-badge-frame`, free plan, 64 px tall) is on the page, the hotbar
+  is lifted above it so it never covers "Hoàn tác". `IslandView`: hotbar, "Hoàn tác", refusal messages ("Vùng này còn mây phủ…" for locked); an area
   opened since his last visit is shown once — a "Mở vùng …!" banner, its clouds fade and the camera glides there
   (1.5 s) — then recorded in `areasShown`. The answer feedback adds the same line when a topic is mastered.
   Every change is saved at once.
@@ -340,7 +344,9 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   on the keyboard) and "Xoá toàn bộ dữ liệu". `ParentScreen`: daily limit (off /
   15–60 min) and "+10 phút hôm nay"; every lesson's state with its wrong questions (prompt + worked steps) and
   "Báo câu này sai" (reported questions never appear again); minutes for the last 14 days; bonus blocks of any
-  unlocked type; backup to a JSON file (`dao-hoc-tap-YYYY-MM-DD.json`) and restore (validated, replaces all but
+  unlocked type; "Đảo của con" shows how many blocks are on the island and "Dọn sạch đảo" (confirmed with "Đúng,
+  dọn sạch") empties it, every block going back into his hotbar (learning, cleared scenery and the rest unchanged;
+  the undo list is dropped); backup to a JSON file (`dao-hoc-tap-YYYY-MM-DD.json`) and restore (validated, replaces all but
   keeps the PIN in use now); change PIN. The app counts a minute every 60 s while a child screen is visible (not
   the parent area, not the goodbye screen); at ≤ 5 min left a banner warns; at the limit the
   question on screen is finished, then `Goodbye` (Mây: "Hẹn con ngày mai nhé!") stays until the next local day or

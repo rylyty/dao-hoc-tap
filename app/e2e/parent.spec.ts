@@ -124,3 +124,18 @@ test("progress, bonus blocks, reporting a question, and backup → restore", asy
   await page.getByRole("button", { name: "Về nhà" }).click();
   await expect(page.getByLabel("3 ngôi sao")).toBeVisible();
 });
+
+test("a parent can empty the island; every block goes back to his hotbar", async ({ page }) => {
+  await openFresh(page);
+  await patchSave(page, (s) => ({ ...s, island: { "0,0,0": "grass", "0,1,0": "grass" } }));
+  await expect(page.getByText("2 khối trên đảo")).toBeVisible();
+  await firstParentVisit(page);
+  const island = page.getByRole("region", { name: "Đảo của con" });
+  await expect(island.getByText("Trên đảo có 2 khối.")).toBeVisible();
+  await island.getByRole("button", { name: "Dọn sạch đảo" }).click();
+  await island.getByRole("button", { name: "Đúng, dọn sạch" }).click();
+  await expect(island.getByText("Đã dọn sạch đảo: 2 khối đã về túi của con.")).toBeVisible();
+  await page.getByRole("button", { name: "Về nhà" }).click();
+  await expect(page.getByText("0 khối trên đảo")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Cỏ/ })).toContainText("12");
+});

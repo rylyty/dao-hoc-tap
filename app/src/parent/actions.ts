@@ -7,6 +7,13 @@ export function withBonus(s: SaveState, type: string, n: number): SaveState {
   return { ...s, inventory: { ...s.inventory, [type]: (s.inventory[type] ?? 0) + Math.max(0, Math.floor(n)) } };
 }
 
+/** Empties his island: every block he placed goes back into his hotbar. Learning, scenery he cleared and the rest stay. */
+export function withIslandCleared(s: SaveState): SaveState {
+  const inventory = { ...s.inventory };
+  for (const type of Object.values(s.island)) inventory[type] = (inventory[type] ?? 0) + 1;
+  return { ...s, island: {}, inventory };
+}
+
 export function withReported(s: SaveState, questionId: string): SaveState {
   return s.reported.includes(questionId) ? s : { ...s, reported: [...s.reported, questionId] };
 }

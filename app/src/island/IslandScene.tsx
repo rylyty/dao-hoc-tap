@@ -6,6 +6,7 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { World } from "../world/world";
 import { clampTarget, classifyGesture, cellFromHit, LONG_PRESS_MS, minZoomFor, pressAction } from "./controls";
 import { parseKey, type Pos } from "./voxel";
+import { lookOf, partsOf, placeBeside, type Look, type Part } from "./sceneryLook";
 import { REVEAL_S, WorldGround } from "./WorldGround";
 
 /** Isometric look: the camera's angle from straight up is fixed; he can spin, zoom and slide around the world. */
@@ -16,10 +17,6 @@ const BLOCK_SIZE = 1;
 const PORTRAIT_WIDTH_PX = 820;
 /** First view: the home patch in the middle, with the forest's flowers around it (pixels per block). */
 const START_ZOOM = 40;
-/** Low scenery drawn as half-size cubes on the ground, so a flower reads as a flower and not a block. */
-const SMALL_SCENERY = new Set(["flower_red", "flower_yellow", "flower_white", "flower_purple", "mushroom", "deadbush",
-  "shell", "ember", "lilypad"]);
-const SMALL_SIZE = 0.5;
 
 interface SceneProps {
   world: World;
@@ -41,27 +38,39 @@ interface SceneProps {
 
 const dummy = new Object3D();
 
-/** `size` < 1 draws a small cube standing on the floor of its cell (a flower), still tappable like a block. */
-interface CubesProps { cells: Pos[]; color: string; size?: number; onPointerDown(e: ThreeEvent<PointerEvent>): void }
+/** Every cell drawn with the same boxes (`parts`, default one whole block). A tap reports the cell it landed in,
+ * worked out from which box was hit, so small or flat parts (a pebble) are as easy to tap as a block. */
+interface CubesProps {
+  cells: Pos[];
+  color: string;
+  parts?: Part[];
+  onPointerDown(e: ThreeEvent<PointerEvent>, cell: Pos): void;
+}
 
-function Cubes({ cells, color, size = BLOCK_SIZE, onPointerDown }: CubesProps) {
+const WHOLE = partsOf("cube");
+
+function Cubes({ cells, color, parts = WHOLE, onPointerDown }: CubesProps) {
   const ref = useRef<InstancedMesh>(null);
+  const total = cells.length * parts.length;
   useLayoutEffect(() => {
     const mesh = ref.current;
     if (!mesh) return;
-    cells.forEach((c, i) => {
-      dummy.position.set(c.x + 0.5, c.y + size / 2, c.z + 0.5);
+    cells.forEach((c, i) => parts.forEach((p, j) => {
+      dummy.position.set(c.x + p.x, c.y + p.y, c.z + p.z);
+      dummy.scale.set(p.sx, p.sy, p.sz);
       dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    });
-    mesh.count = cells.length;
+      mesh.setMatrixAt(i * parts.length + j, dummy.matrix);
+    }));
+    dummy.scale.set(1, 1, 1);
+    mesh.count = total;
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [cells, size]);
+  }, [cells, parts, total]);
   if (cells.length === 0) return null;
+  const down = (e: ThreeEvent<PointerEvent>) => onPointerDown(e, cells[Math.floor((e.instanceId ?? 0) / parts.length)]);
   return (
-    <instancedMesh key={cells.length} ref={ref} args={[undefined, undefined, cells.length]} onPointerDown={onPointerDown}>
-      <boxGeometry args={[size, size, size]} />
+    <instancedMesh key={total} ref={ref} args={[undefined, undefined, total]} onPointerDown={down}>
+      <boxGeometry args={[BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE]} />
       <meshLambertMaterial color={new Color(color)} />
     </instancedMesh>
   );
@@ -151,20 +160,24 @@ export function IslandScene({ world, open, revealing, focus, blocks, scenery, cr
     for (const [key, type] of Object.entries(blocks)) (groups[type] ??= []).push(parseKey(key));
     return groups;
   }, [blocks]);
-  const sceneryByType = useMemo(() => {
-    const groups: Record<string, Pos[]> = {};
-    for (const [key, type] of scenery) (groups[type] ??= []).push(parseKey(key));
-    return groups;
+  // Scenery grouped by type and look ("rock pebbles", "rock boulder", "bush bush"...).
+  const sceneryGroups = useMemo(() => {
+    const groups: Record<string, { type: string; look: Look; cells: Pos[] }> = {};
+    for (const [key, type] of scenery) {
+      const look = lookOf(type, key, scenery);
+      (groups[`${type} ${look}`] ??= { type, look, cells: [] }).cells.push(parseKey(key));
+    }
+    return Object.entries(groups);
   }, [scenery]);
   const minZoom = minZoomFor(Math.max(world.bounds.sizeX, world.bounds.sizeZ), PORTRAIT_WIDTH_PX);
 
   const press = useRef<{ x: number; y: number; at: number; place: Pos; block: Pos; timer: number; done: boolean; onGround: boolean } | null>(null);
   const touches = useRef(0);
 
-  const down = (e: ThreeEvent<PointerEvent>, isGround: boolean) => {
+  const down = (e: ThreeEvent<PointerEvent>, isGround: boolean, hit?: Pos) => {
     e.stopPropagation();
     if (!e.face || touches.current > 1) return;
-    const cells = cellFromHit(e.point, e.face.normal);
+    const cells = hit ? { block: hit, place: placeBeside(hit, e.face.normal) } : cellFromHit(e.point, e.face.normal);
     const timer = window.setTimeout(() => {
       const p = press.current;
       if (!p || isGround) return;
@@ -203,12 +216,12 @@ export function IslandScene({ world, open, revealing, focus, blocks, scenery, cr
         <ambientLight intensity={1.6} />
         <directionalLight position={[6, 12, 4]} intensity={2.2} />
         <WorldGround world={world} open={open} revealing={revealing} onPointerDown={(e) => down(e, true)} onCloudPress={onCloudPress} />
-        {Object.entries(sceneryByType).map(([type, cells]) => (
-          <Cubes key={`s-${type}`} cells={cells} color={world.sceneryColors[type] ?? "#ffffff"}
-                 size={SMALL_SCENERY.has(type) ? SMALL_SIZE : BLOCK_SIZE} onPointerDown={(e) => down(e, false)} />
+        {sceneryGroups.map(([id, g]) => (
+          <Cubes key={`s-${id}`} cells={g.cells} color={world.sceneryColors[g.type] ?? "#ffffff"} parts={partsOf(g.look)}
+                 onPointerDown={(e, cell) => down(e, false, cell)} />
         ))}
         {Object.entries(byType).map(([type, cells]) => (
-          <Cubes key={type} cells={cells} color={colors[type] ?? "#ffffff"} onPointerDown={(e) => down(e, false)} />
+          <Cubes key={type} cells={cells} color={colors[type] ?? "#ffffff"} onPointerDown={(e, cell) => down(e, false, cell)} />
         ))}
         {creatures.map((c, i) => <Creature key={c.id} color={c.color} home={c.spot} seed={i * 1.7} />)}
         <OrbitControls makeDefault enablePan screenSpacePanning={false} minPolarAngle={POLAR} maxPolarAngle={POLAR}

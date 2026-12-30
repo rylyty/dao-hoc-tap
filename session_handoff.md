@@ -3,7 +3,9 @@
 Last updated: 2026-12-28 · Semesters 1 and 2 are live at https://dao-hoc-tap.netlify.app. The big world is merged
 into `main`, pushed to GitHub (pull request #1, https://github.com/rylyty/dao-hoc-tap/pull/1) and live at
 https://dao-hoc-tap.netlify.app since 2026-12-28 (deploy 6b322461), together with the undo fix. 2026-12-30: undo now
-survives visits to other pages (branch `fix/undo-across-pages`, not yet merged or deployed).
+survives visits to other pages, a parent can empty the island (blocks go back to his hotbar), bushes and rocks no
+longer look like blocks, and Netlify's badge no longer covers "Hoàn tác" (branch `fix/undo-across-pages`, not yet
+merged or deployed).
 
 ## Round 4: the big world
 
@@ -64,6 +66,27 @@ might notice:
     several lakes.
 - On the iPad: check the world feels smooth (several thousand cubes are drawn) and that one-finger sliding feels right.
 
+
+## 2026-12-30: blocks "already there" on first load, look-alike scenery, Netlify badge
+
+You reported: on the first load there were already some blocks, maybe from a previous session or the cache.
+- **What it is:** nothing in the code ever adds blocks; a brand-new save starts with 0 (checked on the live site in
+  a clean browser: "0 khối trên đảo", empty saved island). You saw a count above 0, so those blocks are saved on
+  that iPad: most likely his blocks from before the big world (kept on purpose through the update), or blocks he
+  could not undo because of the undo bug. The cache only holds app files, never blocks. Safari and the home-screen
+  app keep separate saves.
+- **Decision (yours):** add a parent option to empty the island that gives the blocks back. Bố mẹ → "Đảo của con"
+  → "Dọn sạch đảo" → "Đúng, dọn sạch". Every block goes back into his hotbar; his learning stays.
+- **Also found and fixed (your choice):** the forest's bushes and grey rocks looked exactly like his building
+  blocks. Bushes are now clumps of small cubes, lone rocks are two flat pebbles, stacked boulders are uneven. Taps
+  on scenery now find their cell from the box hit, so pebbles are as easy to clear as blocks.
+- **Also found and fixed:** Netlify's free plan adds a "Powered by Netlify" badge in the bottom-right corner of the
+  live site, and it covered "Hoàn tác" on the iPad. When the badge is there, the hotbar now sits above it.
+- **Tests:** `actions.test.ts` "emptying the island gives every block back…" and `sceneryLook.test.ts` (6) failed
+  first, then passed; the badge browser test failed first (button bottom 1160 px, badge top 1116 px), then passed;
+  the parent browser test "a parent can empty the island…" was written before the code but only run after it
+  (passed). Vitest 166 passed, `tsc -b` clean, Playwright 30/30.
+- Not deployed yet; on branch `fix/undo-across-pages` with the undo fix.
 
 ## Bug fix 2026-12-30: "Hoàn tác" forgot everything after a visit to another page
 

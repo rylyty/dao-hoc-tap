@@ -27,6 +27,9 @@
   padding: 0.9rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
   background: rgba(255, 255, 255, 0.55);
 }
+/* Netlify's free plan pins a "Powered by Netlify" badge (an iframe 64 px tall) to the bottom-right corner of the live
+   site. When it is on the page, lift the hotbar above it so it never covers "Hoàn tác". */
+:root:has(#nl-badge-frame) .hotbar { padding-bottom: calc(64px + 0.75rem + env(safe-area-inset-bottom)); }
 .hotbar-blocks { flex: 1; display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 8px; }
 .slot {
   display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 0.5rem;

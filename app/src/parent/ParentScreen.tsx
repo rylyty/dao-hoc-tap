@@ -3,7 +3,7 @@ import { minutesUsed } from "../engine/dailyLimit";
 import { unlockedBlockTypes } from "../engine/rewards";
 import { PageFrame } from "../home/PageFrame";
 import { useGame, useGameStore } from "../store/GameContext";
-import { recentMinutes, withBonus, withExtraMinutes, withLimit } from "./actions";
+import { recentMinutes, withBonus, withExtraMinutes, withIslandCleared, withLimit } from "./actions";
 import { BackupSection } from "./BackupSection";
 import { ProgressSection } from "./ProgressSection";
 import "./parent.css";
@@ -82,7 +82,36 @@ function BonusSection() {
   );
 }
 
-/** Everything a parent needs: time limit, progress and mistakes, minutes, bonus blocks, backup, PIN. */
+/** Empty his island in two taps; the blocks go back into his hotbar, so nothing he earned is lost. */
+function IslandSection() {
+  const store = useGameStore();
+  const count = useGame((s) => Object.keys(s.save!.island).length);
+  const [asking, setAsking] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const clear = () => {
+    void store.getState().commit(withIslandCleared(store.getState().save!));
+    setMessage(`Đã dọn sạch đảo: ${count} khối đã về túi của con.`);
+    setAsking(false);
+  };
+  return (
+    <section className="parent-section" aria-label="Đảo của con">
+      <h2>Đảo của con</h2>
+      <p>Trên đảo có {count} khối.</p>
+      {asking ? (
+        <div className="parent-actions">
+          <button type="button" className="block danger small" onClick={clear}>Đúng, dọn sạch</button>
+          <button type="button" className="block small" onClick={() => setAsking(false)}>Thôi</button>
+        </div>
+      ) : (
+        <button type="button" className="block small" disabled={count === 0}
+                onClick={() => { setMessage(null); setAsking(true); }}>Dọn sạch đảo</button>
+      )}
+      {message && <p role="status">{message}</p>}
+    </section>
+  );
+}
+
+/** Everything a parent needs: time limit, progress and mistakes, minutes, bonus blocks, emptying the island, backup, PIN. */
 export function ParentScreen({ onHome, onChangePin }: { onHome(): void; onChangePin(): void }) {
   return (
     <PageFrame title="Góc bố mẹ" onHome={onHome}>
@@ -90,6 +119,7 @@ export function ParentScreen({ onHome, onChangePin }: { onHome(): void; onChange
       <ProgressSection />
       <MinutesSection />
       <BonusSection />
+      <IslandSection />
       <BackupSection />
       <section className="parent-section" aria-label="Mã PIN">
         <h2>Mã PIN</h2>

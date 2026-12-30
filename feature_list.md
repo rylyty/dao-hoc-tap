@@ -30,7 +30,7 @@ Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` · Design: `docs/su
 | C1 | Lesson player, answer inputs, feedback, read-aloud | 10 | done | `answer.test.ts` (6), `speech.test.ts` (4), `session.test.ts` (4), `e2e/lesson.spec.ts` (4, WebKit iPad 820×1180). Voice check on his iPad: pending (parent) |
 | C2 | Island view: place / remove / undo / rotate / zoom (undo reaches back through any block type and survives visits to other pages while the app is open) | 11 | done | `voxel.test.ts` (12), `controls.test.ts` (2), `store/game.test.ts` (2), `e2e/island.spec.ts` (5) |
 | C3 | Home, mascot, collection book, trophy hall, topic map | 12 | done | `progressView.test.ts` (7), `e2e/progress.spec.ts` (3) |
-| C4 | Parent screen (PIN, limit, progress, bonus, backup) + goodbye screen | 13 | done | `pin.test.ts` (4), `backup.test.ts` (4), `actions.test.ts` (4), `e2e/parent.spec.ts` (5) |
+| C4 | Parent screen (PIN, limit, progress, bonus, empty the island, backup) + goodbye screen | 13 | done | `pin.test.ts` (4), `backup.test.ts` (4), `actions.test.ts` (5), `e2e/parent.spec.ts` (6) |
 | C5 | Big Challenge (mid-term papers) | 14 | done | `test_content_package.py::test_package_carries_mid_term_papers_with_their_images`, `challenge.test.ts` (7), `progressView.test.ts` (badge), `e2e/challenge.spec.ts` (4) |
 | C6 | Offline install (PWA) + deploy guide | 15 | done | `e2e/offline.spec.ts` (second load with network off opens island + lesson); guide `docs/deploy.md`, `docs/playtest.md` |
 
@@ -89,6 +89,8 @@ Design: `docs/superpowers/specs/2026-12-28-big-world-design.md`. Plan: `docs/sup
 | F8 | Area opening: banner, clouds part, camera glides there once; the answer feedback names the opened area | done | Playwright "mastering a topic opens its area once", "a fresh world opens on the start forest and a tap builds at the centre"; full e2e 27/27 |
 | F9 | Deploy the big world to https://dao-hoc-tap.netlify.app | done (2026-12-28, deploy 6b322461) | Live check: world.json served (15 areas, 64×64, 1,227 scenery cubes) and precached; new island code in the live bundle |
 | F10 | A tap on a cloud never builds out of sight; it says the area is still under clouds | done | Playwright "a tap on a cloud never builds out of sight…" (failed first: built a hidden block) |
+| F11 | Bushes and rocks no longer look like his building blocks: a bush is a clump of small cubes, a lone rock is two pebbles, a boulder is uneven; taps find the cell from the box hit | done | `island/sceneryLook.test.ts` (6, failed first: no module); looked at in WebKit 820×1180 |
+| F12 | Netlify's corner badge on the live site never covers "Hoàn tác" | done | Playwright "Netlify's corner badge on the live site never covers the undo button" (failed first: button bottom 1160 > badge top 1116) |
 
 ## Needs the parent / the iPad
 

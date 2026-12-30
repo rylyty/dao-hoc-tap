@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recentMinutes, withBonus, withExtraMinutes, withLimit, withReported } from "./actions";
+import { recentMinutes, withBonus, withExtraMinutes, withIslandCleared, withLimit, withReported } from "./actions";
 import { freshState } from "../store/schema";
 import { manifestFixture } from "../test/fixtures";
 import { STARTER_BLOCKS_EACH } from "../engine/tuning";
@@ -12,6 +12,16 @@ describe("parent actions", () => {
   it("bonus blocks add to the inventory", () => {
     expect(withBonus(save(), "wood", 5).inventory.wood).toBe(STARTER_BLOCKS_EACH + 5);
     expect(withBonus(save(), "stone", 3).inventory.stone).toBe(3);
+  });
+
+  it("emptying the island gives every block back to his hotbar and keeps his learning", () => {
+    const s = { ...save(), stars: 4, island: { "0,0,0": "grass", "0,1,0": "grass", "1,0,1": "stone" } };
+    const out = withIslandCleared(s);
+    expect(out.island).toEqual({});
+    expect(out.inventory.grass).toBe(STARTER_BLOCKS_EACH + 2);
+    expect(out.inventory.stone).toBe(1);
+    expect(out.stars).toBe(4);
+    expect(out.progress).toBe(s.progress);
   });
 
   it("a reported question is remembered once", () => {

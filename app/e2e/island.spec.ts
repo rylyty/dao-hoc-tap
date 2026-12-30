@@ -130,3 +130,18 @@ test("a tap on a cloud never builds out of sight; he is told the area is still u
   await expect(page.getByText(/Vùng này còn mây phủ/)).toBeVisible();
   await expect(page.getByText("0 khối trên đảo")).toBeVisible();
 });
+
+test("Netlify's corner badge on the live site never covers the undo button", async ({ page }) => {
+  await openFresh(page);
+  await openIsland(page);
+  // The badge Netlify's free plan adds to the live site: an iframe pinned to the bottom-right corner, 197 x 64 px.
+  await page.evaluate(() => {
+    const frame = document.createElement("iframe");
+    frame.id = "nl-badge-frame";
+    frame.style.cssText = "position:fixed;right:0;bottom:0;width:197px;height:64px;border:0;z-index:2147483645";
+    document.body.appendChild(frame);
+  });
+  const badge = (await page.locator("#nl-badge-frame").boundingBox())!;
+  const undo = (await page.getByRole("button", { name: "Hoàn tác" }).boundingBox())!;
+  expect(undo.y + undo.height).toBeLessThanOrEqual(badge.y);
+});
