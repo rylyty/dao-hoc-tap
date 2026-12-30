@@ -309,8 +309,10 @@ tests: Vitest (unit), Playwright (e2e). Scripts: `npm run content | dev | build 
   ("locked"), at 12 or more above the ground, or on a taken cell (a block or visible scenery) — inventory
   unchanged. Placing on water (a bridge, y 0) and on top of scenery is allowed. `remove` gives a block back, or
   clears one scenery cube (gives nothing; remembered in `clearedScenery`); ground and water can't be removed.
-  `undo` reverses the last action — place, remove or clear — through the whole visit (up to 1000 actions, any
-  block type; history is per visit, not saved). `visibleScenery` = scenery minus cleared cubes minus cubes his
+  `undo` reverses the last action — place, remove or clear — (up to 1000 actions, any block type). The history
+  lives in the game store (`islandHistory`, written by `build(next, history)`), so it survives visits to other
+  pages and lessons while the app is open; it is not saved, and is dropped when the whole island is replaced
+  (parent reset, backup restore, a new start). `visibleScenery` = scenery minus cleared cubes minus cubes his
   older blocks sit in; `settleClearings` (applied when the store starts with the world) counts scenery inside his
   blocks as cleared and drops clearings of scenery the world no longer has, so taking a block back never makes a
   flower reappear. `controls.ts`: tap (< 500 ms, ≤ 12 px) = place beside the tapped face, hold 500 ms on a

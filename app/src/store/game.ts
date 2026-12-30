@@ -1,5 +1,5 @@
 import type { World } from "../world/world";
-import { settleClearings } from "../island/voxel";
+import { settleClearings, type Action } from "../island/voxel";
 import { createStore } from "zustand/vanilla";
 import type { Manifest } from "../content/manifest";
 import { addMinute, dateKey } from "../engine/dailyLimit";
@@ -27,11 +27,16 @@ export interface GameState {
   save: SaveState | null;
   /** The big world (content/world.json); null only in tests that do not need the island. */
   world: World | null;
+  /** His recent island actions for "Hoàn tác". Kept here, not in the island screen, so it survives his visits to
+   * other pages; not saved, and dropped whenever the whole island is replaced (reset, restore, a new start). */
+  islandHistory: Action[];
   start(manifest: Manifest, save: SaveState, world?: World | null): void;
   answer(input: AnswerInput): Promise<AnswerOutcome>;
   tick(): Promise<void>;
   /** Replace the save with a new value and persist it (used by island and parent actions). */
   commit(next: SaveState): Promise<void>;
+  /** Save a change he made on the island, with the undo list that goes with it. */
+  build(next: SaveState, history: Action[]): Promise<void>;
 }
 
 export interface GameDeps {
@@ -67,7 +72,8 @@ export function createGame(deps: GameDeps) {
       return { manifest, save };
     };
     const commit = async (next: SaveState) => {
-      set({ save: next });
+      const sameIsland = next.island === get().save?.island;
+      set(sameIsland ? { save: next } : { save: next, islandHistory: [] });
       await deps.save(next);
     };
 
@@ -75,12 +81,17 @@ export function createGame(deps: GameDeps) {
       manifest: null,
       save: null,
       world: null,
+      islandHistory: [],
       // Meeting the world settles his clearings (scenery inside old blocks counts as cleared); saved with his next change.
       start: (manifest, save, world = null) => set({
-        manifest, world,
+        manifest, world, islandHistory: [],
         save: world ? { ...save, clearedScenery: settleClearings(world, save.island, save.clearedScenery) } : save,
       }),
       commit: async (next) => commit(next),
+      build: async (next, history) => {
+        set({ save: next, islandHistory: history });
+        await deps.save(next);
+      },
 
       async answer(input) {
         const { manifest, save } = current();

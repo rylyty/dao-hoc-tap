@@ -28,7 +28,6 @@ export function IslandView({ topBar }: IslandViewProps) {
   const manifest = useGame((s) => s.manifest)!;
   const save = useGame((s) => s.save)!;
   const world = useGame((s) => s.world)!;
-  const [history, setHistory] = useState<IslandState["history"]>([]);
   const [message, setMessage] = useState<string | null>(null);
   const types = useMemo(() => {
     const unlocked = unlockedBlockTypes(manifest, save.progress);
@@ -56,15 +55,15 @@ export function IslandView({ topBar }: IslandViewProps) {
 
   const apply = (act: (s: IslandState) => Result) => {
     const current = store.getState().save!;
+    const history = store.getState().islandHistory;
     const result = act({ blocks: current.island, inventory: current.inventory, cleared: current.clearedScenery, history });
     if (!result.ok) {
       setMessage(refusalText(result.reason, info[selected]?.name ?? selected));
       return;
     }
     setMessage(null);
-    setHistory(result.state.history);
-    void store.getState().commit({ ...current, island: result.state.blocks, inventory: result.state.inventory,
-                                    clearedScenery: result.state.cleared });
+    void store.getState().build({ ...current, island: result.state.blocks, inventory: result.state.inventory,
+                                   clearedScenery: result.state.cleared }, result.state.history);
   };
 
   const count = Object.keys(save.island).length;

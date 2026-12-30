@@ -6,7 +6,7 @@ export interface Pos { x: number; y: number; z: number }
 export type Action = { kind: "place" | "remove" | "clear"; key: string; type: string };
 
 /** His blocks ("x,y,z" → block type), the blocks in hand, the scenery cubes he cleared, and the last UNDO_DEPTH
- * actions (history is not saved). */
+ * actions (the game store keeps the history while the app is open; it is not saved). */
 export interface IslandState {
   blocks: Record<string, string>;
   inventory: Record<string, number>;

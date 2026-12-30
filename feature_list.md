@@ -28,7 +28,7 @@ Plan: `docs/superpowers/plans/2026-12-24-learning-island.md` · Design: `docs/su
 | # | Feature | Plan task | Status | Tests |
 |---|---|---|---|---|
 | C1 | Lesson player, answer inputs, feedback, read-aloud | 10 | done | `answer.test.ts` (6), `speech.test.ts` (4), `session.test.ts` (4), `e2e/lesson.spec.ts` (4, WebKit iPad 820×1180). Voice check on his iPad: pending (parent) |
-| C2 | Island view: place / remove / undo / rotate / zoom (undo covers the whole visit, any block type) | 11 | done | `voxel.test.ts` (12), `controls.test.ts` (2), `e2e/island.spec.ts` (4) |
+| C2 | Island view: place / remove / undo / rotate / zoom (undo reaches back through any block type and survives visits to other pages while the app is open) | 11 | done | `voxel.test.ts` (12), `controls.test.ts` (2), `store/game.test.ts` (2), `e2e/island.spec.ts` (5) |
 | C3 | Home, mascot, collection book, trophy hall, topic map | 12 | done | `progressView.test.ts` (7), `e2e/progress.spec.ts` (3) |
 | C4 | Parent screen (PIN, limit, progress, bonus, backup) + goodbye screen | 13 | done | `pin.test.ts` (4), `backup.test.ts` (4), `actions.test.ts` (4), `e2e/parent.spec.ts` (5) |
 | C5 | Big Challenge (mid-term papers) | 14 | done | `test_content_package.py::test_package_carries_mid_term_papers_with_their_images`, `challenge.test.ts` (7), `progressView.test.ts` (badge), `e2e/challenge.spec.ts` (4) |

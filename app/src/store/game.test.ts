@@ -88,4 +88,25 @@ describe("game store", () => {
     expect(game.getState().save!.clearedScenery).toEqual(["-3,0,-3"]);
     expect(game.getState().save!.island).toEqual(old.island);
   });
+
+  it("keeps his undo list while he goes to lessons and other pages", async () => {
+    const { game } = setup();
+    const save = game.getState().save!;
+    const step = { kind: "place" as const, key: "0,0,0", type: "grass" };
+    await game.getState().build({ ...save, island: { "0,0,0": "grass" } }, [step]);
+    await game.getState().answer({ lessonId: "L1", questionId: "g2m-L1-L1-001", correct: true, hint: false });
+    await game.getState().tick();
+    expect(game.getState().islandHistory).toEqual([step]);
+  });
+
+  it("drops his undo list when the whole island is replaced (reset, restore, a new start)", async () => {
+    const { game } = setup();
+    const step = { kind: "place" as const, key: "0,0,0", type: "grass" };
+    await game.getState().build({ ...game.getState().save!, island: { "0,0,0": "grass" } }, [step]);
+    await game.getState().commit(freshState(manifest, NOW));
+    expect(game.getState().islandHistory).toEqual([]);
+    await game.getState().build({ ...game.getState().save!, island: { "0,0,0": "grass" } }, [step]);
+    game.getState().start(manifest, freshState(manifest, NOW));
+    expect(game.getState().islandHistory).toEqual([]);
+  });
 });

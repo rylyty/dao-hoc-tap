@@ -2,7 +2,8 @@
 
 Last updated: 2026-12-28 · Semesters 1 and 2 are live at https://dao-hoc-tap.netlify.app. The big world is merged
 into `main`, pushed to GitHub (pull request #1, https://github.com/rylyty/dao-hoc-tap/pull/1) and live at
-https://dao-hoc-tap.netlify.app since 2026-12-28 (deploy 6b322461), together with the undo fix.
+https://dao-hoc-tap.netlify.app since 2026-12-28 (deploy 6b322461), together with the undo fix. 2026-12-30: undo now
+survives visits to other pages (branch `fix/undo-across-pages`, not yet merged or deployed).
 
 ## Round 4: the big world
 
@@ -63,6 +64,22 @@ might notice:
     several lakes.
 - On the iPad: check the world feels smooth (several thousand cubes are drawn) and that one-finger sliding feels right.
 
+
+## Bug fix 2026-12-30: "Hoàn tác" forgot everything after a visit to another page
+
+You reported: while removing blocks, he opened another page (e.g. the topic map), came back, and undo no longer
+took anything back.
+- **Cause:** undo's memory lived inside the island screen. Opening any other page closes that screen, so the
+  memory was wiped and "Hoàn tác" answered "Chưa có gì để hoàn tác."
+- **Fix:** the memory now lives in the game's shared state (`islandHistory` in `store/game.ts`), so it survives
+  trips to the map, collection, trophies, lessons and the parent area while the app stays open. It is still not
+  saved: if the iPad closes the app completely, undo starts fresh. It is also dropped when the whole island is
+  replaced (parent reset or backup restore), so undo can never touch an island it didn't come from.
+- **Tests:** a browser test (build a block, open Bản đồ, go home, press Hoàn tác) failed first with "Chưa có gì để
+  hoàn tác.", then passed; two store tests (kept through lessons and pages; dropped on reset and on a new start)
+  failed first, then passed. Vitest 159 passed, `tsc -b` clean, Playwright 28/28.
+- **Decision:** keep undo in memory, not in the save; saving it would let undo reach back into yesterday's play.
+- Not deployed yet.
 
 ## Bug fix 2026-12-28: "Hoàn tác" stopped at the last 10 actions
 

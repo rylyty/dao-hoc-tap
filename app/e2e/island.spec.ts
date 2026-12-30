@@ -65,6 +65,20 @@ test("undo takes back every block he built, even after he switched block type", 
   await expect(dirt).toContainText("10");
 });
 
+test("undo still takes back his blocks after he visits another page", async ({ page }) => {
+  await openFresh(page);
+  await openIsland(page);
+  await grass(page).click();
+  await tapCentre(page);
+  await expect(page.getByText("1 khối trên đảo")).toBeVisible();
+  await page.getByRole("button", { name: "Bản đồ" }).click();
+  await page.getByRole("button", { name: "Về nhà" }).click();
+  await openIsland(page);
+  await page.getByRole("button", { name: "Hoàn tác" }).click();
+  await expect(page.getByText("0 khối trên đảo")).toBeVisible();
+  await expect(grass(page)).toContainText("10");
+});
+
 test("with no blocks of a type he is told to learn for more", async ({ page }) => {
   await openFresh(page);
   await patchSave(page, (s) => ({ ...s, inventory: { grass: 0, dirt: 0, wood: 0 } }));
